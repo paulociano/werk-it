@@ -31,3 +31,12 @@ Pré-produção. Conceito aprovado em sua direção; Story Bible e GDD v0.1 regi
 
 ## Metodologia
 [Skill Arsenal](https://github.com/paulociano/skill-arsenal), stack game-development-cycle, skills game-development-engineering, screenwriting-story-structure, narrative-dialogue-engineering, to-spec e save-game-persistence-engineering. O GitHub é a fonte oficial. Parâmetros provisórios não são resultados verificados; decisões de direção aprovadas não devem ser alteradas silenciosamente.
+
+## Pré-produção artística
+- [Character Bible](docs/CHARACTER_BIBLE.md) — identidades, expressões, poses, modularidade de Davi.
+- [World Bible](docs/WORLD_BIBLE.md) — Nova Aurora, sets, layouts e estados.
+- [Merge Comedy Catalog](docs/MERGE_COMEDY_CATALOG.md) — 24 objetos e 4 geradores, comicidade visual e textual.
+- [Art Direction Options](docs/ART_DIRECTION_OPTIONS.md) — três estilos e gate de aprovação, ainda sem art lock.
+- [Visual Production Prompts](prompts/VISUAL_PRODUCTION_PROMPTS.md) — prompts de personagens, cenários, itens, geradores e QA.
+
+Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comicidade própria, formas ambíguas e duplo sentido. Próxima decisão: escolher direção visual, então validar o lote inicial. Nenhum asset definitivo foi gerado.
