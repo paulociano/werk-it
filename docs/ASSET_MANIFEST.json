@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "styleVersion": "camp_pop_1.0",
+  "styleVersion": "camp_pop_1.1",
   "batch": "001",
-  "notes": "Paths planned; actual files and QA must be verified before status is promoted.",
+  "notes": "Paths planned; actual files and QA must be verified before status is promoted. Render contract refined to cinematic CGI 3D; existing renders retain their original style version and require review. No file paths or upload statuses changed.",
   "assets": [
     {
       "id": "char.davi.preset_a.master",
@@ -24,7 +24,9 @@
       "approvedRevision": null,
       "pivot": null,
       "repositoryBinaryPresent": false,
-      "reviewNotes": "Draft reference, RGB acceptable for turnaround. Four views present; stubble and apparent earrings on both sides in back view differ from identity spec. Check/repair lateral anchor consistency and seek approval before using as master."
+      "reviewNotes": "Draft reference, RGB acceptable for turnaround. Four views present; stubble and apparent earrings on both sides in back view differ from identity spec. Check/repair lateral anchor consistency and seek approval before using as master. Reevaluate against cinematic CGI 3D v1.1 before approval.",
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.0"
     },
     {
       "id": "char.dalia.drag.master",
@@ -41,7 +43,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "loc.apartment.a0.wide",
@@ -58,7 +61,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.01",
@@ -80,7 +84,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.02",
@@ -102,7 +107,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.03",
@@ -124,7 +130,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.04",
@@ -146,7 +153,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.05",
@@ -168,7 +176,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "item.coffee.06",
@@ -190,7 +199,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "gen.coffee",
@@ -212,7 +222,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     },
     {
       "id": "review.batch001.board",
@@ -229,7 +240,8 @@
       "masterRef": null,
       "provenance": null,
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1"
     }
   ]
 }
