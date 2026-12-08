@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "styleVersion": "camp_pop_1.0",
+  "batch": "001",
+  "notes": "Paths planned; actual files and QA must be verified before status is promoted.",
+  "assets": [
+    {
+      "id": "char.davi.preset_a.master",
+      "promptId": "B001-01",
+      "masterPath": "art-source/masters/characters/davi_preset_a_master_v01.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "char.dalia.drag.master",
+      "promptId": "B001-02",
+      "masterPath": "art-source/masters/characters/dalia_drag_master_v01.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "loc.apartment.a0.wide",
+      "promptId": "B001-03",
+      "masterPath": "art-source/masters/environments/apartment_a0_wide_master_v01.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.01",
+      "promptId": "B001-04",
+      "masterPath": "art-source/masters/items/coffee/coffee_01_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.02",
+      "promptId": "B001-05",
+      "masterPath": "art-source/masters/items/coffee/coffee_02_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.03",
+      "promptId": "B001-06",
+      "masterPath": "art-source/masters/items/coffee/coffee_03_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.04",
+      "promptId": "B001-07",
+      "masterPath": "art-source/masters/items/coffee/coffee_04_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.05",
+      "promptId": "B001-08",
+      "masterPath": "art-source/masters/items/coffee/coffee_05_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "item.coffee.06",
+      "promptId": "B001-09",
+      "masterPath": "art-source/masters/items/coffee/coffee_06_master_v01.png",
+      "exportPath": "public/assets/items/coffee/coffee_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "gen.coffee",
+      "promptId": "B001-10",
+      "masterPath": "art-source/masters/generators/gen_coffee_master_v01.png",
+      "exportPath": "public/assets/generators/gen_coffee.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    },
+    {
+      "id": "review.batch001.board",
+      "promptId": "B001-11",
+      "masterPath": "art-source/reviews/batch_001_board_mockup_v01.png",
+      "targetDimensions": [
+        1024,
+        1536
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "provenance": null,
+      "approvedRevision": null,
+      "pivot": null
+    }
+  ]
+}
