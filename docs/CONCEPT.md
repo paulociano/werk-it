@@ -28,3 +28,6 @@ V1 alvo: temporada 1 completa (10 episódios), 8–12 cadeias, 4–6 minigames e
 Sucesso: jogar um percurso completo de gerar/merge/entregar/estrela/cena/minigame/reload, sem bloqueios, perda ou recompensa duplicada; teste humano ainda não realizado.
 Fora: multiplayer, monetização, cloud save, simulação urbana aberta, conteúdo infinito e produção massiva antes do slice.
 Nomes Davi/Nova Aurora/Último Salto e slogan são decisões criativas de trabalho, não verificação de marca. Nenhum código, asset ou deployment foi produzido nesta etapa.
+
+## Refinamento de direção aprovado — 08/12/2026
+A comicidade deve integrar os próprios objetos cotidianos do merge: silhuetas abstratas sugestivas, curvas ambíguas, nomes irreverentes, descrições e animação de descoberta. A referência canônica de apresentação é [MERGE_COMEDY_CATALOG.md](MERGE_COMEDY_CATALOG.md); regras e IDs permanecem no GDD. A escolha de estilo visual ainda está pendente.
