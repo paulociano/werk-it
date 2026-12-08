@@ -1,0 +1,54 @@
+# Werk It! — Visual prompt pack v0.1
+Status: preparado, não executar produção até escolha de ART_DIRECTION_OPTIONS.md. Usar CHARACTER_BIBLE, WORLD_BIBLE e MERGE_COMEDY_CATALOG como autoridade de identidade. Prompts em inglês para produção visual; texto de jogo em pt-BR. Não copiar estilos/personagens de franquias ou pessoas reais.
+
+## P00 — Comparative art test (execute only after user requests previews)
+Create a non-final concept art comparison for original adult Brazilian animated sitcom merge game Werk It! using style [A Camp Pop 2.5D / B Deboche Editorial / C Novela Neon, insert exact description from ART_DIRECTION_OPTIONS]. Same subjects in each alternative: Davi preset A and Madame Dália, a sculptural ceramic coffee mug with a playful abstract curving double-loop handle, a moving-box generator, and a wide view of Davi's apartment state A0. Preserve character identity, object function, composition and layout; change rendering language only. Show an uncluttered neutral backdrop for characters and props, environment as separate panel. No text, logos or watermark. Compare readability at small sizes, personality and consistent rendering. Stop after 3 comparable previews; do not treat them as production masters.
+
+## P01 — Character master (run separately for each ID)
+Create a professional original adult animated game character identity master for [CHAR_ID] using the exact identity block below and the selected approved art direction. Full body front, three-quarter, side and back views, same neutral stance, scale, baseline, anatomy, face, skin, hairstyle and outfit. Equal unobstructed spacing, neutral studio light, clean background for reference; no text, labels, logos or watermark. Distinct silhouette; preserve asymmetric anchors. This is a reference master, not a rig or sprite sheet. Stop when each view matches the identity; record reference ID and styleVersion. After approval only, export individual RGBA views if needed.
+### Individual identity inserts (append to P01)
+- char.davi preset A: 29, 178cm, medium build, oval face, brown eyes, dark brown wavy side quiff, defined eyebrows, small left-cheek mole, coral T-shirt, indigo jeans, cream sneakers, small left earring. Witty anxious expressive hands. This is one cosmetic preset, not a fixed appearance for every player.
+- char.dalia drag: 52, tall theatrical silhouette with platforms, high cheekbones, almond eyes, asymmetric smile, beauty mark under right eye, magenta high wig with silver streak, gold sun earrings, plum/pink stylized feather-trim robe, sculptural platform shoes. Dramatic but warm.
+- char.dalia civil César: same adult identity, 180cm without shoes, same cheekbones/eyes/smile/beauty mark; short silvering hair, burgundy shirt, gold reading glasses. No drag costume; preserve facial anatomy.
+- char.bia: 30, 166cm, compact build, warm square face, brown skin, short asymmetric brown curls, translucent mint rectangular glasses, mustard shirt, dark green trousers, white sneakers, tablet. Dry humor.
+- char.caio: 31, 183cm, naturally strong build, brown skin, short black curls, trimmed beard, warm brown eyes, left dimple, cream T-shirt, teal apron, simple watch. Quiet welcoming expression.
+- char.bruno: 30, 181cm, lean silhouette, angular face, brushed-back light brown hair, hazel eyes, tiny gap in right brow, navy shirt, sand trousers, metal watch. Polished guarded smile.
+- char.venus drag: 26, 172cm baseline, triangular face, lime angular wig, geometric eyeliner, purple/black stage outfit, triangular earrings, pointed gestures. Separate civil Alex master with shaved side and graphite jacket, same facial anatomy.
+- char.nando: 34, 187cm, muscular build, tan skin, short coily hair, broad face, sparse beard, cobalt tank, grey shorts, yellow sports band, relaxed smile.
+- char.lucia: 57, 160cm, round face, shoulder-length brown hair with silver strands, reading glasses on cord, blue floral blouse, affectionate expressive demeanor.
+- char.jade: 35, 175cm, elongated face, dark skin, long braids in updo, gold cat-eye glasses, emerald structured clothes, measuring tape, precise posture.
+- char.miguel: 32, 174cm, robust build, round face, short black hair, round glasses, pale blue shirt, burgundy folder, methodical demeanor.
+- char.toni: 46, 182cm, rectangular face, salt-and-pepper hair, thin moustache, petrol-blue suit, coral pocket square, controlled smile.
+- char.igor: 28, 176cm, slim, light skin, tied long black hair, straight brows, silver ear piercing, lilac jacket, headphones, observant expression.
+
+## P02 — Expressions and acting
+Using ONLY approved closest [CHAR_ID, persona, preset] reference and selected style, create six bust expressions in 3×2 equally sized cells: neutral, laughter, shock, side-eye, embarrassment, determination. Separate seventh sad expression if needed. Same face, scale, hairstyle, outfit, camera, light; consistent anchor/pivot; each inside cell; transparent RGBA requested, no grid lines or text. Verify actual alpha and cell registration after export; if unavailable, report. Stop on identity drift; edit local failure, do not regenerate good views.
+## P03 — Poses and wardrobe
+Using approved full-body master, create individual pose [POSE_ID] with same outfit and anatomy; alter only gesture/expression. For alternate outfit [OUTFIT_ID], keep pose, face, body and proportions; adapt garment only. RGBA, full-body 2:3, common canvas and foot baseline, no clipped hands or props. For Davi modularity output separately authored layers on identical canvas, anchors per pose; test all 12 initial combinations, do not imply a flattened generation supplies layers. If actual layered output unsupported, use manual extraction or separately generated registered layers and label limitation.
+
+## P04 — Environment master (one set per generation)
+Create a premium original 2.5D illustrated background plate in approved style, set [SET_ID], camera [CAMERA_ID], state [STATE_ID]. Follow WORLD_BIBLE exact landmarks and relative positions. Warm Brazilian urban character, humorous everyday props, meaningful depth. Keep clear space for character portraits and dialogue UI. Landscape 3:2 master, no characters, UI or baked text; preserve landmark visibility in portrait crop or create dedicated 2:3 composition. Stop on spatial inconsistency. Record state, camera and references.
+### Individual environment inserts
+- loc.apartment / wide entrance / A0: green entrance door near left, blue tiled open kitchen left, central covered sofa and pictures, large window rear right, corridor right, light tiled floor; moving boxes, fallen plant, quirky sculptural mug; warm daylight.
+- loc.apartment / same camera / A1: use A0 approved master; only reorganize boxes, clean sofa, upright plant, preserve architecture, camera, light.
+- loc.club.entry / frontal 3/4 / C0: aged narrow facade, centered double door, high left window, gold canopy, ticket booth right, blank sign for runtime, peeling paint.
+- loc.club.stage / entrance wide / C0: bar left, central stage rear burgundy curtains, dance floor center, backstage corridor right, DJ right near stage, mirror ball, dark checker floor; broken light, leak bucket, crates. Leave foreground acting space.
+- loc.club.dressing / wide / C0: corridor left, lit vanity rear, costume rack right, two center chairs, low crates, plum walls, golden bulbs; humorous wigs and hangers.
+- loc.cafe: L counter left, front-right window, center tables, back door; sculptural cups.
+- loc.gym: reception left, rear mirror, weights right, clear center corridor.
+- loc.atelier: central cutting table, fabric left, mannequins right, rear window.
+- loc.rooftop: rear parapet and skyline, bar right, tables left.
+- loc.theater: frontal stage, curtains, wings left/right.
+- loc.pride: lake at rear, central route, side stage, tents.
+- loc.street: pavement and crossing, separate blocks for club and cafe. P1 sets require detailed camera plan before actual production.
+## P05 — Merge item family atlas
+Create six original everyday object icons for [FAMILY], approved art style, controlled three-quarter camera and upper-left soft key light, playful camp visual gag per level as specified by MERGE_COMEDY_CATALOG. Each object remains an unmistakable functional item at 48–64px. Increase visual complexity and value from L1 to L6, distinguish silhouettes, preserve family material motifs. Arrange equal 3×2 cells, centered independently, generous transparent margin, common scale and pivot. Request RGBA; no baked text or labels; no watermark. Abstract suggestive sculptural curves, not explicit anatomy. Validate alpha, cell cuts, silhouette and scale before splitting. If atlas quality fails, generate individually from approved first-level style reference.
+### Individual family inserts
+- cleaning: double-curved sponge; curvy spray and dramatic cloth; rounded bucket and feather duster; chrome trolley and curved bottles; compact vacuum with S hose; theatrical chrome cleaning station.
+- coffee: puffed sachet and bow seal; rounded ceramic cup with asymmetrical double-curved spiral handle and oval saucer; cappuccino with abstract foam domes and arabesque; brunch with round fruits and arched croissant; chrome espresso station with exaggerated curved handles/spouts; elaborate premium barista machine with symmetrical rounded geometric volumes.
+- beauty: coral lipstick and heart-shaped cap; blush duo and leaning lipstick; fan-shaped eyeshadow palette; theatrical fan of makeup brushes and curved bottles; professional case with stylized lips-shaped clasp; portable vanity with eyelash-shaped mirror border.
+- fashion: curled fabric swatch; serpentine measuring tape, scissors and thread; dramatic lace-up corset on plain support; stage costume on mannequin with sculptural shoulders; asymmetrical gala dress with train; trophy-like drag stage costume with geometric plumes/crystals.
+## P06 — Generators
+Create individual icons with common camera/light/alpha as P05 and larger visual footprint, distinct from normal items: gen.cleaning worn moving box with X tape and cloth corner; gen.coffee playful espresso machine with sinuous spouts and handle; gen.beauty vanity bag with stylized mouth clasp; gen.fashion violet costume trunk with escaping fabric. Rest and active pose for each, same pivot. No text, no explicit anatomy. Code-driven animation preferred. Test generator distinction at board size.
+## P07 — QA and stop condition
+Compare selected art direction, approved master, actual alpha, dimensions, clipping, style, perspective, small-size silhouette, expression identity, layering and adjacent narrative state. Log artifact path, prompt ID, master ref, styleVersion, license/provenance, approved/rejected status and correction. No production batch before approved preview direction; first approval batch Davi, Dália, A0, coffee 6 levels and one generator. Stop after gate, then expand P0.
