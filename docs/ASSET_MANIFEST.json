@@ -13,13 +13,18 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "Original image generated in ChatGPT, 2026-12-08; generation e0958071-3ad5-43a9-bada-d0b3dcdd36b3. Binary not imported to GitHub.",
       "approvedRevision": null,
-      "pivot": null
+      "pivot": null,
+      "repositoryBinaryPresent": false,
+      "reviewNotes": "Draft reference, RGB acceptable for turnaround. Four views present; stubble and apparent earrings on both sides in back view differ from identity spec. Check/repair lateral anchor consistency and seek approval before using as master."
     },
     {
       "id": "char.dalia.drag.master",
