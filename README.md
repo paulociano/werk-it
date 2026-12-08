@@ -36,7 +36,12 @@ Pré-produção. Conceito aprovado em sua direção; Story Bible e GDD v0.1 regi
 - [Character Bible](docs/CHARACTER_BIBLE.md) — identidades, expressões, poses, modularidade de Davi.
 - [World Bible](docs/WORLD_BIBLE.md) — Nova Aurora, sets, layouts e estados.
 - [Merge Comedy Catalog](docs/MERGE_COMEDY_CATALOG.md) — 24 objetos e 4 geradores, comicidade visual e textual.
-- [Art Direction Options](docs/ART_DIRECTION_OPTIONS.md) — três estilos e gate de aprovação, ainda sem art lock.
+- [Art Direction Options](docs/ART_DIRECTION_OPTIONS.md) — três estilos históricos; Camp Pop 2.5D selecionado.
 - [Visual Production Prompts](prompts/VISUAL_PRODUCTION_PROMPTS.md) — prompts de personagens, cenários, itens, geradores e QA.
 
-Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comicidade própria, formas ambíguas e duplo sentido. Próxima decisão: escolher direção visual, então validar o lote inicial. Nenhum asset definitivo foi gerado.
+Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comicidade própria, formas ambíguas e duplo sentido. Direção Camp Pop 2.5D aprovada em 08/12/2026. Próximo gate: validar o lote 001. Nenhum asset definitivo aprovado ou importado no repositório até esta atualização.
+
+## Produção visual — Camp Pop 2.5D
+- [Art Bible v1.0](docs/ART_BIBLE.md): estilo oficial aprovado e contratos de produção.
+- [Batch 001](prompts/BATCH_001.md): prompts executáveis e nomes de arquivos.
+- [Asset Manifest](docs/ASSET_MANIFEST.json): inventário e status verificáveis; caminhos planejados não são arquivos existentes.
