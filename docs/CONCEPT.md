@@ -30,4 +30,7 @@ Fora: multiplayer, monetização, cloud save, simulação urbana aberta, conteú
 Nomes Davi/Nova Aurora/Último Salto e slogan são decisões criativas de trabalho, não verificação de marca. Nenhum código, asset ou deployment foi produzido nesta etapa.
 
 ## Refinamento de direção aprovado — 08/12/2026
-A comicidade deve integrar os próprios objetos cotidianos do merge: silhuetas abstratas sugestivas, curvas ambíguas, nomes irreverentes, descrições e animação de descoberta. A referência canônica de apresentação é [MERGE_COMEDY_CATALOG.md](MERGE_COMEDY_CATALOG.md); regras e IDs permanecem no GDD. A escolha de estilo visual ainda está pendente.
+A comicidade deve integrar os próprios objetos cotidianos do merge: silhuetas abstratas sugestivas, curvas ambíguas, nomes irreverentes, descrições e animação de descoberta. A referência canônica de apresentação é [MERGE_COMEDY_CATALOG.md](MERGE_COMEDY_CATALOG.md); regras e IDs permanecem no GDD. A direção oficial é Camp Pop 2.5D Cinematic CGI 3D, conforme ART_BIBLE.md v1.1.
+
+## Refinamento visual aprovado — camp_pop_1.1
+Aparência de longa de animação CGI 3D, original e estilizada, com materiais, luz e profundidade cinematográficos, sem copiar franquias. Runtime 2D/2.5D mantido; formas ambíguas e humor adulto preservados. [Art Bible](ART_BIBLE.md) é a autoridade visual.
