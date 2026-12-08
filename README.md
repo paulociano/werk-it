@@ -39,9 +39,11 @@ Pré-produção. Conceito aprovado em sua direção; Story Bible e GDD v0.1 regi
 - [Art Direction Options](docs/ART_DIRECTION_OPTIONS.md) — três estilos históricos; Camp Pop 2.5D selecionado.
 - [Visual Production Prompts](prompts/VISUAL_PRODUCTION_PROMPTS.md) — prompts de personagens, cenários, itens, geradores e QA.
 
-Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comicidade própria, formas ambíguas e duplo sentido. Direção Camp Pop 2.5D aprovada em 08/12/2026. Próximo gate: validar o lote 001. Nenhum asset definitivo aprovado ou importado no repositório até esta atualização.
+Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comicidade própria, formas ambíguas e duplo sentido. Direção Camp Pop 2.5D Cinematic CGI 3D aprovada em 08/12/2026. Próximo gate: validar o lote 001. Nenhum asset definitivo aprovado ou importado no repositório até esta atualização.
 
-## Produção visual — Camp Pop 2.5D
-- [Art Bible v1.0](docs/ART_BIBLE.md): estilo oficial aprovado e contratos de produção.
+## Produção visual — Camp Pop 2.5D Cinematic CGI 3D
+- [Art Bible v1.1](docs/ART_BIBLE.md): estilo oficial aprovado e contratos de produção.
 - [Batch 001](prompts/BATCH_001.md): prompts executáveis e nomes de arquivos.
 - [Asset Manifest](docs/ASSET_MANIFEST.json): inventário e status verificáveis; caminhos planejados não são arquivos existentes.
+
+Refinamento camp_pop_1.1: acabamento de longa de animação CGI 3D, mantendo arte raster e runtime 2D/2.5D. O draft anterior de Davi exige nova revisão antes de ser master. Prompts do lote atualizados; caminhos intactos.
