@@ -2641,11 +2641,42 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Célula neutra quadrada, superfície fosca rebaixada, sem ícones"
+      "subject": "Célula neutra quadrada, superfície fosca rebaixada, sem ícones",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "5845b0824e9b82ed14991f13b5d7ab879df5d633",
+      "masterSHA256": "68042f3647fc52fce582b2f57dee104cc1a3e1b82eedaac4e3f6c952afc0a8e7",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
+        "centerAlphaRange": [
+          253,
+          254
+        ],
+        "sourceCommit": "21ec221a142e10f4c59b7712213cb671b020365f"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/cell.png",
+        "blobSha": "5845b0824e9b82ed14991f13b5d7ab879df5d633",
+        "bytes": 1476912,
+        "actualDimensions": [
+          1254,
+          1254
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Preserved original; CSS background decorative layer for normal board and inventory cells, excludes selected/valid/invalid drop states and generators. Runtime downscale and browser QA pending."
     },
     {
       "id": "ui.skin.cell-generator",
@@ -2951,8 +2982,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 1,
-    "runtimePreviews": 1,
+    "mastersPresent": 2,
+    "runtimePreviews": 2,
     "planned": 11,
     "browserQA": "pending"
   }

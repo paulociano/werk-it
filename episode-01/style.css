@@ -16,3 +16,7 @@ dialog{box-sizing:border-box;background:#fff2e4;color:#3b2049;border:4px solid #
 /* B006-01: decorative border only. Direct board children and grid remain unchanged. */
 #board{border:14px solid #69445f;border-image-source:url('../public/assets/ui/skins/board-frame.png');border-image-slice:160;border-image-width:1;border-image-repeat:stretch;padding:3px;box-shadow:inset 0 2px 5px #28172f88;background-clip:padding-box}
 @media(max-width:620px){#board{border-width:9px;padding:3px}}
+
+/* B006-02: ceramic skin. Keep focus outlines and semantic states visible; unchanged cell geometry. */
+:is(#board,#inventory) .cell:not(.generator):not(.locked):not(.selected):not(.drop-valid):not(.drop-invalid){background-image:url('../public/assets/ui/skins/cell.png');background-size:122% 122%;background-position:center;background-repeat:no-repeat;border-color:transparent;box-shadow:none}
+:is(#board,#inventory) .cell:not(.generator):not(.locked).empty:not(.selected):not(.drop-valid):not(.drop-invalid):before{opacity:.5}
