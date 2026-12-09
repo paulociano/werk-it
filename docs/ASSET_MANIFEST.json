@@ -2973,11 +2973,42 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Balão marfim com contorno plum, sem texto, cauda discreta"
+      "subject": "Balão marfim com contorno plum, sem texto, cauda discreta",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "52282c877c717546b0756298dd58e988bf6f47d7",
+      "masterSHA256": "c0da205fe7dcb9d896e6295961c27f6589d0f9291fa76e729fc835860298577c",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob hash matches repository; PNG RGBA inspected, all four corner alpha values zero",
+        "centerAlphaRange": [
+          252,
+          254
+        ],
+        "sourceCommit": "211cae88b1ffbbd79c42f8f2f94e338b7fcbdae3"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/speech-bubble.png",
+        "blobSha": "52282c877c717546b0756298dd58e988bf6f47d7",
+        "bytes": 1573781,
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Transparent original retained; live text over decorative bubble, responsive padding. Browser QA and optimization pending."
     },
     {
       "id": "ui.skin.phone-frame",
@@ -3157,10 +3188,10 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 7,
-    "runtimePreviews": 7,
+    "mastersPresent": 8,
+    "runtimePreviews": 8,
     "planned": 11,
     "browserQA": "pending",
-    "revision": "board frame v02"
+    "revision": "transparent button/HUD backing fix"
   }
 }
