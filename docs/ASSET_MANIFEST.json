@@ -3077,11 +3077,38 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Faísca dourada isolada, sem glow amplo"
+      "subject": "Faísca dourada isolada, sem glow amplo",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "bc80173e54e4b04876e872b37e6e4952fc4fba9c",
+      "masterSHA256": "9548faea7971574832c5e55312281d9eceee3fc8e0c3f5de1602dabf68d62651",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local original Git SHA-1 matches repository; PNG RGBA inspected; all four corner alpha values zero, center alpha 253",
+        "sourceCommit": "4d13d961ea19cdb0395be01a9c8783f498083cc6"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/sparkle.png",
+        "blobSha": "bc80173e54e4b04876e872b37e6e4952fc4fba9c",
+        "bytes": 549132,
+        "actualDimensions": [
+          1254,
+          1254
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original preserved; transparent sparkle sprite replaces square particles, with short radial expansion, rotation and fade. Existing reduced-motion guard remains. Optimization and browser QA pending."
     },
     {
       "id": "ui.skin.achievement-frame",
@@ -3219,8 +3246,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 9,
-    "runtimePreviews": 9,
+    "mastersPresent": 10,
+    "runtimePreviews": 10,
     "planned": 11,
     "browserQA": "pending",
     "revision": "transparent button/HUD backing fix"
