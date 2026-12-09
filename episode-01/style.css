@@ -92,3 +92,12 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 .hud{min-height:64px;padding:15px clamp(18px,3vw,32px);gap:3px}.hud span{padding:0;line-height:1.12}.hud small{margin-top:3px;line-height:1.1}
 @media(max-width:620px){.actions{gap:5px;margin:8px 1px 0}.actions button:not(.primary):not(.cell){min-height:48px;font-size:11px;padding:12px 5px}.order-action button.primary{min-height:48px;padding:13px 10px}.game-dock{gap:6px}.game-dock button:not(.primary):not(.cell){min-height:56px;padding:13px 9px}.game-dock img{width:22px;height:22px}.game-dock .dock-label{font-size:11px}.hud{min-height:60px;padding:14px 20px}}
 @media(max-width:480px){.game-dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.game-dock button:not(.primary):not(.cell){min-height:56px;padding:14px 12px}.game-dock .dock-content{gap:7px}.game-dock .dock-label{font-size:12px}.hud{padding:14px 24px}}
+
+/* B006-09: sculpted phone bezel; the live app scrolls inside the screen, never under the frame. */
+#phoneDialog.phone-dialog{width:min(94vw,430px);max-height:90dvh;padding:0;overflow:visible;background:transparent;border-style:solid;border-color:#69445f;border-width:30px 25px;border-image-source:url('../public/assets/ui/skins/phone-frame.png');border-image-slice:10% 16% 10% 16%;border-image-width:1;border-image-repeat:stretch;border-radius:0;box-shadow:none}
+#phoneDialog .phone-screen{background:#fff2e4;border-radius:8px;min-width:0;max-height:calc(90dvh - 60px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#92285f #ecd3c4;touch-action:pan-y}
+#phoneDialog .phone-top{border-radius:8px 8px 0 0;padding:12px 12px 10px}
+#phoneDialog .phone-chat{max-height:clamp(80px,25dvh,240px);min-height:70px;overscroll-behavior-y:contain}
+#phoneDialog .phone-choices button{min-height:44px;padding:9px 12px;overflow-wrap:anywhere}
+#phoneDialog button.phone-exit,#phoneDialog button#phoneReplay{min-height:50px;padding:13px 18px;margin:8px 12px}
+@media(max-width:420px){#phoneDialog.phone-dialog{border-width:24px 17px}#phoneDialog .phone-screen{max-height:calc(90dvh - 48px)}#phoneDialog .phone-top h2{font-size:23px}}

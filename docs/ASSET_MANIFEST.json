@@ -3025,11 +3025,42 @@
         576
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Moldura celular plum com centro transparente e sem tela desenhada"
+      "subject": "Moldura celular plum com centro transparente e sem tela desenhada",
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "0a7ed7fbfe591cb924b57dea6397b137adef88d5",
+      "masterSHA256": "9424f1852edd9f9113102289d9ebfba7a1a68f4054dce948342686602b0704f7",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local original Git SHA-1 matches repository; RGBA inspected; four corners alpha 0",
+        "centerAlphaRange": [
+          0,
+          1
+        ],
+        "sourceCommit": "306a835765e72ae3b7c8d4beba40942a02acbcf4"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/phone-frame.png",
+        "blobSha": "0a7ed7fbfe591cb924b57dea6397b137adef88d5",
+        "bytes": 1344811,
+        "actualDimensions": [
+          1024,
+          1536
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Decorative nine-slice smartphone frame around live Bateu screen. Inner scroll retains access to all answers and exit on short screens. Original master preserved; browser QA and optimization pending."
     },
     {
       "id": "ui.skin.sparkle",
@@ -3188,8 +3219,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 8,
-    "runtimePreviews": 8,
+    "mastersPresent": 9,
+    "runtimePreviews": 9,
     "planned": 11,
     "browserQA": "pending",
     "revision": "transparent button/HUD backing fix"
