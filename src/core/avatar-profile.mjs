@@ -1,0 +1,43 @@
+// Cosmetic profile is intentionally independent of campaign progression and save v3.
+export const PROFILE_KEY='werk-it.avatar.v1';
+export const PROFILE_VERSION=1;
+export const looks=Object.freeze({
+ 'preset-a':Object.freeze({label:'Mudança, meu amor',description:'Camiseta coral · cabelo ondulado',portrait:'characters/davi_portrait_neutral.png',available:true}),
+ 'work':Object.freeze({label:'Freela e boleto',description:'Look de trabalho · arte pendente',available:false}),
+ 'party':Object.freeze({label:'A noite é nossa',description:'Look de festa · arte pendente',available:false})
+});
+export const backdrops=Object.freeze({
+ coral:Object.freeze({label:'Coral pop'}),
+ jade:Object.freeze({label:'Verde-petróleo'}),
+ violet:Object.freeze({label:'Roxo camarim'})
+});
+export const defaults=Object.freeze({version:PROFILE_VERSION,look:'preset-a',backdrop:'coral'});
+const validLook=id=>typeof id==='string'&&Object.hasOwn(looks,id)&&looks[id].available;
+const validBackdrop=id=>typeof id==='string'&&Object.hasOwn(backdrops,id);
+export function validProfile(p){return !!p&&p.version===PROFILE_VERSION&&validLook(p.look)&&validBackdrop(p.backdrop);}
+export function readProfile(storage){
+ try{
+  const raw=storage.getItem(PROFILE_KEY);
+  if(raw===null)return {profile:{...defaults},status:'new'};
+  const p=JSON.parse(raw);
+  if(Number.isInteger(p?.version)&&p.version>PROFILE_VERSION)return {profile:{...defaults},status:'future'};
+  if(!validProfile(p))return {profile:{...defaults},status:'invalid'};
+  return {profile:{version:PROFILE_VERSION,look:p.look,backdrop:p.backdrop},status:'ok'};
+ }catch{return {profile:{...defaults},status:'unavailable'};}
+}
+export function writeProfile(storage,p){
+ if(!validProfile(p))return {ok:false,status:'invalid'};
+ try{
+  const old=storage.getItem(PROFILE_KEY);
+  if(old!==null){let parsed;try{parsed=JSON.parse(old)}catch{}
+   if(Number.isInteger(parsed?.version)&&parsed.version>PROFILE_VERSION)return {ok:false,status:'future'};
+  }
+  storage.setItem(PROFILE_KEY,JSON.stringify({version:PROFILE_VERSION,look:p.look,backdrop:p.backdrop}));
+  return {ok:true,status:'ok'};
+ }catch{return {ok:false,status:'unavailable'};}
+}
+export function updateProfile(p,patch){
+ const next={version:PROFILE_VERSION,look:patch.look??p.look,backdrop:patch.backdrop??p.backdrop};
+ return validProfile(next)?next:null;
+}
+export function daviPortrait(p){return looks[validLook(p?.look)?p.look:defaults.look].portrait;}

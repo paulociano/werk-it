@@ -80,3 +80,6 @@ HUD e navegação inferior sem molduras. [QA do atlas facial](qa/batch-007/index
 
 ## 0.9.2 — Dicas contextuais
 Ajuda opcional, sem gasto de energia/moedas ou ações automáticas. [Contrato e QA](docs/E09_HINTS.md). A campanha, os assets e o save v3 permanecem compatíveis.
+
+## 0.9.3 — Closet de Davi (fundação)
+[Contrato e QA](docs/E093_CLOSET.md) · [BATCH 008](prompts/BATCH_008.md). Perfil cosmético local separado do save da campanha; três fundos funcionais, um retrato existente, novos looks aguardando arte. Browser/device QA pendente.
