@@ -1,0 +1,11 @@
+import {rules as r} from '../src/core/campaign.mjs';
+import {rules as old} from '../src/core/e01.mjs';
+import {encode as oldEncode} from '../src/core/save.mjs';
+import {encode,decode,validState} from '../src/core/campaign-save.mjs';
+function check(x,m){if(!x)throw Error(m);console.log('PASS '+m);}
+const act=(s,a)=>{const x=r.transition(s,a);if(!x.ok)throw Error(x.message);if(!validState(x.state))throw Error('invalid state '+a.type);return x.state;};
+const indices=(s,f,l)=>s.board.flatMap((v,i)=>v?.kind==='item'&&v.family===f&&v.level===l?[i]:[]);
+function create(s,f,l){if(l===1)return act(s,{type:'spawn',family:f});s=create(s,f,l-1);s=create(s,f,l-1);const [from,to]=indices(s,f,l-1);return act(s,{type:'move',from,to});}
+let s=r.initial();check(validState(s),'initial');check(!r.transition(s,{type:'spawn',family:'beauty'}).ok&&!r.transition(s,{type:'spawn',family:'fashion'}).ok,'locked generators');check(JSON.stringify(decode(oldEncode(old.initial())))===JSON.stringify(s),'legacy new save migration');
+for(const o of r.orders){for(const q of o.requirements)s=create(s,q.family,q.level);s=act(s,{type:'deliver',id:o.id});check(!r.transition(s,{type:'deliver',id:o.id}).ok,'no duplicate '+o.id);const c=r.pendingScene(s);if(c){s=act(s,{type:'scene',id:c.id});check(!r.transition(s,{type:'scene',id:c.id}).ok,'no duplicate '+c.id);}if(o.id==='o05'){check(s.board[5].family==='beauty'&&s.board[6].kind==='locked','beauty only after E01');const legacy={...s,board:s.board.map((v,i)=>i===5?{kind:'locked'}:v)};check(JSON.stringify(decode(oldEncode(legacy)))===JSON.stringify(s),'completed E01 migration');}if(o.id==='o06')check(s.board[6].family==='fashion','fashion after gate');check(JSON.stringify(decode(encode(s)))===JSON.stringify(s),'save roundtrip '+o.id);}
+check(s.completed.length===10&&s.unlockedScenes.length===6&&s.stars===0&&s.coins===175&&s.energy===62,'complete route rewards and energy');check(!r.nextOrder(s)&&!r.pendingScene(s),'campaign complete');

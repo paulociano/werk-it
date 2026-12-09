@@ -1664,10 +1664,35 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/environments/apartment_a1_wide_master_v01.png",
+      "repositoryBlobSha": "070b965bafff255c0feb93de5dc8ea865825efc6",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "partial",
+      "exportStatus": "runtime_preview_original_blob",
+      "actualExportDimensions": [
+        1536,
+        1024
+      ],
+      "exportRepositoryBlobSha": "070b965bafff255c0feb93de5dc8ea865825efc6",
+      "uploadVerification": {
+        "format": "PNG",
+        "bytes": 2594995,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "dimensionsMatch": true,
+        "effectiveTransparency": null
+      },
+      "reviewNotes": "PNG signature/IHDR verified; exact original blob used as preview. Pixel alpha, identity, camera continuity and visual approval pending."
     },
     {
       "id": "char.davi.portrait.neutral",
@@ -1680,10 +1705,35 @@
         1024
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/characters/davi_portrait_neutral_master_v01.png",
+      "repositoryBlobSha": "148a7ce789d57d11e70dcc07c51232f46761c8a2",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "partial",
+      "exportStatus": "runtime_preview_original_blob",
+      "actualExportDimensions": [
+        1254,
+        1254
+      ],
+      "exportRepositoryBlobSha": "148a7ce789d57d11e70dcc07c51232f46761c8a2",
+      "uploadVerification": {
+        "format": "PNG",
+        "bytes": 1890130,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "dimensionsMatch": false,
+        "effectiveTransparency": null
+      },
+      "reviewNotes": "PNG signature/IHDR verified; exact original blob used as preview. Pixel alpha, identity, camera continuity and visual approval pending."
     },
     {
       "id": "char.dalia.portrait.neutral",
@@ -1694,6 +1744,311 @@
       "targetDimensions": [
         1024,
         1024
+      ],
+      "alphaRequired": true,
+      "status": "generated",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/characters/dalia_portrait_neutral_master_v01.png",
+      "repositoryBlobSha": "bf76c58980180d4bf84489e0bc4bdb59eb7909c5",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "partial",
+      "exportStatus": "runtime_preview_original_blob",
+      "actualExportDimensions": [
+        1254,
+        1254
+      ],
+      "exportRepositoryBlobSha": "bf76c58980180d4bf84489e0bc4bdb59eb7909c5",
+      "uploadVerification": {
+        "format": "PNG",
+        "bytes": 2295349,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "dimensionsMatch": false,
+        "effectiveTransparency": null
+      },
+      "reviewNotes": "PNG signature/IHDR verified; exact original blob used as preview. Pixel alpha, identity, camera continuity and visual approval pending."
+    },
+    {
+      "id": "item.beauty.01",
+      "promptId": "B004-01",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_01_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.beauty.02",
+      "promptId": "B004-02",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_02_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.beauty.03",
+      "promptId": "B004-03",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_03_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.beauty.04",
+      "promptId": "B004-04",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_04_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.beauty.05",
+      "promptId": "B004-05",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_05_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.beauty.06",
+      "promptId": "B004-06",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/beauty/beauty_06_master_v01.png",
+      "exportPath": "public/assets/items/beauty/beauty_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "gen.beauty",
+      "promptId": "B004-07",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/generators/gen_beauty_master_v01.png",
+      "exportPath": "public/assets/generators/gen_beauty.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.01",
+      "promptId": "B004-08",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_01_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.02",
+      "promptId": "B004-09",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_02_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.03",
+      "promptId": "B004-10",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_03_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.04",
+      "promptId": "B004-11",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_04_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.05",
+      "promptId": "B004-12",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_05_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "item.fashion.06",
+      "promptId": "B004-13",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/items/fashion/fashion_06_master_v01.png",
+      "exportPath": "public/assets/items/fashion/fashion_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "gen.fashion",
+      "promptId": "B004-14",
+      "batch": "BATCH_004",
+      "masterPath": "art-source/masters/generators/gen_fashion_master_v01.png",
+      "exportPath": "public/assets/generators/gen_fashion.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
       ],
       "alphaRequired": true,
       "status": "planned",
@@ -1754,7 +2109,8 @@
   "batches": [
     "001",
     "BATCH_002",
-    "BATCH_003"
+    "BATCH_003",
+    "BATCH_004"
   ],
   "lastHumanPlaytest": {
     "date": "2026-12-09",
@@ -1782,5 +2138,13 @@
     "visualQA": "human_playtest_approved",
     "mastersPreserved": true,
     "approvalDate": "2026-12-09"
+  },
+  "lastBatch003Audit": {
+    "date": "2026-12-09",
+    "mastersLocated": 3,
+    "runtimePreviews": 3,
+    "artisticApproval": "pending",
+    "technicalReview": "PNG IHDR only; actual transparency and dimensions exception need QA",
+    "correctedDoubleExtension": true
   }
 }

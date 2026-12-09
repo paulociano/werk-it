@@ -65,3 +65,6 @@ Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local ex
 
 ## E01 0.5
 [Apartamento e diálogos](docs/E01_APARTMENT_005.md), [BATCH 003](prompts/BATCH_003.md). A0 integrado, A1 e retratos aguardam assets; fallback identificado. Save e regras preservados. Playtest 0.4 parcial 7/8, QA isolado não confirmado.
+
+## 0.6 — E02 and BATCH 003
+[Implementation and QA](docs/E02_006.md) · [BATCH 004 prompts](prompts/BATCH_004.md). E02 rules and migration, preview artwork pending visual approval; Bateu! pending.
