@@ -3822,6 +3822,174 @@
         "notes": "Unchanged source preview, target downsampling and visual QA pending."
       },
       "runtimeNotes": "Integrated original-resolution preview; optimization, crop and browser QA pending."
+    },
+    {
+      "id": "char.davi.portrait.work",
+      "promptId": "B008-01",
+      "batch": "BATCH_008",
+      "masterPath": "art-source/masters/characters/davi_work_portrait_master_v01.png",
+      "exportPath": "public/assets/characters/davi_work_portrait.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "targetStyleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "6765d3b56c9cdd4ccd44e1507c1076e92a12d873",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "normalized_runtime_preview_pass_master_exceptions",
+      "visualReviewStatus": "preview_review_pass_final_human_pending",
+      "uploadVerification": {
+        "sourceCommit": "86be57b820438cea8701df6cfbd215568422ce43",
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "crcAndAdler": "pass",
+        "dimensionsMatch": false,
+        "originalPadding": [
+          19,
+          17,
+          0,
+          0
+        ],
+        "effectiveTransparency": true
+      },
+      "runtimePreview": {
+        "path": "public/assets/characters/davi_work_portrait.png",
+        "blobSha": "29f2344b552ef82067a04d16715415315a7c975b",
+        "bytes": 1347075,
+        "actualDimensions": [
+          1024,
+          1024
+        ],
+        "normalized": true,
+        "method": "premultiplied-alpha bilinear resampling to 960 square, centered in 1024 square; encode/decode pixel equality verified",
+        "minimumTransparentPadding": 32,
+        "unsafeMarginPixels": 0,
+        "transparentPixels": 550330,
+        "alphaAtLeast240Pixels": 481061,
+        "approval": "technical_preview_only"
+      },
+      "reviewNotes": "Source bust bottom touches edge, matching original portrait convention; normalization adds padding but cannot reconstruct cropped source shoulders. Appearance visually consistent in small preview; final human and runtime browser QA pending."
+    },
+    {
+      "id": "char.davi.portrait.party",
+      "promptId": "B008-02",
+      "batch": "BATCH_008",
+      "masterPath": "art-source/masters/characters/davi_party_portrait_master_v01.png",
+      "exportPath": "public/assets/characters/davi_party_portrait.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "targetStyleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "0af0c46773942c099befdb8189931c56d58c74f6",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "normalized_runtime_preview_pass_master_exceptions",
+      "visualReviewStatus": "preview_review_pass_final_human_pending",
+      "uploadVerification": {
+        "sourceCommit": "86be57b820438cea8701df6cfbd215568422ce43",
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "crcAndAdler": "pass",
+        "dimensionsMatch": false,
+        "originalPadding": [
+          33,
+          15,
+          4,
+          0
+        ],
+        "effectiveTransparency": true
+      },
+      "runtimePreview": {
+        "path": "public/assets/characters/davi_party_portrait.png",
+        "blobSha": "1169e24fc0a85a9861023115eb9635fa503988fc",
+        "bytes": 1301346,
+        "actualDimensions": [
+          1024,
+          1024
+        ],
+        "normalized": true,
+        "method": "premultiplied-alpha bilinear resampling to 960 square, centered in 1024 square; encode/decode pixel equality verified",
+        "minimumTransparentPadding": 32,
+        "unsafeMarginPixels": 0,
+        "transparentPixels": 559506,
+        "alphaAtLeast240Pixels": 471759,
+        "approval": "technical_preview_only"
+      },
+      "reviewNotes": "Source bust bottom touches edge, matching original portrait convention; normalization adds padding but cannot reconstruct cropped source shoulders. Appearance visually consistent in small preview; final human and runtime browser QA pending."
+    },
+    {
+      "id": "char.davi.portrait.neutral.normalized",
+      "promptId": "B003-02",
+      "batch": "BATCH_008",
+      "masterPath": "art-source/masters/characters/davi_portrait_neutral_master_v01.png",
+      "exportPath": "public/assets/characters/davi_portrait_neutral_1024.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "targetStyleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "148a7ce789d57d11e70dcc07c51232f46761c8a2",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "normalized_runtime_preview_pass_master_exceptions",
+      "visualReviewStatus": "preview_review_pass_final_human_pending",
+      "uploadVerification": {
+        "sourceCommit": "86be57b820438cea8701df6cfbd215568422ce43",
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "crcAndAdler": "pass",
+        "dimensionsMatch": false,
+        "originalPadding": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "effectiveTransparency": true
+      },
+      "runtimePreview": {
+        "path": "public/assets/characters/davi_portrait_neutral_1024.png",
+        "blobSha": "6d4e24c7bbd6763dd37762552f165c8f091489b0",
+        "bytes": 1349646,
+        "actualDimensions": [
+          1024,
+          1024
+        ],
+        "normalized": true,
+        "method": "premultiplied-alpha bilinear resampling to 960 square, centered in 1024 square; encode/decode pixel equality verified",
+        "minimumTransparentPadding": 32,
+        "unsafeMarginPixels": 0,
+        "transparentPixels": 565493,
+        "alphaAtLeast240Pixels": 463969,
+        "approval": "technical_preview_only"
+      },
+      "reviewNotes": "Source bust bottom touches edge, matching original portrait convention; normalization adds padding but cannot reconstruct cropped source shoulders. Appearance visually consistent in small preview; final human and runtime browser QA pending."
     }
   ],
   "lastUploadAudit": {
@@ -3958,5 +4126,14 @@
       "char.davi.expressions"
     ],
     "browserQA": "pending"
+  },
+  "lastBatch008Audit": {
+    "sourceCommit": "86be57b820438cea8701df6cfbd215568422ce43",
+    "normalizedExports": 3,
+    "margin": 32,
+    "unsafePixels": 0,
+    "masterExceptions": "1254 square instead of 1024; lower-edge bust framing, work right edge low-alpha contact; no synthetic reconstruction",
+    "test": "PASS 35 avatar profile checks",
+    "browser": "pending"
   }
 }

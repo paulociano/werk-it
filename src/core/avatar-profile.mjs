@@ -2,9 +2,9 @@
 export const PROFILE_KEY='werk-it.avatar.v1';
 export const PROFILE_VERSION=1;
 export const looks=Object.freeze({
- 'preset-a':Object.freeze({label:'Mudança, meu amor',description:'Camiseta coral · cabelo ondulado',portrait:'characters/davi_portrait_neutral.png',available:true}),
- 'work':Object.freeze({label:'Freela e boleto',description:'Look de trabalho · arte pendente',available:false}),
- 'party':Object.freeze({label:'A noite é nossa',description:'Look de festa · arte pendente',available:false})
+ 'preset-a':Object.freeze({label:'Mudança, meu amor',description:'Camiseta coral · cabelo ondulado',portrait:'characters/davi_portrait_neutral_1024.png',available:true}),
+ 'work':Object.freeze({label:'Freela e boleto',description:'Camisa verde-petróleo · camiseta creme',portrait:'characters/davi_work_portrait.png',available:true}),
+ 'party':Object.freeze({label:'A noite é nossa',description:'Camisa de cetim violeta',portrait:'characters/davi_party_portrait.png',available:true})
 });
 export const backdrops=Object.freeze({
  coral:Object.freeze({label:'Coral pop'}),
@@ -41,3 +41,11 @@ export function updateProfile(p,patch){
  return validProfile(next)?next:null;
 }
 export function daviPortrait(p){return looks[validLook(p?.look)?p.look:defaults.look].portrait;}
+
+// Expression crops are outfit-specific. Base expressions must never override a new look.
+export function daviPortraitCandidates(profile,line,registered=[]){
+ const look=validLook(profile?.look)?profile.look:defaults.look;
+ const neutral=daviPortrait(profile);
+ const candidates=look===defaults.look?[...registered.filter(path=>path!==line.portrait),neutral,line.portrait]:[neutral];
+ return [...new Set(candidates.filter(Boolean))];
+}

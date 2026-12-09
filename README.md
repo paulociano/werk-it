@@ -83,3 +83,6 @@ Ajuda opcional, sem gasto de energia/moedas ou ações automáticas. [Contrato e
 
 ## 0.9.3 — Closet de Davi (fundação)
 [Contrato e QA](docs/E093_CLOSET.md) · [BATCH 008](prompts/BATCH_008.md). Perfil cosmético local separado do save da campanha; três fundos funcionais, um retrato existente, novos looks aguardando arte. Browser/device QA pendente.
+
+## 0.9.3.1 — BATCH 008 integrado
+Três looks selecionáveis, retratos normalizados 1024×1024 com margens de 32px; roupa selecionada preservada nos diálogos. Masters mantidos; [QA e exceções](docs/E093_CLOSET.md). Revisão humana e navegador pendentes.

@@ -1,9 +1,11 @@
-import {PROFILE_KEY,defaults,validProfile,readProfile,writeProfile,updateProfile,daviPortrait} from '../src/core/avatar-profile.mjs';
+import {PROFILE_KEY,defaults,validProfile,readProfile,writeProfile,updateProfile,daviPortrait,daviPortraitCandidates} from '../src/core/avatar-profile.mjs';
 let n=0;function check(x,m){if(!x)throw Error(m);n++;}
 const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
 check(readProfile(storage).status==='new','fresh profile');
 check(validProfile(defaults),'valid default');
-check(updateProfile(defaults,{look:'party'})===null,'unavailable artwork cannot be selected');
+check(updateProfile(defaults,{look:'party'}).look==='party','party enabled');
+check(updateProfile(defaults,{look:'work'}).look==='work','work enabled');
+check(updateProfile(defaults,{look:'unknown'})===null,'unknown look rejected');
 check(updateProfile(defaults,{look:'__proto__'})===null,'prototype key rejected');
 check(updateProfile(defaults,{backdrop:'bogus'})===null,'unknown backdrop rejected');
 const chosen=updateProfile(defaults,{backdrop:'jade'});
@@ -11,13 +13,13 @@ check(chosen.backdrop==='jade'&&defaults.backdrop==='coral','pure preview');
 check(readProfile(storage).profile.backdrop==='coral','draft not persisted');
 check(writeProfile(storage,chosen).ok,'save choice');
 check(readProfile(storage).profile.backdrop==='jade','reload persists');
-check(daviPortrait(chosen)==='characters/davi_portrait_neutral.png','approved portrait only');
+check(daviPortrait(chosen)==='characters/davi_portrait_neutral_1024.png','normalized base portrait');
 check(daviPortrait({look:'missing'})===daviPortrait(defaults),'missing art fallback');
-check(!writeProfile(storage,{...chosen,look:'work'}).ok,'reject pending look on write');
+check(!writeProfile(storage,{...chosen,look:'unknown'}).ok,'reject unknown look on write');
 check(readProfile(storage).profile.backdrop==='jade','failed write leaves previous choice');
 map.set(PROFILE_KEY,'{broken');check(readProfile(storage).status==='unavailable','malformed JSON safe fallback');
 check(writeProfile(storage,defaults).ok,'explicit reset repairs corrupt record');
-map.set(PROFILE_KEY,JSON.stringify({version:1,look:'party',backdrop:'jade'}));check(readProfile(storage).status==='invalid','invalid profile falls back');
+map.set(PROFILE_KEY,JSON.stringify({version:1,look:'unknown',backdrop:'jade'}));check(readProfile(storage).status==='invalid','invalid profile falls back');
 const future=JSON.stringify({version:2,look:'future'});map.set(PROFILE_KEY,future);
 check(readProfile(storage).status==='future','future version detected');
 check(!writeProfile(storage,defaults).ok&&map.get(PROFILE_KEY)===future,'future version preserved');
@@ -26,4 +28,14 @@ check(readProfile(denied).status==='unavailable','storage denial safe');
 check(!writeProfile(denied,defaults).ok,'no false write success');
 const quota={getItem:k=>null,setItem(){throw Error('quota')}};
 check(!writeProfile(quota,defaults).ok,'quota error reported');
+const line={portrait:'characters/davi_portrait_neutral.png'},expr='characters/davi_expressions/laugh.png';
+check(daviPortraitCandidates(defaults,line,[expr,line.portrait]).join('|')===[expr,daviPortrait(defaults),line.portrait].join('|'),'base expressions only when registered');
+map.delete(PROFILE_KEY);
+for(const [look,path] of [['work','characters/davi_work_portrait.png'],['party','characters/davi_party_portrait.png']]){
+ const p=updateProfile(defaults,{look,backdrop:'violet'});
+ check(validProfile(p),'valid '+look);check(writeProfile(storage,p).ok,'save '+look);
+ check(readProfile(storage).profile.look===look,'reload '+look);check(daviPortrait(p)===path,'correct art '+look);
+ check(daviPortraitCandidates(p,line,[expr,line.portrait]).join('|')===path,'no mismatched shirt expressions or fallback '+look);
+}
+check(daviPortraitCandidates({look:'bogus'},line,[])[0]===daviPortrait(defaults),'unknown look fallback');
 console.log('PASS '+n+' avatar profile checks');
