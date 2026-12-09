@@ -28,7 +28,7 @@ export function portraitCandidates(line,art=availableArt){
  return [...new Set([line.expressionPortrait,line.portrait].filter(path=>path&&art.has(path)))];
 }
 // Add frame paths here only after upload, crop/alpha QA and explicit integration.
-export const availableExpressionArt=new Set();
+export const availableExpressionArt=new Set(["characters/dalia_expressions/laugh.png","characters/dalia_expressions/surprise.png","characters/dalia_expressions/shade.png","characters/dalia_expressions/indignation.png","characters/dalia_expressions/determination.png","characters/dalia_expressions/emotion.png","characters/caio_expressions/shy-smile.png","characters/caio_expressions/laugh.png","characters/caio_expressions/surprise.png","characters/caio_expressions/gentle-irony.png","characters/caio_expressions/concern.png","characters/caio_expressions/determination.png"]);
 for(const path of availableExpressionArt)availableArt.add(path);
 
 export function dialogue(c){return c.lines.map((line,i)=>{const split=line.indexOf(': '),speaker=split<0?'Narrador':line.slice(0,split);const requested=Object.hasOwn(sceneExpressions,c.id)?sceneExpressions[c.id][i]:null;const expressionPortrait=expressionPath(speaker,requested);return {id:c.id+'.line'+(i+1),speaker,text:split<0?line:line.slice(split+2),portrait:Object.hasOwn(portraits,speaker)?portraits[speaker]:null,expression:expressionPortrait?requested:null,expressionPortrait};});}

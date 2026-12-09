@@ -3377,12 +3377,34 @@
         1024
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Atlas 3×2 de bustos: gargalhada, espanto, deboche, constrangimento, determinação, tristeza. Derivar estritamente dos masters Davi aprovados; recortes separados antes de runtime.",
-      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+      "runtimeNotes": "Blocked: all six cells have alpha >32 touching both lateral edges. Preserve v01 and neutral fallback; request corrected v02.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/characters/davi_expressions_master_v01.png",
+      "repositoryBlobSha": "760eff41b901f2f92a3bfe08b3f931552b63132e",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "failed_edge_clearance",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2404438,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector."
     },
     {
       "id": "char.dalia.expressions",
@@ -3399,12 +3421,106 @@
         1024
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Atlas 3×2: gargalhada, espanto, deboche, indignação, determinação, emoção. Identidade Dália aprovada, peruca magenta mecha prateada, pintinha sob olho direito; recortes separados.",
-      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+      "runtimeNotes": "Six individual preview frames registered; visual identity/order and browser QA pending.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/characters/dalia_expressions_master_v01.png",
+      "repositoryBlobSha": "bf9b55a934bf8205b2a927727dff76aef772e08b",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2945213,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "runtimeExport": {
+        "path": "public/assets/characters/dalia_expressions.png",
+        "blobSha": "bf9b55a934bf8205b2a927727dff76aef772e08b",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "status": "preview",
+        "notes": "Unchanged staging atlas; individual lossless crops are used in runtime."
+      },
+      "frameExports": [
+        {
+          "path": "public/assets/characters/dalia_expressions/laugh.png",
+          "blobSha": "09f2c4bf08c39040be1cac039bd9c13d7bd59339",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/dalia_expressions/surprise.png",
+          "blobSha": "9ec9cc37cadcb05a0fc4fd9f7bb7efb65d3a58da",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/dalia_expressions/shade.png",
+          "blobSha": "919b05aa5a2a16e5e21e00826a9b2365dbd2393c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/dalia_expressions/indignation.png",
+          "blobSha": "61e102b87c2d2869989332795757be9f27d6d1af",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/dalia_expressions/determination.png",
+          "blobSha": "202c2b908ddd9ce27e2b2ad61d5b61c0372efa60",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/dalia_expressions/emotion.png",
+          "blobSha": "d2ec4a071a8bc8dd4d1eca2751fabb054ae9fad3",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        }
+      ]
     },
     {
       "id": "char.caio.expressions",
@@ -3421,12 +3537,106 @@
         1024
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Atlas 3×2: sorriso tímido, riso, surpresa, ironia suave, preocupação, determinação. Depende da aprovação do retrato Caio; recortes separados.",
-      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+      "runtimeNotes": "Six individual preview frames registered; visual identity/order and browser QA pending.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/characters/caio_expressions_master_v01.png",
+      "repositoryBlobSha": "0a946f5a426297a429a4da4b048b73ee2ae5d4e7",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2619901,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "runtimeExport": {
+        "path": "public/assets/characters/caio_expressions.png",
+        "blobSha": "0a946f5a426297a429a4da4b048b73ee2ae5d4e7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "status": "preview",
+        "notes": "Unchanged staging atlas; individual lossless crops are used in runtime."
+      },
+      "frameExports": [
+        {
+          "path": "public/assets/characters/caio_expressions/shy-smile.png",
+          "blobSha": "c0f68cacdb5568914e1e96f24c3c9757d12be859",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/caio_expressions/laugh.png",
+          "blobSha": "a36c4f472eef1ee3749ae01d51d4568a6679c6cc",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/caio_expressions/surprise.png",
+          "blobSha": "e04b5843349613765e9da933b67b35bea717e4b7",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/caio_expressions/gentle-irony.png",
+          "blobSha": "196f14674d88118568effbe3c9a27e58d0c463bd",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/caio_expressions/concern.png",
+          "blobSha": "afea1558d94559017375103bfa6ff0d9bbbf8944",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        },
+        {
+          "path": "public/assets/characters/caio_expressions/determination.png",
+          "blobSha": "30a8d6bb2cfeb88e977d650314115d2a0a8f5630",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alpha": true,
+          "technicalQA": "pixel-identical crop roundtrip, alpha and visible edge clearance passed"
+        }
+      ]
     },
     {
       "id": "ui.environment.background",
@@ -3443,11 +3653,44 @@
         800
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Fundo ambiental discreto, textura de bastidores em ameixa e petróleo, sem competir com objetos ou textos."
+      "subject": "Fundo ambiental discreto, textura de bastidores em ameixa e petróleo, sem competir com objetos ou textos.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/ui/environment_background_master_v01.png",
+      "repositoryBlobSha": "82b68300f316c0849754e78f38163f2f235aa875",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2272413,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": null,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "runtimeExport": {
+        "path": "public/assets/ui/environment_background.png",
+        "blobSha": "82b68300f316c0849754e78f38163f2f235aa875",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "status": "preview",
+        "notes": "Unchanged source preview, target downsampling and visual QA pending."
+      },
+      "runtimeNotes": "Integrated original-resolution preview; optimization, crop and browser QA pending."
     },
     {
       "id": "ui.splash",
@@ -3464,11 +3707,44 @@
         800
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Arte de abertura, composição com espaço para logo real e CTA em DOM. Identidade visual dos personagens depende de referências aprovadas."
+      "subject": "Arte de abertura, composição com espaço para logo real e CTA em DOM. Identidade visual dos personagens depende de referências aprovadas.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/ui/splash_master_v01.png",
+      "repositoryBlobSha": "48f045047d8ab6415336a16f57995acee1d20a37",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2863664,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": null,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "runtimeExport": {
+        "path": "public/assets/ui/splash.png",
+        "blobSha": "48f045047d8ab6415336a16f57995acee1d20a37",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "status": "preview",
+        "notes": "Unchanged source preview, target downsampling and visual QA pending."
+      },
+      "runtimeNotes": "Integrated original-resolution preview; optimization, crop and browser QA pending."
     },
     {
       "id": "ui.loading",
@@ -3485,11 +3761,44 @@
         640
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Fundo de carregamento cômico, bastidores de montação, espaço para dicas e progresso real em DOM. Não desenhar barra nem texto."
+      "subject": "Fundo de carregamento cômico, bastidores de montação, espaço para dicas e progresso real em DOM. Não desenhar barra nem texto.",
+      "canonicalPathPresent": true,
+      "uploadStatus": "uploaded_exact_path",
+      "actualRepositoryPath": "art-source/masters/ui/loading_master_v01.png",
+      "repositoryBlobSha": "699513f2507a30de98eaf1b2de2d77ed6452fa3f",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-09",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2645470,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": null,
+        "dimensionsMatch": true
+      },
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "runtimeExport": {
+        "path": "public/assets/ui/loading.png",
+        "blobSha": "699513f2507a30de98eaf1b2de2d77ed6452fa3f",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "status": "preview",
+        "notes": "Unchanged source preview, target downsampling and visual QA pending."
+      },
+      "runtimeNotes": "Integrated original-resolution preview; optimization, crop and browser QA pending."
     }
   ],
   "lastUploadAudit": {
@@ -3619,8 +3928,12 @@
   "lastBatch007Audit": {
     "date": "2026-12-09",
     "planned": 10,
-    "mastersPresent": 4,
-    "runtimePreviews": 4,
+    "mastersPresent": 10,
+    "runtimePreviews": 9,
+    "individualExpressionFrames": 12,
+    "blocked": [
+      "char.davi.expressions"
+    ],
     "browserQA": "pending"
   }
 }

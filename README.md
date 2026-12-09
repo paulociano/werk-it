@@ -71,3 +71,6 @@ Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local ex
 
 ## 0.8 — Game feel, som e Bateu!
 [Detalhes v0.7](docs/E07_GAME_FEEL.md) · [Detalhes v0.8](docs/E08_BATEU_AUDIO.md). Desenvolvimento direto na main. Interface de jogo, 14 previews B004, seis cenas cômicas, efeitos audiovisuais e minigame opcional com save v3. QA visual/device e assets finais ainda pendentes.
+
+## 0.9 — BATCH 007 preview
+[Integration and QA](docs/BATCH_007_ART.md). Twelve expression portraits for Dália and Caio, real opening art and save-initialization background, environmental UI art. Davi expressions blocked by lateral edge contact; neutral retained. All ten masters received. Browser QA and visual approval pending.
