@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleVersion": "camp_pop_1.1",
   "batch": "001",
-  "notes": "Batch 001: all eleven canonical masters artistically approved by user on 2026-12-08; original blobs preserved. Seven runtime PNG exports generated and byte/format validated on 2026-12-09. Technical QA remains partial: margin, pivot and board readability require visual review. Master dimensions intentionally unchanged.",
+  "notes": "Batch 001: eleven masters artistically approved by user on 2026-12-08. Seven 256x256 RGBA runtime exports normalized proportionally on 2026-12-09. Technical margin metric passed; visual 48/64px, pivot and board review pending. Masters unchanged.",
   "assets": [
     {
       "id": "char.davi.preset_a.master",
@@ -191,8 +191,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.505859375,
-        0.9453125
+        0.501953125,
+        0.91015625
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -223,14 +223,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "90afcb2517a841614accc65760df7f6973028ce7"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "a885d9b4a4f2c300e1d8624f4f24c46425cfe930",
+      "exportRepositoryBlobSha": "172aeb1442d07f59433bfea4e4685e44314b1b0f",
       "actualExportDimensions": [
         256,
         256
@@ -245,30 +245,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 37229,
-          "partial": 27667,
-          "opaque": 640
+          "transparent": 42610,
+          "partial": 22397,
+          "opaque": 529
         },
         "alpha128Bounds": [
-          47,
-          7,
-          211,
-          241
+          55,
+          23,
+          201,
+          232
         ],
         "occupancy": [
-          0.64453125,
-          0.91796875
+          0.57421875,
+          0.8203125
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.505859375,
-          0.9453125
+          0.501953125,
+          0.91015625
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "a885d9b4a4f2c300e1d8624f4f24c46425cfe930",
+          "previousOccupancy": [
+            0.64453125,
+            0.91796875
+          ],
+          "scale": 0.8936170212765957,
+          "translation": [
+            12.276595744680861,
+            16.744680851063833
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "a885d9b4a4f2c300e1d8624f4f24c46425cfe930"
     },
     {
       "id": "item.coffee.02",
@@ -294,8 +307,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.48828125,
-        0.9375
+        0.5,
+        0.8984375
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -326,14 +339,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "fcd7b631ed128140b3357c4d9351b02c283b899e",
+      "exportRepositoryBlobSha": "cbffbc48776559f7868fe9bbe4541fa88857f36e",
       "actualExportDimensions": [
         256,
         256
@@ -348,30 +361,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 29033,
-          "partial": 35627,
-          "opaque": 876
+          "transparent": 33587,
+          "partial": 31195,
+          "opaque": 754
         },
         "alpha128Bounds": [
-          12,
-          20,
-          237,
-          239
+          23,
+          26,
+          232,
+          229
         ],
         "occupancy": [
-          0.8828125,
-          0.859375
+          0.8203125,
+          0.796875
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.48828125,
-          0.9375
+          0.5,
+          0.8984375
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "fcd7b631ed128140b3357c4d9351b02c283b899e",
+          "previousOccupancy": [
+            0.8828125,
+            0.859375
+          ],
+          "scale": 0.9292035398230089,
+          "translation": [
+            11.849557522123888,
+            7.203539823008853
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "fcd7b631ed128140b3357c4d9351b02c283b899e"
     },
     {
       "id": "item.coffee.03",
@@ -397,8 +423,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.49609375,
-        0.953125
+        0.5,
+        0.8984375
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -429,14 +455,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "7dc57289d046579e055e071ab7b2534cf58acb24"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "0c15b64f779277e8ea3b7e13316bfa04dedc1a1a",
+      "exportRepositoryBlobSha": "5b16ef20204ee35fdd83c33ebbe7b4ff17ed866e",
       "actualExportDimensions": [
         256,
         256
@@ -451,30 +477,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 27113,
-          "partial": 37610,
-          "opaque": 813
+          "transparent": 35235,
+          "partial": 29626,
+          "opaque": 675
         },
         "alpha128Bounds": [
-          8,
-          12,
-          245,
-          243
+          23,
+          26,
+          232,
+          229
         ],
         "occupancy": [
-          0.9296875,
-          0.90625
+          0.8203125,
+          0.796875
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.49609375,
-          0.953125
+          0.5,
+          0.8984375
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "0c15b64f779277e8ea3b7e13316bfa04dedc1a1a",
+          "previousOccupancy": [
+            0.9296875,
+            0.90625
+          ],
+          "scale": 0.8823529411764706,
+          "translation": [
+            15.941176470588232,
+            15.058823529411768
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "0c15b64f779277e8ea3b7e13316bfa04dedc1a1a"
     },
     {
       "id": "item.coffee.04",
@@ -500,8 +539,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.4921875,
-        0.96875
+        0.5,
+        0.89453125
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -532,14 +571,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "53de192cae6c05098107a160fb4b25ebbcc5ae38"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "bce0f24eafb3292ade59b40b4d0c486d8c196c8f",
+      "exportRepositoryBlobSha": "6d4722546ad923011f653b9c75c41857c47900a1",
       "actualExportDimensions": [
         256,
         256
@@ -554,30 +593,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 27161,
-          "partial": 37498,
-          "opaque": 877
+          "transparent": 36700,
+          "partial": 28128,
+          "opaque": 708
         },
         "alpha128Bounds": [
-          4,
-          13,
-          247,
-          247
+          23,
+          27,
+          232,
+          228
         ],
         "occupancy": [
-          0.953125,
-          0.91796875
+          0.8203125,
+          0.7890625
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.4921875,
-          0.96875
+          0.5,
+          0.89453125
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "bce0f24eafb3292ade59b40b4d0c486d8c196c8f",
+          "previousOccupancy": [
+            0.953125,
+            0.91796875
+          ],
+          "scale": 0.860655737704918,
+          "translation": [
+            19.55737704918033,
+            15.684426229508205
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "bce0f24eafb3292ade59b40b4d0c486d8c196c8f"
     },
     {
       "id": "item.coffee.05",
@@ -603,8 +655,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.509765625,
-        0.99609375
+        0.501953125,
+        0.91015625
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -635,14 +687,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "826c0c25db58a381017b134f88e4bee1735fccae",
+      "exportRepositoryBlobSha": "4ee832a7c54f5175c3951fd67a23d6f8e19e9145",
       "actualExportDimensions": [
         256,
         256
@@ -657,30 +709,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 19190,
-          "partial": 45380,
-          "opaque": 966
+          "transparent": 32661,
+          "partial": 32116,
+          "opaque": 759
         },
         "alpha128Bounds": [
-          13,
-          4,
-          247,
-          254
+          30,
+          23,
+          226,
+          232
         ],
         "occupancy": [
-          0.91796875,
-          0.98046875
+          0.76953125,
+          0.8203125
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.509765625,
-          0.99609375
+          0.501953125,
+          0.91015625
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "826c0c25db58a381017b134f88e4bee1735fccae",
+          "previousOccupancy": [
+            0.91796875,
+            0.98046875
+          ],
+          "scale": 0.8366533864541833,
+          "translation": [
+            18.816733067729075,
+            19.653386454183263
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "826c0c25db58a381017b134f88e4bee1735fccae"
     },
     {
       "id": "item.coffee.06",
@@ -706,8 +771,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.49609375,
-        0.9921875
+        0.5,
+        0.91015625
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -738,14 +803,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "58145be6109d54e0d2e455f2b9f44b4387d6c605"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "d3f6ff7fa621298de40c03fcc2ebe1e2c16bed94",
+      "exportRepositoryBlobSha": "8a2efe2031c7501deb90c730f018a8ff708353b3",
       "actualExportDimensions": [
         256,
         256
@@ -760,30 +825,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 16176,
-          "partial": 48475,
-          "opaque": 885
+          "transparent": 31072,
+          "partial": 33723,
+          "opaque": 741
         },
         "alpha128Bounds": [
-          3,
-          1,
-          250,
-          253
+          25,
+          23,
+          230,
+          232
         ],
         "occupancy": [
-          0.96875,
-          0.98828125
+          0.8046875,
+          0.8203125
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.49609375,
-          0.9921875
+          0.5,
+          0.91015625
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "d3f6ff7fa621298de40c03fcc2ebe1e2c16bed94",
+          "previousOccupancy": [
+            0.96875,
+            0.98828125
+          ],
+          "scale": 0.8300395256916996,
+          "translation": [
+            22.584980237154156,
+            22.169960474308297
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "d3f6ff7fa621298de40c03fcc2ebe1e2c16bed94"
     },
     {
       "id": "gen.coffee",
@@ -809,8 +887,8 @@
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": "v01",
       "pivot": [
-        0.513671875,
-        0.98046875
+        0.5,
+        0.91015625
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -841,14 +919,14 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. Prior upload audit: no visual approval or runtime export verified at that time. Artistic approval explicitly granted by user; technical QA remains partial. Runtime export created at 256x256 RGBA. Full canvas retained; measured max-axis occupancy exceeds 86% target. Pivot provisional; edge quality and 48/64 px visual readability pending. Runtime margins normalized to 78–86% alpha>=128 max-axis occupancy; visual 48/64px QA remains pending.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "86e19069567b6cbceeddc45515e1b129aae75f46"
       },
       "exportStatus": "generated_verified_png",
-      "exportRepositoryBlobSha": "9ec9b35e1395cbd0d4eab0bd8c8805fa43af6a30",
+      "exportRepositoryBlobSha": "2efdcce489e9cba39c1d4388e2facedd19b0992b",
       "actualExportDimensions": [
         256,
         256
@@ -863,30 +941,43 @@
         "alphaChannel": true,
         "effectiveTransparency": true,
         "alphaPixels": {
-          "transparent": 25193,
-          "partial": 39500,
-          "opaque": 843
+          "transparent": 35978,
+          "partial": 28873,
+          "opaque": 685
         },
         "alpha128Bounds": [
-          20,
-          5,
-          242,
-          250
+          33,
+          23,
+          222,
+          232
         ],
         "occupancy": [
-          0.87109375,
-          0.9609375
+          0.7421875,
+          0.8203125
         ],
-        "maxAxisOccupancyWithinTarget": false,
+        "maxAxisOccupancyWithinTarget": true,
         "pivot": [
-          0.513671875,
-          0.98046875
+          0.5,
+          0.91015625
         ],
-        "pivotConvention": "Normalized bottom-center of alpha >= 128 bounds, origin top-left; provisional, not visually validated.",
-        "method": "Separable Lanczos-3 downsampling, premultiplied alpha, full original canvas, no crop/reframe; PNG lossless stored DEFLATE, CRC and decoded pixel roundtrip verified",
+        "pivotConvention": "Bottom center of alpha >= 128 bounds, top-left origin; visual pivot review pending",
+        "method": "Premultiplied-alpha separable Lanczos-3 resampling of previous verified 256px runtime, proportional scale and padded canvas; alpha>=128 max-axis target 210px; lossless PNG stored DEFLATE, CRC and decoded pixel roundtrip verified",
         "visualScaleReview": "pending",
-        "marginReview": "pending"
-      }
+        "marginReview": "measured_pass",
+        "normalization": {
+          "previousBlobSha": "9ec9b35e1395cbd0d4eab0bd8c8805fa43af6a30",
+          "previousOccupancy": [
+            0.87109375,
+            0.9609375
+          ],
+          "scale": 0.8536585365853658,
+          "translation": [
+            15.743902439024396,
+            18.731707317073173
+          ]
+        }
+      },
+      "previousExportRepositoryBlobSha": "9ec9b35e1395cbd0d4eab0bd8c8805fa43af6a30"
     },
     {
       "id": "review.batch001.board",
@@ -985,6 +1076,8 @@
     "verifiedRGBA256": 7,
     "originalMastersUnchanged": 11,
     "visualScaleReview": "pending",
-    "marginReview": "pending"
+    "marginReview": "measured_pass",
+    "normalizationDate": "2026-12-09",
+    "normalizedExports": 7
   }
 }
