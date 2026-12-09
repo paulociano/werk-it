@@ -1,0 +1,125 @@
+{
+  "source": "eacfd273c3472c65070feb9fcac623085418a409",
+  "normalization": "Existing batch009-png.cjs preset-a transform; 86%, remove low-alpha noise, opaque interiors; no anatomical reconstruction",
+  "frames": [
+    {
+      "expression": "laugh",
+      "padding": [
+        76,
+        56,
+        55,
+        51
+      ],
+      "opaque": 81346,
+      "pass": true
+    },
+    {
+      "expression": "surprise",
+      "padding": [
+        76,
+        56,
+        55,
+        51
+      ],
+      "opaque": 81359,
+      "pass": true
+    },
+    {
+      "expression": "shade",
+      "padding": [
+        76,
+        56,
+        54,
+        51
+      ],
+      "opaque": 81219,
+      "pass": true
+    },
+    {
+      "expression": "embarrassment",
+      "padding": [
+        76,
+        56,
+        54,
+        48
+      ],
+      "opaque": 81107,
+      "pass": true
+    },
+    {
+      "expression": "determination",
+      "padding": [
+        76,
+        56,
+        55,
+        49
+      ],
+      "opaque": 81203,
+      "pass": true
+    },
+    {
+      "expression": "sadness",
+      "padding": [
+        76,
+        56,
+        55,
+        49
+      ],
+      "opaque": 81111,
+      "pass": true
+    }
+  ],
+  "exportBlobs": [
+    {
+      "path": "public/assets/characters/davi_expressions.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9388f77f1f2f7680b4fec08c3c4cce19f7f971c9"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/laugh.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "285ac23d42707c3106a9ee3357306fc44355aa1d"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/surprise.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1009af5ec799c69729d223b71f192a4d01091d20"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/shade.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3da05ab5d32107488b6a633f440fc029133ebc4f"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/embarrassment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46a22d5fd31840c688d970542f2a29491d7943ea"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/determination.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cabc24358e03ad52e18db4bf8c2bbaf45b2f1eae"
+    },
+    {
+      "path": "public/assets/characters/davi_expressions/sadness.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f48cb1a85e49578f3a025f728c7a0ea1c961c7b3"
+    },
+    {
+      "path": "art-source/reviews/batch-010/preset-a_contact_sheet.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a90835f1638002f64ce11c9b64ee18499760ecfd"
+    }
+  ],
+  "review": "General three-quarter camera matches neutral substantially better; not identical framing. Bia/Bruno identity references reviewed at 768px, RGB CRC/Adler pass; human approval pending.",
+  "browserQA": "pending",
+  "logicTests": "111 outfit checks, 35 profile checks and closet selection suite passed in isolated JS; full browser/Node suite not run."
+}

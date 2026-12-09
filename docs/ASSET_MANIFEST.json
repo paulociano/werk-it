@@ -4237,10 +4237,71 @@
       ],
       "batch": "BATCH_010",
       "styleVersion": "camp_pop_1.1",
-      "status": "planned",
-      "repositoryBinaryPresent": false,
+      "status": "generated",
+      "repositoryBinaryPresent": true,
       "finalHumanApproval": "pending",
-      "exportStatus": "not_started"
+      "exportStatus": "runtime_preview",
+      "repositoryBlobSha": "eacfd273c3472c65070feb9fcac623085418a409",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "technicalReviewStatus": "normalized_pass_48px_alpha255",
+      "visualReviewStatus": "agent_preview_pass",
+      "exportPath": "public/assets/characters/davi_expressions.png",
+      "exportRepositoryBlobSha": "9388f77f1f2f7680b4fec08c3c4cce19f7f971c9",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "public/assets/characters/davi_expressions/laugh.png",
+          "blobSha": "285ac23d42707c3106a9ee3357306fc44355aa1d",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "surprise",
+          "path": "public/assets/characters/davi_expressions/surprise.png",
+          "blobSha": "1009af5ec799c69729d223b71f192a4d01091d20",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "shade",
+          "path": "public/assets/characters/davi_expressions/shade.png",
+          "blobSha": "3da05ab5d32107488b6a633f440fc029133ebc4f",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "embarrassment",
+          "path": "public/assets/characters/davi_expressions/embarrassment.png",
+          "blobSha": "46a22d5fd31840c688d970542f2a29491d7943ea",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "determination",
+          "path": "public/assets/characters/davi_expressions/determination.png",
+          "blobSha": "cabc24358e03ad52e18db4bf8c2bbaf45b2f1eae",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "sadness",
+          "path": "public/assets/characters/davi_expressions/sadness.png",
+          "blobSha": "f48cb1a85e49578f3a025f728c7a0ea1c961c7b3",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        }
+      ],
+      "reviewNotes": "v04 matches neutral general three-quarter orientation and identity substantially better; framing differences remain possible. Human and browser QA pending."
     },
     {
       "id": "char.bia.master.b010",
@@ -4253,10 +4314,19 @@
       "alphaRequired": false,
       "batch": "BATCH_010",
       "styleVersion": "camp_pop_1.1",
-      "status": "planned",
-      "repositoryBinaryPresent": false,
+      "status": "generated",
+      "repositoryBinaryPresent": true,
       "finalHumanApproval": "pending",
-      "exportStatus": "not_started"
+      "exportStatus": "reference_only",
+      "repositoryBlobSha": "03784de04130da78017369e5512623db9161bf4b",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "png_rgb8_crc_adler_pass",
+      "visualReviewStatus": "agent_reference_preview_pass",
+      "reviewNotes": "Four consistent views, mint glasses and correct wardrobe; scale relation to cast not yet measured."
     },
     {
       "id": "char.bruno.master.b010",
@@ -4269,6 +4339,47 @@
       "alphaRequired": false,
       "batch": "BATCH_010",
       "styleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "repositoryBinaryPresent": true,
+      "finalHumanApproval": "pending",
+      "exportStatus": "reference_only",
+      "repositoryBlobSha": "02d73ad84a35d85ed42678b3f2de92e17ad2f5bc",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "technicalReviewStatus": "png_rgb8_crc_adler_pass",
+      "visualReviewStatus": "agent_reference_preview_pass",
+      "reviewNotes": "Four consistent views, correct wardrobe and watch; confirm right eyebrow notch at portrait scale; scale relation to cast not yet measured."
+    },
+    {
+      "id": "char.bia.portrait.b011",
+      "promptId": "B011-01",
+      "batch": "BATCH_011",
+      "styleVersion": "camp_pop_1.1",
+      "masterPath": "art-source/masters/characters/bia_portrait_neutral_master_v01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false,
+      "finalHumanApproval": "pending",
+      "exportStatus": "not_started"
+    },
+    {
+      "id": "char.bruno.portrait.b011",
+      "promptId": "B011-02",
+      "batch": "BATCH_011",
+      "styleVersion": "camp_pop_1.1",
+      "masterPath": "art-source/masters/characters/bruno_portrait_neutral_master_v01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
       "status": "planned",
       "repositoryBinaryPresent": false,
       "finalHumanApproval": "pending",
@@ -4432,5 +4543,17 @@
     "humanApproval": "pending",
     "browserQA": "pending",
     "integration": "work/party expression-first and same-look neutral; preset-a neutral-only"
+  },
+  "lastBatch010Audit": {
+    "date": "2026-12-09",
+    "mastersReceived": 3,
+    "mastersPreserved": true,
+    "technicalPassFrames": 6,
+    "minimumPadding": 48,
+    "runtimePreviewFrames": 6,
+    "totalRegisteredExpressionFrames": 30,
+    "report": "docs/BATCH_010_QA.json",
+    "humanApproval": "pending",
+    "browserQA": "pending"
   }
 }

@@ -89,3 +89,6 @@ Três looks selecionáveis, retratos normalizados 1024×1024 com margens de 32px
 
 ## 0.9.4 — Expressões no Closet e preparação BATCH 010
 [Contrato e QA](docs/E094_CLOSET_EXPRESSIONS.md) · [BATCH 010](prompts/BATCH_010.md). Prévia das expressões registradas por look; preset A permanece retido. Sem alteração de save ou economia. Novos masters planejados, não gerados no commit.
+
+## 0.9.4.1 — BATCH 010 recebido
+Davi casual v04 normalizado e integrado como preview; três looks com seis expressões. Bia e Bruno: masters de identidade RGB revisados, ainda sem retratos de runtime. [QA](docs/BATCH_010_QA.json) · [Próximo lote](prompts/BATCH_011.md). Browser e aprovação artística humana pendentes.

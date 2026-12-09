@@ -6,8 +6,8 @@ for(const look of Object.keys(looks))for(const expression of expressionFrames.Da
  const profile={...defaults,look},neutral=daviPortrait(profile),line={expression,portrait:'characters/davi_portrait_neutral.png'},path=expressionPath('Davi',expression,look);
  check(all.has(path),'canonical '+look+' '+expression);
  const live=daviPortraitCandidates(profile,line,availableArt);
- check(live[0]===(look==='preset-a'?neutral:path),'live gate '+look+' '+expression);
- check(availableExpressionArt.has(path)===(look!=='preset-a'),'approval registration '+look+' '+expression);
+ check(live[0]===path,'live gate '+look+' '+expression);
+ check(availableExpressionArt.has(path),'approval registration '+look+' '+expression);
  const hypothetical=daviPortraitCandidates(profile,line,all);
  check(hypothetical[0]===path&&hypothetical[1]===neutral,'expression then same-look neutral '+look+' '+expression);
  const fallback=daviPortraitCandidates(profile,line,new Set([...all].filter(x=>x!==path)));
@@ -17,4 +17,4 @@ for(const look of Object.keys(looks))for(const expression of expressionFrames.Da
 check(expressionPath('Davi','laugh','constructor')===null,'invalid look');
 check(daviPortraitCandidates({...defaults,look:'party'},{expression:'unknown'},all)[0]===looks.party.portrait,'invalid expression safe');
 check(daviPortraitCandidates({...defaults,look:'party'},{expression:'laugh'},[expressionPath('Davi','laugh','work')]).join('|')===looks.party.portrait,'unapproved/cross-outfit path blocked');
-console.log('PASS '+count+' B009 outfit/expressions/fallback checks');
+console.log('PASS '+count+' B009/B010 outfit/expressions/fallback checks');

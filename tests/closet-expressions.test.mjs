@@ -4,7 +4,7 @@ import {expressionFrames,expressionPath,availableArt} from '../src/ui/e01-story.
 import assert from 'node:assert/strict';
 for(const look of Object.keys(looks)){
  const p={...defaults,look},options=closetExpressionOptions(p);
- assert.deepEqual(options,look==='preset-a'?['neutral']:['neutral',...expressionFrames.Davi]);
+ assert.deepEqual(options,['neutral',...expressionFrames.Davi]);
  for(const e of ['neutral',...expressionFrames.Davi,'invalid']){
   const path=expressionPath('Davi',e,look);
   const candidates=closetPreviewCandidates(p,e);
