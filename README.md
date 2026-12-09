@@ -74,3 +74,6 @@ Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local ex
 
 ## 0.9 — BATCH 007 preview
 [Integration and QA](docs/BATCH_007_ART.md). Twelve expression portraits for Dália and Caio, real opening art and save-initialization background, environmental UI art. Davi expressions blocked by lateral edge contact; neutral retained. All ten masters received. Browser QA and visual approval pending.
+
+## 0.9.1 — HUD livre e QA de retratos
+HUD e navegação inferior sem molduras. [QA do atlas facial](qa/batch-007/index.html): validação estrita de margens e extração condicionada. Davi v02 reprovado; fallback neutro preservado. QA visual em navegador pendente.

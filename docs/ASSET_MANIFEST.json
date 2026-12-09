@@ -3382,7 +3382,7 @@
       "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Atlas 3×2 de bustos: gargalhada, espanto, deboche, constrangimento, determinação, tristeza. Derivar estritamente dos masters Davi aprovados; recortes separados antes de runtime.",
-      "runtimeNotes": "Blocked: all six cells have alpha >32 touching both lateral edges. Preserve v01 and neutral fallback; request corrected v02.",
+      "runtimeNotes": "v01 blocked at lateral edges; v02 received and fails strict 40px fully transparent margin in all six cells. Keep both originals and neutral fallback; no runtime frames registered.",
       "canonicalPathPresent": true,
       "uploadStatus": "uploaded_exact_path",
       "actualRepositoryPath": "art-source/masters/characters/davi_expressions_master_v01.png",
@@ -3404,7 +3404,30 @@
         "effectiveTransparency": true,
         "dimensionsMatch": true
       },
-      "provenance": "User uploaded master to main; header inspected via GitHub connector."
+      "provenance": "User uploaded master to main; header inspected via GitHub connector.",
+      "latestCandidate": {
+        "masterPath": "art-source/masters/characters/davi_expressions_master_v02.png",
+        "repositoryBlobSha": "26b6b1a64be188c11f18448b1b9d67a209cbf3c8",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaRequired": true,
+        "technicalReviewStatus": "failed_40px_clearance",
+        "unsafePixelsByFrame": [
+          5078,
+          5373,
+          5269,
+          4974,
+          5733,
+          5696
+        ],
+        "passedCells": 0,
+        "visualReviewStatus": "pending",
+        "reviewDate": "2026-12-09"
+      }
     },
     {
       "id": "char.dalia.expressions",

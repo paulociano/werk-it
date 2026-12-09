@@ -151,3 +151,18 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 /* B007: decorative background and real save initialization status, no artificial delay. */
 body{background:#30203d url('../public/assets/ui/environment_background.png') center/cover fixed no-repeat;}
 .boot-loading[hidden]{display:none}.boot-loading{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding:24px 16px max(36px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#211429 0%,#211429b0 32%,transparent 70%),#3b2049 url('../public/assets/ui/loading.png') center/cover no-repeat;background-image:linear-gradient(0deg,#211429 0%,#211429b0 32%,transparent 70%),url('../public/assets/ui/loading.png');color:#fff2e4}.boot-copy{text-align:center;background:#211429e8;border:1px solid #f5c45b;border-radius:18px;padding:18px;max-width:440px}.boot-copy strong{font-size:clamp(20px,5vw,30px)}.boot-copy p{margin:8px 0 0;font-size:14px;line-height:1.4}
+
+/* 0.9.1: open HUD and navigation; no decorative resource or dock backing. */
+.game-top .hud{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;gap:clamp(3px,1vw,12px);align-items:center;margin:0}
+.game-top .hud>span{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 0;min-width:0;padding:0;border:0;background:none;box-shadow:none;line-height:1}
+.game-top .hud .resource-icon{width:clamp(23px,4.2vw,36px);height:clamp(23px,4.2vw,36px);flex:none;filter:drop-shadow(0 2px 1px #25132f40)}
+.game-top .hud b{display:block;min-width:0;margin:0;color:#3b2049;font-size:clamp(18px,3vw,26px);font-weight:950;font-variant-numeric:tabular-nums;line-height:1.1;text-shadow:0 1px 0 #fff2e4;overflow-wrap:anywhere}
+.game-top .hud small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.game-shell .game-dock{background:none;border:0;box-shadow:none;min-height:0;padding:0 8px;gap:12px;margin-top:10px}
+.game-shell .game-dock button:not(.primary):not(.cell),.game-shell .game-dock button#openPhone{background:none;border:0;box-shadow:none;min-height:60px;padding:4px 8px;color:#3b2049;text-shadow:0 1px 0 #fff2e4}
+.game-shell .game-dock button:not(:disabled):hover{background:none;filter:brightness(1.08)}
+.game-shell .game-dock button:focus-visible{outline:2px solid #176c74;outline-offset:2px}
+.game-shell .game-dock img{width:clamp(36px,7vw,48px);height:clamp(36px,7vw,48px);filter:drop-shadow(0 2px 1px #25132f40)}
+.game-shell .game-dock .dock-label{font-size:14px;font-weight:900}
+@media(max-width:620px){.game-top{flex-wrap:wrap;justify-content:space-between;gap:4px}.game-top .game-logo{order:0}.game-top .menu-button{order:1}.game-top .hud{order:2;flex:0 0 100%;padding:3px 0;gap:4px}.game-top .hud .resource-icon{width:30px;height:30px}.game-top .hud b{font-size:clamp(18px,4.8vw,24px)}}
+@media(max-width:340px){.game-top .hud .resource-icon{width:25px;height:25px}.game-top .hud b{font-size:18px}}
