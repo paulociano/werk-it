@@ -3225,15 +3225,42 @@
         800
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Salão C0 visto da entrada: bar esquerda, palco central fundo com cortinas vinho, corredor do camarim direita, DJ direita junto ao palco, bola espelhada, piso quadriculado escuro, balde de goteira, caixas e refletores quebrados.",
       "setId": "loc.club.stage",
       "stateId": "C0",
       "cameraId": "wide_master",
-      "masterRef": "docs/WORLD_BIBLE.md"
+      "masterRef": "docs/WORLD_BIBLE.md",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "196a90c141350f1aac32260ef652afac714107cc",
+      "masterSHA256": "96b7001c18b570d989570120369462d2d34e8061b6541dd40ea68b95f907f6af",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local original PNG inspected with PIL; Git blob SHA-1 matches repository",
+        "sourceCommit": "bbf99327135affbccd5ef8394620a8b39b8dcc99"
+      },
+      "runtimePreview": {
+        "path": "public/assets/environments/club_stage_c0_wide.png",
+        "blobSha": "196a90c141350f1aac32260ef652afac714107cc",
+        "bytes": 2860278,
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Exterior displayed on arrival; interior after s01e02.fashion. Presentation derived from existing unlocked scenes. Both images retain gradient for legibility. Optimized exports and live QA pending."
     },
     {
       "id": "loc.club.dressing.c0.wide",
@@ -3538,8 +3565,8 @@
   "lastBatch007Audit": {
     "date": "2026-12-09",
     "planned": 10,
-    "mastersPresent": 1,
-    "runtimePreviews": 1,
+    "mastersPresent": 2,
+    "runtimePreviews": 2,
     "browserQA": "pending"
   }
 }

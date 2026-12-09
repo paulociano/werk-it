@@ -133,3 +133,7 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 .stage.club:before{background:linear-gradient(90deg,#24192ce8 0%,#24192b9c 35%,#24192b22 70%,transparent 100%)}
 .stage.club .stage-copy{text-shadow:0 1px 3px #24192c}
 @media(max-width:620px){.stage.club:after{background-position:center 45%,center}.stage.club:before{background:linear-gradient(90deg,#24192ce8,#24192b88 60%,transparent)}}
+
+/* B007-02: enter the club when the existing backstage scene unlocks. */
+.stage.club[data-location="club-stage"]:after{background-image:url('../public/assets/environments/club_stage_c0_wide.png'),url('../public/assets/environments/club_entry_c0_wide.png'),linear-gradient(135deg,#3b2049,#176c74);background-size:cover,cover,cover;background-position:center 48%,center 42%,center;background-repeat:no-repeat}
+@media(max-width:620px){.stage.club[data-location="club-stage"]:after{background-position:center 46%,center 45%,center}}
