@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleVersion": "camp_pop_1.1",
   "batch": "001",
-  "notes": "Paths planned; actual files and QA must be verified before status is promoted. Render contract refined to cinematic CGI 3D; existing renders retain their original style version and require review. No file paths or upload statuses changed.",
+  "notes": "Batch 001: upload audit on main, 2026-12-08. Master paths remain canonical targets; actualRepositoryPath records located binaries. Status generated is not approved; uploadStatus is separate. Header/chunk and alpha inspection are partial technical QA; style and visual approval pending. Existing files not renamed or moved. Runtime exports not checked in this audit.",
   "assets": [
     {
       "id": "char.davi.preset_a.master",
@@ -20,13 +20,45 @@
       ],
       "actualAlpha": false,
       "masterRef": null,
-      "provenance": "Original image generated in ChatGPT, 2026-12-08; generation e0958071-3ad5-43a9-bada-d0b3dcdd36b3. Binary not imported to GitHub.",
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "repositoryBinaryPresent": false,
-      "reviewNotes": "Draft reference, RGB acceptable for turnaround. Four views present; stubble and apparent earrings on both sides in back view differ from identity spec. Check/repair lateral anchor consistency and seek approval before using as master. Reevaluate against cinematic CGI 3D v1.1 before approval.",
+      "repositoryBinaryPresent": true,
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/characters/davi_preset_a_master_v01.png.png No visual approval or runtime export verified.",
       "targetStyleVersion": "camp_pop_1.1",
-      "actualStyleVersion": "camp_pop_1.0"
+      "actualStyleVersion": null,
+      "previousDraft": {
+        "provenance": "Original image generated in ChatGPT, 2026-12-08; generation e0958071-3ad5-43a9-bada-d0b3dcdd36b3. Binary not imported to GitHub.",
+        "actualStyleVersion": "camp_pop_1.0",
+        "reviewNotes": "Draft reference, RGB acceptable for turnaround. Four views present; stubble and apparent earrings on both sides in back view differ from identity spec. Check/repair lateral anchor consistency and seek approval before using as master. Reevaluate against cinematic CGI 3D v1.1 before approval.",
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "repositoryBinaryPresent": false
+      },
+      "uploadStatus": "uploaded_path_mismatch",
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/characters/davi_preset_a_master_v01.png.png",
+      "repositoryBlobSha": "5ba93d8319919159349e41cc8855530c2a62267c",
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2099899,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": false,
+        "alphaPixels": null,
+        "alphaCoveragePct": null,
+        "alphaInspectionError": null,
+        "dimensionsMatch": true,
+        "pngChunksPresent": true
+      }
     },
     {
       "id": "char.dalia.drag.master",
@@ -37,14 +69,42 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/characters/dalia_drag_master_v01.png.png",
+      "repositoryBlobSha": "010793ee26dc02e1ac707eb2ee2020d03cf47f37",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2615774,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": false,
+        "alphaPixels": null,
+        "alphaCoveragePct": null,
+        "alphaInspectionError": null,
+        "dimensionsMatch": true,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/characters/dalia_drag_master_v01.png.png No visual approval or runtime export verified."
     },
     {
       "id": "loc.apartment.a0.wide",
@@ -55,14 +115,42 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/environments/apartment_a0_wide_master_v01.png.png",
+      "repositoryBlobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2683004,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": false,
+        "alphaPixels": null,
+        "alphaCoveragePct": null,
+        "alphaInspectionError": null,
+        "dimensionsMatch": true,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/environments/apartment_a0_wide_master_v01.png.png No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.01",
@@ -78,14 +166,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_01_master_v01.png.png",
+      "repositoryBlobSha": "90afcb2517a841614accc65760df7f6973028ce7",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 1434636,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 907569,
+          "partial": 664066,
+          "opaque": 881
+        },
+        "alphaCoveragePct": 99.94,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_01_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.02",
@@ -101,14 +221,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_02_master_v01.png.png",
+      "repositoryBlobSha": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 1583287,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 715075,
+          "partial": 856568,
+          "opaque": 873
+        },
+        "alphaCoveragePct": 99.94,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_02_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.03",
@@ -124,14 +276,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_03_master_v01.png.png",
+      "repositoryBlobSha": "7dc57289d046579e055e071ab7b2534cf58acb24",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 1912530,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 666405,
+          "partial": 905541,
+          "opaque": 570
+        },
+        "alphaCoveragePct": 99.96,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_03_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.04",
@@ -147,14 +331,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_04_master_v01.png.png",
+      "repositoryBlobSha": "53de192cae6c05098107a160fb4b25ebbcc5ae38",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2111133,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 669035,
+          "partial": 902155,
+          "opaque": 1326
+        },
+        "alphaCoveragePct": 99.92,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_04_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.05",
@@ -170,14 +386,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_05_master_v01.png.png",
+      "repositoryBlobSha": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2253027,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 479789,
+          "partial": 1091873,
+          "opaque": 854
+        },
+        "alphaCoveragePct": 99.95,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_05_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.06",
@@ -193,14 +441,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_06_master_v01.png.png",
+      "repositoryBlobSha": "58145be6109d54e0d2e455f2b9f44b4387d6c605",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 2411572,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 403494,
+          "partial": 1168837,
+          "opaque": 185
+        },
+        "alphaCoveragePct": 99.99,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_06_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "gen.coffee",
@@ -216,14 +496,46 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_path_mismatch",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": false,
+      "actualRepositoryPath": "art-source/masters/items/coffee/gen_coffee_master_v01.png.png",
+      "repositoryBlobSha": "86e19069567b6cbceeddc45515e1b129aae75f46",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 1839810,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 599652,
+          "partial": 972430,
+          "opaque": 434
+        },
+        "alphaCoveragePct": 99.97,
+        "alphaInspectionError": null,
+        "dimensionsMatch": false,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/gen_coffee_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "review.batch001.board",
@@ -234,14 +546,49 @@
         1536
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
+      "status": "generated",
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "actualAlpha": false,
       "masterRef": null,
-      "provenance": null,
+      "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
       "approvedRevision": null,
       "pivot": null,
-      "targetStyleVersion": "camp_pop_1.1"
+      "targetStyleVersion": "camp_pop_1.1",
+      "uploadStatus": "uploaded_exact_path",
+      "repositoryBinaryPresent": true,
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/reviews/batch_001_board_mockup_v01.png",
+      "repositoryBlobSha": "bf9acbe4331433f38866064e830c93abf48749f6",
+      "actualStyleVersion": null,
+      "reportedStyleVersion": "camp_pop_1.1",
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "partial",
+      "uploadVerification": {
+        "checkedAt": "2026-12-08",
+        "branch": "main",
+        "format": "PNG",
+        "bytes": 414298,
+        "bitDepth": 8,
+        "colorType": 2,
+        "alphaChannel": false,
+        "effectiveTransparency": false,
+        "alphaPixels": null,
+        "alphaCoveragePct": null,
+        "alphaInspectionError": null,
+        "dimensionsMatch": true,
+        "pngChunksPresent": true
+      },
+      "reviewNotes": "No visual approval or runtime export verified."
     }
-  ]
+  ],
+  "lastUploadAudit": {
+    "date": "2026-12-08",
+    "branch": "main",
+    "located": 11,
+    "canonical": 1,
+    "visualApprovals": 0
+  }
 }
