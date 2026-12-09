@@ -77,3 +77,6 @@ Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local ex
 
 ## 0.9.1 — HUD livre e QA de retratos
 HUD e navegação inferior sem molduras. [QA do atlas facial](qa/batch-007/index.html): validação estrita de margens e extração condicionada. Davi v02 reprovado; fallback neutro preservado. QA visual em navegador pendente.
+
+## 0.9.2 — Dicas contextuais
+Ajuda opcional, sem gasto de energia/moedas ou ações automáticas. [Contrato e QA](docs/E09_HINTS.md). A campanha, os assets e o save v3 permanecem compatíveis.
