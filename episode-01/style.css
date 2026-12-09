@@ -31,3 +31,10 @@ button.primary{background-color:#176c74;background-image:url('../public/assets/u
 button.primary:not(:disabled):active{transform:translateY(2px);box-shadow:none;filter:brightness(.93)}
 button.primary:disabled{opacity:.55}
 @media(max-width:620px){.order-action button.primary{min-height:44px;padding:9px 12px}}
+
+/* B006-05: ivory secondary action skin, never applied to merge cells or long chat responses. */
+:is(.actions,.game-dock,.game-dialog,.dialogue-actions) button:not(.primary):not(.cell),button.stage-button,button.phone-exit,button#phoneReplay{background-color:#fff2e4;background-image:url('../public/assets/ui/skins/button-secondary.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat;border:2px solid transparent;border-radius:14px;box-shadow:none;color:#3b2049;min-height:44px;line-height:1.2;padding:10px 15px;overflow-wrap:anywhere}
+:is(.actions,.game-dock,.game-dialog,.dialogue-actions) button:not(.primary):not(.cell):not(:disabled):active,button.stage-button:not(:disabled):active,button.phone-exit:not(:disabled):active,button#phoneReplay:not(:disabled):active{transform:translateY(2px);filter:brightness(.94);box-shadow:none}
+.game-dock button:not(.primary):not(.cell){padding:9px 7px;min-width:0;min-height:60px}
+.game-dock button#openPhone:not(:disabled){background-image:url('../public/assets/ui/skins/button-secondary.png');background-color:#fff2e4}
+@media(max-width:620px){.actions button:not(.primary):not(.cell){padding:9px 7px}.game-dock button:not(.primary):not(.cell){padding:7px 3px}.dialogue-actions button:not(.primary){padding:9px 7px}}

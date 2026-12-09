@@ -2821,11 +2821,42 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Botão marfim esculpido, vazio, nine-slice"
+      "subject": "Botão marfim esculpido, vazio, nine-slice",
+      "actualDimensions": [
+        2172,
+        724
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "bea3de3089120364392db86f3204a4462ebe1745",
+      "masterSHA256": "7004cb6c3f32887413f4891ca3e565d59915d957a10b2d73d575b5dee10d6177",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
+        "centerAlphaRange": [
+          252,
+          254
+        ],
+        "sourceCommit": "135cc7249dc6eb40c5b218d291f71961b28942ff"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/button-secondary.png",
+        "blobSha": "bea3de3089120364392db86f3204a4462ebe1745",
+        "bytes": 1999104,
+        "actualDimensions": [
+          2172,
+          724
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original blob preserved. Secondary actions and navigation use skin while retaining native text, focus, disabled and pressed states. Long phone response choices and board cells excluded. Optimization and browser QA pending."
     },
     {
       "id": "ui.skin.hud-frame",
@@ -3068,8 +3099,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 4,
-    "runtimePreviews": 4,
+    "mastersPresent": 5,
+    "runtimePreviews": 5,
     "planned": 11,
     "browserQA": "pending",
     "revision": "board frame v02"
