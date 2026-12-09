@@ -50,3 +50,6 @@ Refinamento camp_pop_1.1: acabamento de longa de animação CGI 3D, mantendo art
 
 ## Protótipo 0.1 (09/12/2026)
 O estado histórico de pré-produção acima foi superado pelo primeiro recorte de regras: [Café, caos e carão](prototype/index.html), [contrato e QA](docs/PROTOTYPE_001.md). BATCH 001: 11 masters aprovados, 7 exports normalizados; legibilidade visual e playtest ainda pendentes. Execute via servidor HTTP local, sem dependências; não há publicação ativa confirmada.
+
+## Playtest web
+[Instruções de publicação e QA](docs/WEB_RELEASE.md). Fonte de publicação planejada: branch `gh-pages`, raiz. [Smoke test](qa/smoke/index.html) disponível no snapshot; execução no browser pendente. URL prevista https://paulociano.github.io/werk-it/; ativação Pages ainda necessária.
