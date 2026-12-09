@@ -1,0 +1,605 @@
+{
+  "batch": "BATCH_009",
+  "date": "2026-12-09",
+  "sourceTree": "53b3ab37c0f36217e235727c645e5dba15b89a43",
+  "method": "Raw RGBA8 PNG CRC and Adler-32 check; 512 cell boundaries; largest connected alpha>8 silhouette; clear detached noise and alpha<=8; restore alpha>=240 to 255; premultiplied bilinear uniform scale 0.86; common X anchor 256 and hair top y54, per-look Y translation; re-encode/decode exact RGBA equality. No master mutation, synthesis, mirroring or independent expression scaling.",
+  "technicalPass": 18,
+  "previewApproved": 12,
+  "held": 6,
+  "finalHumanApproval": "pending for all three looks; only agent visual preview approval is used for runtime",
+  "browserQA": "not executed",
+  "lookReports": [
+    {
+      "look": "preset-a",
+      "masterPath": "art-source/masters/characters/davi_expressions_master_v03.png",
+      "masterBlobSha": "992fb960587260f676b0b1f912546d221b12cc88",
+      "referenceBlobSha": "148a7ce789d57d11e70dcc07c51232f46761c8a2",
+      "atlasPath": "art-source/reviews/batch-009/davi_expressions.png",
+      "atlasBlobSha": "09a626b6bb9d4deaeb3dce8cbfa01a6b110ae3d9",
+      "atlasBytes": 1444151,
+      "scale": 0.86,
+      "yTranslation": 43.68,
+      "review": "Recognizable Davi, correct coral outfit and expression order; source is more frontal than the three-quarter neutral reference. Camera lock fails strict visual continuity; retain as review candidate only.",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "art-source/reviews/batch-009/davi_expressions/laugh.png",
+          "blobSha": "0c2bdf81f27d9fdb6a794dc6f5d64143287f327b",
+          "bytes": 244070,
+          "before": {
+            "unsafe48": 16700,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              62,
+              53,
+              64,
+              57
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80614,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 23529,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "surprise",
+          "path": "art-source/reviews/batch-009/davi_expressions/surprise.png",
+          "blobSha": "fe46e3533c01822a2393f1a3fa9d32a13d1f4ec3",
+          "bytes": 242245,
+          "before": {
+            "unsafe48": 20093,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              62,
+              53,
+              64,
+              57
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80599,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 31636,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "shade",
+          "path": "art-source/reviews/batch-009/davi_expressions/shade.png",
+          "blobSha": "937fefd0def90de37af52d0fcb18f06edf40d0b9",
+          "bytes": 243051,
+          "before": {
+            "unsafe48": 18824,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              62,
+              53,
+              63,
+              57
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80540,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 29644,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "embarrassment",
+          "path": "art-source/reviews/batch-009/davi_expressions/embarrassment.png",
+          "blobSha": "c9439083bdd849dc3aa19f837b284c896aa33e03",
+          "bytes": 241604,
+          "before": {
+            "unsafe48": 16260,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              62,
+              54,
+              64,
+              57
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80423,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 25997,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "determination",
+          "path": "art-source/reviews/batch-009/davi_expressions/determination.png",
+          "blobSha": "c637eaef446402e9d7fb9d73a0273c8c3eee2c17",
+          "bytes": 240235,
+          "before": {
+            "unsafe48": 17512,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              62,
+              54,
+              64,
+              56
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80284,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 25086,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "sadness",
+          "path": "art-source/reviews/batch-009/davi_expressions/sadness.png",
+          "blobSha": "bf5bb9a1b72f6802b9a02af7f9cd6171c00737da",
+          "bytes": 241224,
+          "before": {
+            "unsafe48": 21205,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              63,
+              54,
+              63,
+              56
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80584,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 33245,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        }
+      ]
+    },
+    {
+      "look": "work",
+      "masterPath": "art-source/masters/characters/davi_work_expressions_master_v01.png",
+      "masterBlobSha": "6a852763e79c883e7faa2d4d2f30d144cae7cd8b",
+      "referenceBlobSha": "6765d3b56c9cdd4ccd44e1507c1076e92a12d873",
+      "atlasPath": "public/assets/characters/davi_work_expressions.png",
+      "atlasBlobSha": "47c589fcae6f9f76032eeb16ff9d8632d3000abe",
+      "atlasBytes": 1358222,
+      "scale": 0.86,
+      "yTranslation": 39.38,
+      "review": "Visual preview passes: recognizable face, correct teal overshirt and cream tee, asymmetry retained, matching general three-quarter camera and six distinct expressions. Subtle head tilt varies with acting; final human approval remains pending.",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "public/assets/characters/davi_work_expressions/laugh.png",
+          "blobSha": "8f85f2fe2e49dd62b65bf7df898912868ddae0c4",
+          "bytes": 229924,
+          "before": {
+            "unsafe48": 11548,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              53,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 81113,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 8819,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "surprise",
+          "path": "public/assets/characters/davi_work_expressions/surprise.png",
+          "blobSha": "eb5593a558dd3e24827718779b83fe11fcfe7d25",
+          "bytes": 228969,
+          "before": {
+            "unsafe48": 11710,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              54,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 81060,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 7455,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "shade",
+          "path": "public/assets/characters/davi_work_expressions/shade.png",
+          "blobSha": "3b21c8f8d712e65dc86f2cfb9ad31ce33cf8a8e7",
+          "bytes": 227314,
+          "before": {
+            "unsafe48": 10879,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              54,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 81090,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 6797,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "embarrassment",
+          "path": "public/assets/characters/davi_work_expressions/embarrassment.png",
+          "blobSha": "25f5fc9149406243316eee5ee3a53d02c11b2e95",
+          "bytes": 228251,
+          "before": {
+            "unsafe48": 12695,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              54,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80918,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 11503,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "determination",
+          "path": "public/assets/characters/davi_work_expressions/determination.png",
+          "blobSha": "cb7e526ca1f13561407879b6929d25da3c7a2575",
+          "bytes": 226625,
+          "before": {
+            "unsafe48": 12232,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              54,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80925,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 10893,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "sadness",
+          "path": "public/assets/characters/davi_work_expressions/sadness.png",
+          "blobSha": "7364bf976024e9ab171845454f386534fc40bf12",
+          "bytes": 227113,
+          "before": {
+            "unsafe48": 11683,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              76,
+              54,
+              65,
+              62
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 80873,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 9185,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        }
+      ]
+    },
+    {
+      "look": "party",
+      "masterPath": "art-source/masters/characters/davi_party_expressions_master_v01.png",
+      "masterBlobSha": "b1d5d75a56cb184b7aa84a18ba3cc4866a267777",
+      "referenceBlobSha": "0af0c46773942c099befdb8189931c56d58c74f6",
+      "atlasPath": "public/assets/characters/davi_party_expressions.png",
+      "atlasBlobSha": "f05df37d833a577f8dd6be72591a48a7782514de",
+      "atlasBytes": 1361692,
+      "scale": 0.86,
+      "yTranslation": 24.76,
+      "review": "Visual preview passes: recognizable face, violet satin open collar and buttons, asymmetry retained, matching general three-quarter camera and six distinct expressions. Subtle head tilt varies with acting; final human approval remains pending.",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "public/assets/characters/davi_party_expressions/laugh.png",
+          "blobSha": "5cf4a7cf6859ffdde4019c9dc3865cd604359f48",
+          "bytes": 227234,
+          "before": {
+            "unsafe48": 15071,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              86,
+              54,
+              53,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 77288,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 11759,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "surprise",
+          "path": "public/assets/characters/davi_party_expressions/surprise.png",
+          "blobSha": "faff6fbf3a03a172803de4853f33fbc0e3f25d65",
+          "bytes": 227617,
+          "before": {
+            "unsafe48": 14834,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              84,
+              54,
+              56,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 77486,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 11521,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "shade",
+          "path": "public/assets/characters/davi_party_expressions/shade.png",
+          "blobSha": "4600b25be4f1375d626c2cc7b3979b672f17b54a",
+          "bytes": 227108,
+          "before": {
+            "unsafe48": 13856,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              85,
+              55,
+              56,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 77803,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 10198,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "embarrassment",
+          "path": "public/assets/characters/davi_party_expressions/embarrassment.png",
+          "blobSha": "f18a9fb7112a04cd57b45f9599dd88de46629985",
+          "bytes": 229961,
+          "before": {
+            "unsafe48": 14890,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              86,
+              54,
+              53,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 78553,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 11301,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "determination",
+          "path": "public/assets/characters/davi_party_expressions/determination.png",
+          "blobSha": "a12c9671cb315bd307d42ffc291c21c7c110055a",
+          "bytes": 228353,
+          "before": {
+            "unsafe48": 15125,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              85,
+              54,
+              54,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 78464,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 10091,
+          "removedDetachedPixels": 1,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "sadness",
+          "path": "public/assets/characters/davi_party_expressions/sadness.png",
+          "blobSha": "3d26e05148e71720adae17d1efe0b45bf37c40f8",
+          "bytes": 229570,
+          "before": {
+            "unsafe48": 14261,
+            "alpha255Pixels": 0,
+            "maxAlpha": 254,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "after": {
+            "padding": [
+              85,
+              54,
+              56,
+              68
+            ],
+            "unsafe48": 0,
+            "alpha255Pixels": 78886,
+            "maxAlpha": 255,
+            "interiorNotOpaque": 0,
+            "visiblePixelsAtCellBoundary": 0
+          },
+          "removedLowAlpha": 12627,
+          "removedDetachedPixels": 0,
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "mode": "Isolated JavaScript runtime; static named imports resolved against repository sources; app syntax parse only, no actual browser or Node CLI",
+    "passed": [
+      "tests/atlas-qa.test.mjs",
+      "tests/avatar-profile.test.mjs",
+      "tests/expressions.test.mjs",
+      "tests/e01-story.test.mjs",
+      "tests/batch-009.test.mjs"
+    ]
+  }
+}

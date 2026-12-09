@@ -1,3 +1,4 @@
+import {expressionPath} from '../ui/e01-story.mjs';
 // Cosmetic profile is intentionally independent of campaign progression and save v3.
 export const PROFILE_KEY='werk-it.avatar.v1';
 export const PROFILE_VERSION=1;
@@ -46,6 +47,7 @@ export function daviPortrait(p){return looks[validLook(p?.look)?p.look:defaults.
 export function daviPortraitCandidates(profile,line,registered=[]){
  const look=validLook(profile?.look)?profile.look:defaults.look;
  const neutral=daviPortrait(profile);
- const candidates=look===defaults.look?[...registered.filter(path=>path!==line.portrait),neutral,line.portrait]:[neutral];
+ const approved=new Set(registered), expression=expressionPath('Davi',line.expression,look);
+ const candidates=[...(expression&&approved.has(expression)?[expression]:[]),neutral,...(look===defaults.look?[line.portrait]:[])];
  return [...new Set(candidates.filter(Boolean))];
 }

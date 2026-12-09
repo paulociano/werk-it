@@ -1,0 +1,9 @@
+# BATCH 009 — Davi: normalized expressions
+
+2026-12-09. Three original 1536×1024 RGBA masters remain immutable (including earlier v01/v02). See [machine-readable QA](BATCH_009_QA.json) for source and export blob SHAs, all 18 per-frame checks and exact margins.
+
+All 18 frames: no alpha>32 at source cell edge; raw alpha max 254 and zero fully opaque pixels, contaminated 48px margins. Normalized in a common 86% scale with premultiplied bilinear resampling, registration at x256 and hair top y54, no anatomy reconstructed. All 18 pass 48px strict margin (minimum 53px), solid interior alpha255, CRC/Adler, and PNG round-trip equality. Corrected atlas dimensions 1536×1024, six 512×512 individual crops. Visual review on dark/light backgrounds at 64/128px against each primary portrait. At 64px subtle expressions are less differentiated than at 128px.
+
+**Runtime preview gate:** work and party (12 frames) pass agent visual review and are registered. Preset A (6 frames) is technically valid but stays in art-source/reviews/batch-009 because source face is noticeably more frontal than neutral three-quarter reference; preserve its correction without silently overriding camera contract. No final human artistic approval is claimed for any atlas. Existing neutral portrait references are previews. If expression missing, use same-look neutral; base retains legacy base neutral fallback only; no cross-outfit substitution. No save, profile schema, gameplay or progression change. UI runtime browser/device QA and final human art approval remain pending; no claim of live deploy. The transition between neutral and expressions may have visible scale/framing differences (neutral has a larger bust in its canvas); inspect actual dialogue in browser before final art promotion.
+
+Validation: five focused existing/new suites in an isolated JS runtime and app syntax parse; not a real browser/Node CLI run. Reproducible pixel processing in tools/batch009-png.cjs.

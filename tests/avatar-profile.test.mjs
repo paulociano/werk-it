@@ -28,7 +28,7 @@ check(readProfile(denied).status==='unavailable','storage denial safe');
 check(!writeProfile(denied,defaults).ok,'no false write success');
 const quota={getItem:k=>null,setItem(){throw Error('quota')}};
 check(!writeProfile(quota,defaults).ok,'quota error reported');
-const line={portrait:'characters/davi_portrait_neutral.png'},expr='characters/davi_expressions/laugh.png';
+const line={expression:'laugh',portrait:'characters/davi_portrait_neutral.png'},expr='characters/davi_expressions/laugh.png';
 check(daviPortraitCandidates(defaults,line,[expr,line.portrait]).join('|')===[expr,daviPortrait(defaults),line.portrait].join('|'),'base expressions only when registered');
 map.delete(PROFILE_KEY);
 for(const [look,path] of [['work','characters/davi_work_portrait.png'],['party','characters/davi_party_portrait.png']]){

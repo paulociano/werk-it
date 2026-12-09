@@ -12,6 +12,6 @@ check(lines.filter(l=>l.speaker==='Davi').every(l=>JSON.stringify(portraitCandid
 const l=lines[0],ready=new Set([l.expressionPortrait,l.portrait]);
 check(portraitCandidates(l,ready).join('|')===l.expressionPortrait+'|'+l.portrait,'Registered expression before neutral');
 check(portraitCandidates(l,new Set()).length===0,'No registered asset yields initial fallback');
-check(availableExpressionArt.size===12&&lines.every(l=>availableArt.has(l.expressionPortrait)===(l.speaker!=='Davi')),'Exactly 12 safe frames registered');
+check(availableExpressionArt.size===24&&lines.every(l=>availableArt.has(l.expressionPortrait)===(l.speaker!=='Davi')),'24 safe frames registered (12 existing + 12 approved B009); base held');
 check(dialogue({id:'other',lines:['Narrador: Oi']})[0].portrait===null,'Unknown speaker safe');
 check(lines.filter(l=>l.speaker!=='Davi').every(l=>portraitCandidates(l).join('|')===l.expressionPortrait+'|'+l.portrait),'Dália and Caio expression first, neutral second');
