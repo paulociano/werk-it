@@ -3173,15 +3173,42 @@
         800
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Fachada estreita vintage C0, porta dupla central, janela alta esquerda, marquise dourada, bilheteria direita, pintura descascada, algumas lâmpadas apagadas, letreiro vazio. Rua brasileira fictícia à noite; câmera 3/4, sem pessoas.",
       "setId": "loc.club.entry",
       "stateId": "C0",
       "cameraId": "wide_master",
-      "masterRef": "docs/WORLD_BIBLE.md"
+      "masterRef": "docs/WORLD_BIBLE.md",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "128f1be432e5deab82f62568facd3fe97750534c",
+      "masterSHA256": "82c906c0773ef63116169f8c845ccd0a542899d53910cb292df98259a9b957de",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local RGB PNG inspected with PIL; local Git blob SHA-1 matches remote",
+        "sourceCommit": "b262e0d3666bd2ab5d01754be848bc6d96d722c1"
+      },
+      "runtimePreview": {
+        "path": "public/assets/environments/club_entry_c0_wide.png",
+        "blobSha": "128f1be432e5deab82f62568facd3fe97750534c",
+        "bytes": 3171612,
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original preserved; E02 stage uses facade as background with existing dark overlay and neon fallback. Interior and dressing-room routing pending next assets. Browser QA and optimization pending."
     },
     {
       "id": "loc.club.stage.c0.wide",
@@ -3507,5 +3534,12 @@
     "runtimeBytes": 17684040,
     "integration": "complete",
     "optimization": "pending"
+  },
+  "lastBatch007Audit": {
+    "date": "2026-12-09",
+    "planned": 10,
+    "mastersPresent": 1,
+    "runtimePreviews": 1,
+    "browserQA": "pending"
   }
 }

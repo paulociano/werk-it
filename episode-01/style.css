@@ -127,3 +127,9 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 #phoneDialog .phone-footer{background:#fff2e4;border-top:1px solid #b98576;padding:5px 10px 7px;display:flex;align-items:center;justify-content:center}#phoneDialog button.phone-exit{margin:0;width:100%;min-height:44px;padding:10px 18px;font-size:12px}#phoneDialog button#phoneReplay{margin:6px 10px 10px;width:calc(100% - 20px);min-height:44px;padding:10px 14px}
 @media(max-width:620px){.game-dock{min-height:67px;padding:7px 20px}.game-dock .dock-label{font-size:12px}.game-dock img{width:25px;height:25px}.actions button:not(.primary):not(.cell){font-size:11px}#phoneDialog.phone-dialog{border-width:24px 17px}}
 @media(max-height:500px) and (orientation:landscape){#phoneDialog.phone-dialog{width:min(90vw,390px);height:90dvh;border-width:16px 19px}#phoneDialog .phone-top{padding:5px 10px}#phoneDialog .phone-top h2{font-size:20px}#phoneDialog .phone-footer{padding:3px 8px}}
+
+/* B007-01: real Último Salto exterior replaces the temporary neon stage. */
+.stage.club:after{background-image:url('../public/assets/environments/club_entry_c0_wide.png'),linear-gradient(135deg,#3b2049,#176c74);background-size:cover,cover;background-position:center 42%,center;background-repeat:no-repeat}
+.stage.club:before{background:linear-gradient(90deg,#24192ce8 0%,#24192b9c 35%,#24192b22 70%,transparent 100%)}
+.stage.club .stage-copy{text-shadow:0 1px 3px #24192c}
+@media(max-width:620px){.stage.club:after{background-position:center 45%,center}.stage.club:before{background:linear-gradient(90deg,#24192ce8,#24192b88 60%,transparent)}}
