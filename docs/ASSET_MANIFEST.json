@@ -2873,11 +2873,42 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Cápsula plum vazia, nine-slice"
+      "subject": "Cápsula plum vazia, nine-slice",
+      "actualDimensions": [
+        2172,
+        724
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "62ddb0718b6dfe73cd0428622c2be902da758e7c",
+      "masterSHA256": "96f99544c3302a97c50814073f47a14a7bffd4a255fdf7e26b3f65873294f0fd",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
+        "centerAlphaRange": [
+          252,
+          254
+        ],
+        "sourceCommit": "5914f7f0440bab40262a26b247bb0edafe3de424"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/hud-frame.png",
+        "blobSha": "62ddb0718b6dfe73cd0428622c2be902da758e7c",
+        "bytes": 1602189,
+        "actualDimensions": [
+          2172,
+          724
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original blob preserved. Decorative common HUD background with four live resource values; responsive wrapping below 420px. Optimization and browser QA pending."
     },
     {
       "id": "ui.skin.order-card",
@@ -3099,8 +3130,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 5,
-    "runtimePreviews": 5,
+    "mastersPresent": 6,
+    "runtimePreviews": 6,
     "planned": 11,
     "browserQA": "pending",
     "revision": "board frame v02"

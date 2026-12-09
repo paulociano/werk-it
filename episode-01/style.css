@@ -38,3 +38,10 @@ button.primary:disabled{opacity:.55}
 .game-dock button:not(.primary):not(.cell){padding:9px 7px;min-width:0;min-height:60px}
 .game-dock button#openPhone:not(:disabled){background-image:url('../public/assets/ui/skins/button-secondary.png');background-color:#fff2e4}
 @media(max-width:620px){.actions button:not(.primary):not(.cell){padding:9px 7px}.game-dock button:not(.primary):not(.cell){padding:7px 3px}.dialogue-actions button:not(.primary){padding:9px 7px}}
+
+/* B006-06: one continuous sculpted HUD frame; keep resource values live and legible. */
+.hud{background-color:#3b2049;background-image:url('../public/assets/ui/skins/hud-frame.png');background-position:center;background-size:100% 120%;background-repeat:no-repeat;border-radius:18px;padding:10px 18px;gap:4px;align-items:center;min-height:50px}
+.hud span{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0 2px;color:#fff2e4;line-height:1.15;overflow-wrap:anywhere}
+.hud span+span{border-left:1px solid #fff2e433}.hud small{color:#fff2e4}.hud b{font-variant-numeric:tabular-nums}
+@media(max-width:620px){.hud{padding:9px 12px;gap:2px}.hud span{padding:0 1px}}
+@media(max-width:420px){.game-top{flex-wrap:wrap;justify-content:space-between}.game-logo{order:0}.menu-button{order:1}.hud{order:2;flex:0 0 100%;min-width:0;padding:9px 16px}.hud .resource-icon{width:18px;height:18px}.hud b{font-size:15px}.hud small{font-size:10px}}
