@@ -2195,6 +2195,294 @@
         "normalized": false,
         "approval": "pending"
       }
+    },
+    {
+      "id": "ui.werk-it-logo",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/werk_it_logo_master_v01.png",
+      "exportPath": "public/assets/ui/werk-it-logo.png",
+      "fallbackPath": "public/assets/ui/werk-it-logo.svg",
+      "actualDimensions": [
+        2172,
+        724
+      ],
+      "exportDimensions": [
+        768,
+        288
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "86cfc018a74b340b7a4c0770f12961b41ad2c0c78f0605494c90055468fd00d6",
+      "exportSHA256": "d6677fd5aab496575e4d99fcbb186f84a4057d1309de80f44aceed7427aeaec9",
+      "exportBytes": 283054,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.energy",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/energy_master_v01.png",
+      "exportPath": "public/assets/ui/energy.png",
+      "fallbackPath": "public/assets/ui/energy.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "5d24dbde93abb92a860dfa1061b0f617bdd2015aaebbb5c6a75ea679cec8d57a",
+      "exportSHA256": "16d0759a3dd064a6e6eb04f7eee9c08de4e4283c060f9b37044c81e85563bda3",
+      "exportBytes": 18559,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.star",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/star_master_v01.png",
+      "exportPath": "public/assets/ui/star.png",
+      "fallbackPath": "public/assets/ui/star.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "11a1988e78dc6317ba1c2939079bc80d8d81ebeb6ac9d8be53507c8d99d05166",
+      "exportSHA256": "ac523336492797854fc720f4d82f01baa7155f69e9ab9cc434146570512d8325",
+      "exportBytes": 26570,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.coin",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/coin_master_v01.png",
+      "exportPath": "public/assets/ui/coin.png",
+      "fallbackPath": "public/assets/ui/coin.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "47dbc74819ad317a5de881ae8ae5067f6aeae9876802ce15a812d4a2f1359d5b",
+      "exportSHA256": "053ed020b5212b636d7ad5a6313f44ee0402c787d88595ae6dee7d7e05e45815",
+      "exportBytes": 28420,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.xp",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/xp_master_v01.png",
+      "exportPath": "public/assets/ui/xp.png",
+      "fallbackPath": "public/assets/ui/xp.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "81f4c8676165361b26a7d88e6d8d0c3ad5c5f34025bf2617ef30e6df131220b9",
+      "exportSHA256": "b685b6948e57d853f8a9ba84228d731521c5ad129242a28eaf354d57aefe29aa",
+      "exportBytes": 22748,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.story",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/story_master_v01.png",
+      "exportPath": "public/assets/ui/story.png",
+      "fallbackPath": "public/assets/ui/story.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "d2f392b57bf3fac812b9bb9bffc2eec47c8753c3baab011486872bae6024cb52",
+      "exportSHA256": "4d25e83c634199b65b4358fa47ce180805157bf5a148ecffbcc7d876785fe647",
+      "exportBytes": 23899,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.bag",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/bag_master_v01.png",
+      "exportPath": "public/assets/ui/bag.png",
+      "fallbackPath": "public/assets/ui/bag.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "015652ce752189b691b60b96aa274956e71c7721e19ba3db51a293f92a4cc6c0",
+      "exportSHA256": "69c41f5fea45da3a4aa30e52520f1bb8049953e574ee5ae3a2702b277c3bc6dd",
+      "exportBytes": 26238,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.home",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/home_master_v01.png",
+      "exportPath": "public/assets/ui/home.png",
+      "fallbackPath": "public/assets/ui/home.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "48a49e4bd933714a2f4b383fbc261460bef1dfe4ca88a6691a94c12840ae639f",
+      "exportSHA256": "5407b9a31234917314f6de26bcc84758807b4aafd37a949becc7dd51703fcf74",
+      "exportBytes": 29568,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User approved initial icon batch; W monogram coin retained"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+    },
+    {
+      "id": "ui.phone",
+      "batch": "BATCH_005",
+      "masterPath": "art-source/masters/ui/phone_master_v01.png",
+      "exportPath": "public/assets/ui/phone.png",
+      "fallbackPath": "public/assets/ui/phone.svg",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "actualAlpha": true,
+      "status": "approved",
+      "visualReviewStatus": "approved",
+      "technicalReviewStatus": "local_partial",
+      "repositoryBinaryPresent": false,
+      "uploadStatus": "awaiting_upload",
+      "masterSHA256": "2976938f95d010655bb367ad8695c55f5ac3240b6d9058f8729f5d405273636c",
+      "exportSHA256": "51f6239ec0f351a6777bd3eef237f869eeb65afe00dcb0a5be8234784dac57c9",
+      "exportBytes": 18874,
+      "artisticApproval": {
+        "date": "2026-12-09",
+        "source": "User accepted corrected two-men Bateu! icon"
+      },
+      "targetStyleVersion": "camp_pop_1.1",
+      "actualStyleVersion": "camp_pop_1.1",
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
     }
   ],
   "lastUploadAudit": {
@@ -2250,7 +2538,8 @@
     "001",
     "BATCH_002",
     "BATCH_003",
-    "BATCH_004"
+    "BATCH_004",
+    "BATCH_005"
   ],
   "lastHumanPlaytest": {
     "date": "2026-12-09",
@@ -2296,5 +2585,14 @@
     "normalized": false,
     "technicalReview": "pending",
     "visualReview": "pending"
+  },
+  "lastBatch005Audit": {
+    "date": "2026-12-09",
+    "approved": 9,
+    "localMasters": 9,
+    "localExports": 9,
+    "runtimeBytes": 477930,
+    "repositoryBinaryPresent": false,
+    "notes": "Code uses PNGs first, falls back to existing SVGs if absent. Upload 18 files from prepared archive."
   }
 }
