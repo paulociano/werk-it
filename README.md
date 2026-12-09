@@ -92,3 +92,6 @@ Três looks selecionáveis, retratos normalizados 1024×1024 com margens de 32px
 
 ## 0.9.4.1 — BATCH 010 recebido
 Davi casual v04 normalizado e integrado como preview; três looks com seis expressões. Bia e Bruno: masters de identidade RGB revisados, ainda sem retratos de runtime. [QA](docs/BATCH_010_QA.json) · [Próximo lote](prompts/BATCH_011.md). Browser e aprovação artística humana pendentes.
+
+## 0.10 — Episódio 03 e BATCH 011
+[Contrato e QA](docs/E03_010.md). Três novos pedidos, duas cenas, Bia e Bruno em diálogo, nova conquista e migração v1–v3 para v4. Retratos de runtime são previews normalizados; revisão humana e playtest em navegador pendentes. Objetos escondidos permanece no roadmap.

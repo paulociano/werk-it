@@ -1,0 +1,63 @@
+{
+  "method": "Non-generative nearest-neighbor aspect-preserving crop/fit of alpha>32 bounds, alpha<=32 removed, >=240 made opaque; original source touches bottom, bust cut remains; no anatomical reconstruction. Verified PNG roundtrip.",
+  "assets": [
+    {
+      "slug": "bia",
+      "masterSha": "ea873306024f24046f73e952fab4403822c775e7",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceBounds": [
+        133,
+        5,
+        1190,
+        1253
+      ],
+      "outputSize": [
+        1024,
+        1024
+      ],
+      "padding": [
+        122,
+        52,
+        123,
+        52
+      ],
+      "opaque": 429628,
+      "partial": 9975,
+      "exportSha": "545bb899fff23560c11b8550c55a767d0fa2aed9",
+      "sourceBottomTouch": true,
+      "approval": "preview only"
+    },
+    {
+      "slug": "bruno",
+      "masterSha": "e48499db86696990e5b5e383162fed95003794f9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceBounds": [
+        96,
+        18,
+        1212,
+        1253
+      ],
+      "outputSize": [
+        1024,
+        1024
+      ],
+      "padding": [
+        96,
+        52,
+        97,
+        52
+      ],
+      "opaque": 404642,
+      "partial": 4458,
+      "exportSha": "9d8c98f60e57c0e64f176dd317ca98fc34b9cc7b",
+      "sourceBottomTouch": true,
+      "approval": "preview only"
+    }
+  ]
+}

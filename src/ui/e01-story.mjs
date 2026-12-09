@@ -1,6 +1,6 @@
 // Presentation only: all durable facts derive from the existing E01 save.
 export const apartmentAssets={A0:'environments/apartment_a0_wide.png',A1:'environments/apartment_a1_wide.png'};
-export const portraits={Davi:'characters/davi_portrait_neutral.png',Dália:'characters/dalia_portrait_neutral.png',Caio:'characters/caio_portrait_neutral.png'};
+export const portraits={Davi:'characters/davi_portrait_neutral.png',Dália:'characters/dalia_portrait_neutral.png',Caio:'characters/caio_portrait_neutral.png',Bia:'characters/bia_portrait_neutral.png',Bruno:'characters/bruno_portrait_neutral.png'};
 export const availableArt=new Set([...Object.values(apartmentAssets),...Object.values(portraits)]); // BATCH 003 runtime previews, visual approval pending.
 export function apartment(s){const clean=s.unlockedScenes.includes('s01e01.reforma'),invited=s.unlockedScenes.includes('s01e01.s05');return {id:clean?'A1':'A0',title:clean?'Faxina feita, dignidade recuperada':'A mudança em estado de calamidade',description:clean?'Caixas organizadas, sofá limpo, planta de pé.':'Caixas, sofá coberto e uma planta pedindo socorro.',invited,steps:[{title:'Chegada',done:true},{title:'Visita de Dália',done:s.unlockedScenes.includes('s01e01.s03')},{title:'Primeira faxina',done:clean},{title:'Convite à boate',done:invited}]};}
 
@@ -18,7 +18,9 @@ const sceneExpressions=Object.freeze({
  's01e01.s05':['determination','embarrassment','indignation'],
  's01e02.fashion':['determination','surprise','shade'],
  's01e02.caio':['embarrassment','shy-smile','shade','gentle-irony','laugh'],
- 's01e02.final':['emotion','determination','determination','surprise','indignation']
+ 's01e02.final':['emotion','determination','determination','surprise','indignation'],
+ 's01e03.clue':['indignation',null,'embarrassment',null],
+ 's01e03.final':[null,'laugh','determination',null,'surprise',null]
 });
 const daviExpressionDirectories=Object.freeze({'preset-a':'davi_expressions',work:'davi_work_expressions',party:'davi_party_expressions'});
 export function expressionPath(speaker,expression,look='preset-a'){

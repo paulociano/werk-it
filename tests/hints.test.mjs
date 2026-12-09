@@ -29,6 +29,6 @@ while(steps++<300){
  check(!!tip.action,'action available: '+tip.kind);
  route=act(route,tip.action);check(validState(route),'valid campaign after '+tip.kind);
 }
-check(route.completed.length===10&&route.unlockedScenes.length===6,'hint-guided entire campaign');
+check(route.completed.length===13&&route.unlockedScenes.length===8,'hint-guided entire campaign');
 check(JSON.stringify(decode(encode(route)))===JSON.stringify(route),'save roundtrip');
 console.log('PASS '+count+' hint checks; '+(steps-1)+' guided actions');
