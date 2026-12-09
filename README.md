@@ -59,3 +59,6 @@ Playtest humano de café: 8/8 aprovados. [E01 experimental](episode-01/index.htm
 
 ## E01 0.3
 [Drag & drop e BATCH 002](docs/E01_DRAG_AND_BATCH_002.md). Sete previews PNG verificados; arte aguardando aprovação. A raiz abre o E01. Contrato de drag testado; navegador e dispositivo pendentes.
+
+## E01 0.4
+Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local experimental](docs/E01_SAVE_004.md): IndexedDB, recuperação e export/import; testes de runtime e playtest 0.4 pendentes.

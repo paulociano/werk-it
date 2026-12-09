@@ -1045,7 +1045,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1058,7 +1058,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1115,7 +1115,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "item.cleaning.02",
@@ -1132,7 +1133,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1145,7 +1146,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1202,7 +1203,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "item.cleaning.03",
@@ -1219,7 +1221,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1232,7 +1234,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1289,7 +1291,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "item.cleaning.04",
@@ -1306,7 +1309,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1319,7 +1322,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1376,7 +1379,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. Master alpha>=128 reaches bottom edge; inspect for clipping."
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. Master alpha>=128 reaches bottom edge; inspect for clipping. Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "item.cleaning.05",
@@ -1393,7 +1397,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1406,7 +1410,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1463,7 +1467,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "item.cleaning.06",
@@ -1480,7 +1485,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1493,7 +1498,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1550,7 +1555,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     },
     {
       "id": "gen.cleaning",
@@ -1567,7 +1573,7 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
@@ -1580,7 +1586,7 @@
       ],
       "targetStyleVersion": "camp_pop_1.1",
       "repositoryBinaryPresent": true,
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
       "uploadStatus": "uploaded_exact_path",
@@ -1637,7 +1643,8 @@
         "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
         "visualScaleReview": "pending"
       },
-      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
+      "approvedRevision": "v01"
     }
   ],
   "lastUploadAudit": {
@@ -1696,25 +1703,26 @@
   "lastHumanPlaytest": {
     "date": "2026-12-09",
     "source": "Explicit user checklist",
-    "prototype": "0.1",
+    "prototype": "0.3",
     "approved": [
-      "spawn",
-      "merge",
-      "first_order",
-      "rewards",
-      "inventory",
-      "coffee_chain",
-      "sprite_readability",
-      "mobile"
+      "mouse_drag_merge",
+      "touch_drag_merge",
+      "move_empty",
+      "invalid_drop_no_loss",
+      "inventory_drag",
+      "click_tap_merge",
+      "seven_cleaning_sprites",
+      "five_orders_three_scenes"
     ],
-    "scope": "Coffee prototype; does not establish automated smoke, alpha edges or new assets."
+    "scope": "Human approval E01 0.3; no assertion of automated browser smoke or technical pixel issues resolved."
   },
   "lastBatch002Audit": {
     "date": "2026-12-09",
     "mastersLocated": 7,
     "previewExports": 7,
-    "artisticApproval": "pending",
-    "visualQA": "pending",
-    "mastersPreserved": true
+    "artisticApproval": "approved",
+    "visualQA": "human_playtest_approved",
+    "mastersPreserved": true,
+    "approvalDate": "2026-12-09"
   }
 }

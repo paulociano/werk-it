@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {rules as r} from '../src/core/e01.mjs';
+import {encode,decode,inspect,nextRecord,validState} from '../src/core/save.mjs';
+const initial=r.initial(),copy=x=>JSON.parse(JSON.stringify(x));
+const act=(s,a)=>{const x=r.transition(s,a);assert.equal(x.ok,true,x.message);return x.state;};
+const record=nextRecord(null,initial);assert.deepEqual(decode(record.current),initial);assert.equal(inspect(null).status,'new');
+let s=act(initial,{type:'spawn',family:'cleaning'});s=act(s,{type:'spawn',family:'cleaning'});
+const indices=s.board.flatMap((v,i)=>v?.kind==='item'?[i]:[]);
+s=act(s,{type:'move',from:indices[0],to:indices[1]});
+s=act(s,{type:'store',from:indices[1]});
+assert.deepEqual(decode(encode(s)),s);
+s=act(s,{type:'deliver',id:'o01'});assert.deepEqual(decode(encode(s)),s);
+s=act(s,{type:'scene',id:r.scenes[0].id});assert.deepEqual(decode(encode(s)),s);
+const newer=nextRecord(record,s);assert.deepEqual(inspect(newer).state,s);
+assert.deepEqual(inspect({...newer,current:{}}),{status:'recover',state:initial});
+assert.equal(inspect({current:{saveVersion:99},backup:record.current}).status,'future');
+assert.equal(inspect({current:{}}).status,'corrupt');
+for(const mutate of [x=>x.energy=-1,x=>x.board[0]=null,x=>x.coins++,x=>x.stars++,x=>x.completed=['o02'],x=>x.unlockedScenes=['bogus'],x=>x.discovered.push('bogus'),x=>x.inventory[0]={kind:'item',family:'coffee',level:99,id:1}]){const bad=copy(s);mutate(bad);assert.equal(validState(bad),false);}
+let dup=act(initial,{type:'spawn',family:'coffee'});dup.inventory[0]=dup.board.find(v=>v?.kind==='item');assert.equal(validState(dup),false);
+assert.equal(decode({...encode(s),contentVersion:'future'}),null);
+console.log('PASS save roundtrip, inventory, reward, scene, backup, future/corrupt, invalid state and duplicate IDs');
