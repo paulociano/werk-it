@@ -31,7 +31,7 @@ function createCoffeeRules(){
       break;
     }
     case "store":{
-      const slot=s.inventory.indexOf(null);if(!index(a.from,size)||!item(s.board[a.from])||slot<0)return fail(s,"Não foi possível guardar: selecione um item e confira o espaço.");
+      const slot=a.slot===undefined?s.inventory.indexOf(null):a.slot;if(!index(a.from,size)||!item(s.board[a.from])||!index(slot,8)||s.inventory[slot]!==null)return fail(s,"Não foi possível guardar: selecione um item e confira o espaço.");
       n.inventory[slot]=s.board[a.from];n.board[a.from]=null;message="Guardado para o próximo babado.";break;
     }
     case "retrieve":{

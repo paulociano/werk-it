@@ -56,3 +56,6 @@ O estado histórico de pré-produção acima foi superado pelo primeiro recorte 
 
 ## Episódio 01 — protótipo 0.2
 Playtest humano de café: 8/8 aprovados. [E01 experimental](episode-01/index.html), [contrato e testes](docs/EPISODE_01_PROTOTYPE.md), [BATCH 002](prompts/BATCH_002.md). Limpeza com placeholders até aprovação; protótipo original preservado.
+
+## E01 0.3
+[Drag & drop e BATCH 002](docs/E01_DRAG_AND_BATCH_002.md). Sete previews PNG verificados; arte aguardando aprovação. A raiz abre o E01. Contrato de drag testado; navegador e dispositivo pendentes.

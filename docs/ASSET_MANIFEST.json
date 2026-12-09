@@ -1045,16 +1045,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "4a8d15397cb1a1ccfe8e3da7fc9a1b04b74ca274",
+      "pivot": [
+        0.498046875,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_01_master_v01.png",
+      "repositoryBlobSha": "4a8d15397cb1a1ccfe8e3da7fc9a1b04b74ca274",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "fc2e8bb4e8181a2eadae87f205975204feb04c04",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 825403,
+          "partial": 746612,
+          "opaque": 501
+        },
+        "alpha128Bounds": [
+          234,
+          40,
+          990,
+          1215
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "4a8d15397cb1a1ccfe8e3da7fc9a1b04b74ca274",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 41530,
+          "partial": 24006,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          60,
+          23,
+          195,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     },
     {
       "id": "item.cleaning.02",
@@ -1071,16 +1132,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "dfd1f8a9855bbedad3c515f16fac7b7a9fda8104",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_02_master_v01.png",
+      "repositoryBlobSha": "dfd1f8a9855bbedad3c515f16fac7b7a9fda8104",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "d2de12f4460d91845a203ac68b29f64d140ca656",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 999683,
+          "partial": 572263,
+          "opaque": 570
+        },
+        "alpha128Bounds": [
+          222,
+          38,
+          930,
+          1215
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "dfd1f8a9855bbedad3c515f16fac7b7a9fda8104",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 47109,
+          "partial": 18427,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          65,
+          23,
+          191,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     },
     {
       "id": "item.cleaning.03",
@@ -1097,16 +1219,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "56285f8b92c88278e50a98138cdea4a669422cf7",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_03_master_v01.png",
+      "repositoryBlobSha": "56285f8b92c88278e50a98138cdea4a669422cf7",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "baa72edd6d30d27f9fdbdb2228def1328c81c5dd",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 771832,
+          "partial": 799773,
+          "opaque": 911
+        },
+        "alpha128Bounds": [
+          97,
+          20,
+          1044,
+          1227
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "56285f8b92c88278e50a98138cdea4a669422cf7",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 41055,
+          "partial": 24481,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          46,
+          23,
+          210,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     },
     {
       "id": "item.cleaning.04",
@@ -1123,16 +1306,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "f4970f061e92e31a43055d8756997b502b282850",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_04_master_v01.png",
+      "repositoryBlobSha": "f4970f061e92e31a43055d8756997b502b282850",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "df4661011749b4d5d2be449d8242669eab0a53de",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 701849,
+          "partial": 869729,
+          "opaque": 938
+        },
+        "alpha128Bounds": [
+          158,
+          13,
+          1099,
+          1254
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "f4970f061e92e31a43055d8756997b502b282850",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 40294,
+          "partial": 25242,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          48,
+          23,
+          208,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. Master alpha>=128 reaches bottom edge; inspect for clipping."
     },
     {
       "id": "item.cleaning.05",
@@ -1149,16 +1393,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "b715eb1a9388e892d686ba429f2515f82b2c5edf",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_05_master_v01.png",
+      "repositoryBlobSha": "b715eb1a9388e892d686ba429f2515f82b2c5edf",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "2962f292bfffcbdf56357ddf1ea9b11dda792d56",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 792656,
+          "partial": 778952,
+          "opaque": 908
+        },
+        "alpha128Bounds": [
+          89,
+          14,
+          1124,
+          1247
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "b715eb1a9388e892d686ba429f2515f82b2c5edf",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 42676,
+          "partial": 22860,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          40,
+          23,
+          216,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     },
     {
       "id": "item.cleaning.06",
@@ -1175,16 +1480,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "e763935bbd4c47219f4609f2a70cf3a7c93f7c18",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/cleaning/cleaning_06_master_v01.png",
+      "repositoryBlobSha": "e763935bbd4c47219f4609f2a70cf3a7c93f7c18",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "890be5b5cca1c90a77e6deedaab733a6f8907acc",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 620976,
+          "partial": 950996,
+          "opaque": 544
+        },
+        "alpha128Bounds": [
+          84,
+          10,
+          1099,
+          1234
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "e763935bbd4c47219f4609f2a70cf3a7c93f7c18",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 37285,
+          "partial": 28251,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          41,
+          23,
+          215,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     },
     {
       "id": "gen.cleaning",
@@ -1201,16 +1567,77 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "actualDimensions": null,
-      "actualAlpha": null,
-      "masterRef": null,
-      "pivot": null,
+      "status": "generated",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "masterRef": "33cde93a1135f4d590b7bbe5ad440024945332fc",
+      "pivot": [
+        0.5,
+        0.91015625
+      ],
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "technicalReviewStatus": "pending",
-      "provenance": null
+      "technicalReviewStatus": "partial",
+      "provenance": "User-confirmed upload; exact Git blob and decoded PNG verified 2026-12-09.",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/generators/gen_cleaning_master_v01.png",
+      "repositoryBlobSha": "33cde93a1135f4d590b7bbe5ad440024945332fc",
+      "actualExportDimensions": [
+        256,
+        256
+      ],
+      "exportStatus": "preview_export_verified_png",
+      "exportRepositoryBlobSha": "1912a2c5aa71c5dee790eec33909ee9296a6d006",
+      "uploadVerification": {
+        "format": "PNG",
+        "bitDepth": 8,
+        "colorType": 6,
+        "dimensionsMatch": false,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 572611,
+          "partial": 998943,
+          "opaque": 962
+        },
+        "alpha128Bounds": [
+          28,
+          67,
+          1218,
+          1201
+        ]
+      },
+      "exportVerification": {
+        "checkedAt": "2026-12-09",
+        "sourceBlobSha": "33cde93a1135f4d590b7bbe5ad440024945332fc",
+        "format": "PNG",
+        "bytes": 262488,
+        "bitDepth": 8,
+        "colorType": 6,
+        "alphaChannel": true,
+        "effectiveTransparency": true,
+        "alphaPixels": {
+          "transparent": 34174,
+          "partial": 31362,
+          "opaque": 0
+        },
+        "alpha128Bounds": [
+          23,
+          33,
+          233,
+          233
+        ],
+        "maxAxisOccupancy": 0.8203125,
+        "maxAxisOccupancyWithinTarget": true,
+        "method": "Premultiplied-alpha area resampling, centered bottom pivot, PNG CRC/Adler and pixel roundtrip verified",
+        "visualScaleReview": "pending"
+      },
+      "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required. "
     }
   ],
   "lastUploadAudit": {
@@ -1281,5 +1708,13 @@
       "mobile"
     ],
     "scope": "Coffee prototype; does not establish automated smoke, alpha edges or new assets."
+  },
+  "lastBatch002Audit": {
+    "date": "2026-12-09",
+    "mastersLocated": 7,
+    "previewExports": 7,
+    "artisticApproval": "pending",
+    "visualQA": "pending",
+    "mastersPreserved": true
   }
 }
