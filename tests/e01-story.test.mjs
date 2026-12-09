@@ -1,0 +1,5 @@
+import {rules as r} from '../src/core/e01.mjs';
+import {apartment,dialogue} from '../src/ui/e01-story.mjs';
+import {encode,decode} from '../src/core/save.mjs';
+function check(v,m){if(!v)throw Error(m);console.log('PASS '+m);}
+const s=r.initial();check(apartment(s).id==='A0','Initial A0');const visit={...s,unlockedScenes:[r.scenes[0].id]};check(apartment(visit).id==='A0','Visit does not reform');const clean={...s,unlockedScenes:r.scenes.slice(0,2).map(x=>x.id)};check(apartment(clean).id==='A1'&&!apartment(clean).invited,'Reform unlocks A1');const end={...s,unlockedScenes:r.scenes.map(x=>x.id)};check(apartment(end).invited&&apartment(end).id==='A1','Invitation retains A1');check(apartment(decode(encode(s))).id==='A0','Existing save envelope unchanged');for(const c of r.scenes){const lines=dialogue(c);check(lines.length===c.lines.length&&lines.every(l=>l.speaker&&l.text&&l.portrait)&&new Set(lines.map(l=>l.id)).size===lines.length,'Dialogue '+c.id);}check(s.unlockedScenes.length===0,'No state mutation');

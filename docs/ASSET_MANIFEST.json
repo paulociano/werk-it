@@ -160,12 +160,19 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial. Runtime copy uses exact approved RGB blob, no optimization or new visual QA.",
       "artisticApproval": {
         "date": "2026-12-08",
         "source": "Explicit user approval of Batch 001",
         "blobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756"
-      }
+      },
+      "exportPath": "public/assets/environments/apartment_a0_wide.png",
+      "exportStatus": "runtime_copy_original_blob",
+      "exportRepositoryBlobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756",
+      "actualExportDimensions": [
+        1536,
+        1024
+      ]
     },
     {
       "id": "item.coffee.01",
@@ -1645,6 +1652,54 @@
       },
       "reviewNotes": "Preview integrated for user review; no artistic approval. Export contains no fully opaque pixels after resampling; visual opacity/edge inspection required.  Aprovação artística explícita no playtest 0.3 em 2026-12-09; ressalvas técnicas anteriores preservadas.",
       "approvedRevision": "v01"
+    },
+    {
+      "id": "loc.apartment.a1.wide",
+      "promptId": "B003-01",
+      "batch": "BATCH_003",
+      "masterPath": "art-source/masters/environments/apartment_a1_wide_master_v01.png",
+      "exportPath": "public/assets/environments/apartment_a1_wide.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "char.davi.portrait.neutral",
+      "promptId": "B003-02",
+      "batch": "BATCH_003",
+      "masterPath": "art-source/masters/characters/davi_portrait_neutral_master_v01.png",
+      "exportPath": "public/assets/characters/davi_portrait_neutral.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
+    },
+    {
+      "id": "char.dalia.portrait.neutral",
+      "promptId": "B003-03",
+      "batch": "BATCH_003",
+      "masterPath": "art-source/masters/characters/dalia_portrait_neutral_master_v01.png",
+      "exportPath": "public/assets/characters/dalia_portrait_neutral.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending"
     }
   ],
   "lastUploadAudit": {
@@ -1698,23 +1753,26 @@
   },
   "batches": [
     "001",
-    "BATCH_002"
+    "BATCH_002",
+    "BATCH_003"
   ],
   "lastHumanPlaytest": {
     "date": "2026-12-09",
-    "source": "Explicit user checklist",
-    "prototype": "0.3",
+    "prototype": "0.4",
+    "source": "Visible playtest checklist state plus user request to proceed; not submitted as complete checklist",
     "approved": [
-      "mouse_drag_merge",
-      "touch_drag_merge",
-      "move_empty",
-      "invalid_drop_no_loss",
-      "inventory_drag",
-      "click_tap_merge",
-      "seven_cleaning_sprites",
-      "five_orders_three_scenes"
+      "reload_board",
+      "reload_inventory",
+      "reload_rewards",
+      "reload_scene",
+      "export_import",
+      "reset",
+      "two_tabs"
     ],
-    "scope": "Human approval E01 0.3; no assertion of automated browser smoke or technical pixel issues resolved."
+    "pending": [
+      "isolated_indexeddb_qa"
+    ],
+    "scope": "7/8 marked approved, final QA unconfirmed; no automated browser evidence."
   },
   "lastBatch002Audit": {
     "date": "2026-12-09",

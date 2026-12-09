@@ -62,3 +62,6 @@ Playtest humano de café: 8/8 aprovados. [E01 experimental](episode-01/index.htm
 
 ## E01 0.4
 Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local experimental](docs/E01_SAVE_004.md): IndexedDB, recuperação e export/import; testes de runtime e playtest 0.4 pendentes.
+
+## E01 0.5
+[Apartamento e diálogos](docs/E01_APARTMENT_005.md), [BATCH 003](prompts/BATCH_003.md). A0 integrado, A1 e retratos aguardam assets; fallback identificado. Save e regras preservados. Playtest 0.4 parcial 7/8, QA isolado não confirmado.
