@@ -101,3 +101,10 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 #phoneDialog .phone-choices button{min-height:44px;padding:9px 12px;overflow-wrap:anywhere}
 #phoneDialog button.phone-exit,#phoneDialog button#phoneReplay{min-height:50px;padding:13px 18px;margin:8px 12px}
 @media(max-width:420px){#phoneDialog.phone-dialog{border-width:24px 17px}#phoneDialog .phone-screen{max-height:calc(90dvh - 48px)}#phoneDialog .phone-top h2{font-size:23px}}
+
+/* B006-11: milestone plaque, live text centered within the cream interior. */
+#achievementDialog{width:min(94vw,500px);max-height:88dvh;overflow:auto;background:transparent url('../public/assets/ui/skins/achievement-frame.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;padding:clamp(52px,11vw,96px) clamp(32px,9vw,66px) clamp(40px,7vw,66px);color:#3b2049;text-align:center;animation:achievement-in .32s cubic-bezier(.2,.8,.25,1) both}
+.achievement-body{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}.achievement-star{width:clamp(36px,9vw,56px);height:auto;object-fit:contain}.achievement-kicker{font-size:10px;font-weight:900;letter-spacing:.1em;color:#91285f;margin:0}.achievement-body h2{font-size:clamp(19px,5vw,26px);line-height:1.12;margin:0;overflow-wrap:anywhere}.achievement-body p:not(.achievement-kicker){font-size:13px;line-height:1.35;margin:0;overflow-wrap:anywhere}.achievement-progress{font-weight:900;color:#76375c}.achievement-body button.primary{width:min(100%,210px);min-height:48px;padding:13px 20px;margin-top:4px}
+@keyframes achievement-in{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+@media(max-height:520px){#achievementDialog{padding-block:48px 36px}.achievement-star{width:32px}.achievement-body{gap:4px}}
+@media(prefers-reduced-motion:reduce){#achievementDialog{animation:none}}

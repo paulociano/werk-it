@@ -3125,11 +3125,38 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Moldura conquista plum e ouro, centro neutro vazio, sem texto"
+      "subject": "Moldura conquista plum e ouro, centro neutro vazio, sem texto",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "03c64295ea33bc97ec196dbd2ab40abee3e1f497",
+      "masterSHA256": "194258d0c33cc5e54ca8ccaa4468da14f84533fb59895cc0601151e967796179",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local original Git SHA-1 matched remote; PIL verified RGBA, corner alpha 0, center alpha 253",
+        "sourceCommit": "2f3f6d5bcb013bc3994a7157812021af1346a53a"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/achievement-frame.png",
+        "blobSha": "03c64295ea33bc97ec196dbd2ab40abee3e1f497",
+        "bytes": 1821489,
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original master preserved. Achievement dialog is presentation only and uses committed scene milestones; no economy changes. Optimization and browser QA pending."
     }
   ],
   "lastUploadAudit": {
@@ -3246,10 +3273,13 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 10,
-    "runtimePreviews": 10,
+    "mastersPresent": 11,
+    "runtimePreviews": 11,
     "planned": 11,
     "browserQA": "pending",
-    "revision": "transparent button/HUD backing fix"
+    "revision": "transparent button/HUD backing fix",
+    "runtimeBytes": 17684040,
+    "integration": "complete",
+    "optimization": "pending"
   }
 }
