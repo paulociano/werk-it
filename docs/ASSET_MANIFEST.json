@@ -2925,11 +2925,38 @@
         384
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Cartão de pedido marfim, borda dourada discreta, sem texto"
+      "subject": "Cartão de pedido marfim, borda dourada discreta, sem texto",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "a27b696a3ad01759c280d4e96d06d6938f7a71cf",
+      "masterSHA256": "ea292d1cd46dab678919acd9429b0153fbe3f7e9e6030c08737d23798ef881ab",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA-1 matches repository; PNG RGBA verified",
+        "sourceCommit": "fae52c23367fc9f18a65762a374f4e3232cd2ee9"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/order-card.png",
+        "blobSha": "a27b696a3ad01759c280d4e96d06d6938f7a71cf",
+        "bytes": 1733226,
+        "actualDimensions": [
+          1254,
+          1254
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original preserved. Decorative nine-slice card; vertical internal item scroll for multi-item orders, title and delivery outside scroll. Browser and optimized export pending."
     },
     {
       "id": "ui.skin.speech-bubble",
@@ -3130,8 +3157,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 6,
-    "runtimePreviews": 6,
+    "mastersPresent": 7,
+    "runtimePreviews": 7,
     "planned": 11,
     "browserQA": "pending",
     "revision": "board frame v02"
