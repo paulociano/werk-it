@@ -1,8 +1,9 @@
 {
-  "version": "0.4",
-  "sourceCommit": "c8baf429919c4928935d3de57074ed1f827476c2",
+  "version": "0.5",
+  "sourceCommit": "70a86f367aeb7a4bf3e903cadec63eb2634735b0",
   "channel": "playtest",
   "humanApproved": "0.3",
+  "partialPlaytest": "0.4: 7/8",
   "runtimeQA": "pending",
   "publishedAt": "2026-12-09"
 }
