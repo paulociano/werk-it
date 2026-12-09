@@ -15,3 +15,6 @@ A API do conector não suporta configuração de Pages. Metadados anteriores: ha
 
 ## Atualizar / rollback
 A cada revisão aprovada, atualizar o snapshot gh-pages com os arquivos permitidos: index.html, .nojekyll, prototype/*, src/core/coffee.mjs, public/assets PNG de runtime, qa/batch-001/index.html, qa/smoke/index.html e release.json (proveniência). Nunca publicar art-source. Atualizar por commit fast-forward, sem force push; rollback criando novo commit com a árvore da revisão anterior. A sincronização é manual nesta etapa; automatização após gate. 
+
+## Snapshot E01 0.4
+Allowlist atual: index.html, .nojekyll, prototype/, episode-01/, src/core/, src/ui/, public/assets/ PNG, qa/batch-001/, qa/batch-002/, qa/smoke/, qa/save/ e release.json. Nenhum master publicado. QA save isolado em /qa/save/; ativação e build de Pages não inferidos da existência da branch.
