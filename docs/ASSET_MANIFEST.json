@@ -3277,15 +3277,42 @@
         800
       ],
       "alphaRequired": false,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
       "subject": "Camarim C0, corredor esquerda, bancada espelho de lâmpadas fundo, cabideiro direita, duas cadeiras centrais, caixas baixas, parede ameixa, madeira clara, perucas e acessórios.",
       "setId": "loc.club.dressing",
       "stateId": "C0",
       "cameraId": "wide_master",
-      "masterRef": "docs/WORLD_BIBLE.md"
+      "masterRef": "docs/WORLD_BIBLE.md",
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "c07938c032dba5b60f2e964ccef2dbd89cf11c7b",
+      "masterSHA256": "726e2cdb1b64a6652901e79b9db89b67a792b711c6bcdd3c8e4c962e39cc9f8c",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local original RGB PNG inspected with PIL; Git blob SHA-1 matches repository",
+        "sourceCommit": "f0651341cea3d046b25da753680bb8d007f787e5"
+      },
+      "runtimePreview": {
+        "path": "public/assets/environments/club_dressing_c0_wide.png",
+        "blobSha": "c07938c032dba5b60f2e964ccef2dbd89cf11c7b",
+        "bytes": 2939559,
+        "actualDimensions": [
+          1536,
+          1024
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Camarim appears after the Caio scene (including finale), retaining entry and salon as earlier progression stages. CSS fallback layers preserve legibility. Optimization and visual QA pending."
     },
     {
       "id": "char.caio.portrait.neutral",
@@ -3565,8 +3592,8 @@
   "lastBatch007Audit": {
     "date": "2026-12-09",
     "planned": 10,
-    "mastersPresent": 2,
-    "runtimePreviews": 2,
+    "mastersPresent": 3,
+    "runtimePreviews": 3,
     "browserQA": "pending"
   }
 }
