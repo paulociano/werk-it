@@ -3157,6 +3157,231 @@
         "approval": "pending"
       },
       "reviewNotes": "Original master preserved. Achievement dialog is presentation only and uses committed scene milestones; no economy changes. Optimization and browser QA pending."
+    },
+    {
+      "id": "loc.club.entry.c0.wide",
+      "promptId": "B007-01",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/environments/club_entry_c0_wide_master_v01.png",
+      "exportPath": "public/assets/environments/club_entry_c0_wide.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1200,
+        800
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Fachada estreita vintage C0, porta dupla central, janela alta esquerda, marquise dourada, bilheteria direita, pintura descascada, algumas lâmpadas apagadas, letreiro vazio. Rua brasileira fictícia à noite; câmera 3/4, sem pessoas.",
+      "setId": "loc.club.entry",
+      "stateId": "C0",
+      "cameraId": "wide_master",
+      "masterRef": "docs/WORLD_BIBLE.md"
+    },
+    {
+      "id": "loc.club.stage.c0.wide",
+      "promptId": "B007-02",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/environments/club_stage_c0_wide_master_v01.png",
+      "exportPath": "public/assets/environments/club_stage_c0_wide.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1200,
+        800
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Salão C0 visto da entrada: bar esquerda, palco central fundo com cortinas vinho, corredor do camarim direita, DJ direita junto ao palco, bola espelhada, piso quadriculado escuro, balde de goteira, caixas e refletores quebrados.",
+      "setId": "loc.club.stage",
+      "stateId": "C0",
+      "cameraId": "wide_master",
+      "masterRef": "docs/WORLD_BIBLE.md"
+    },
+    {
+      "id": "loc.club.dressing.c0.wide",
+      "promptId": "B007-03",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/environments/club_dressing_c0_wide_master_v01.png",
+      "exportPath": "public/assets/environments/club_dressing_c0_wide.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1200,
+        800
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Camarim C0, corredor esquerda, bancada espelho de lâmpadas fundo, cabideiro direita, duas cadeiras centrais, caixas baixas, parede ameixa, madeira clara, perucas e acessórios.",
+      "setId": "loc.club.dressing",
+      "stateId": "C0",
+      "cameraId": "wide_master",
+      "masterRef": "docs/WORLD_BIBLE.md"
+    },
+    {
+      "id": "char.caio.portrait.neutral",
+      "promptId": "B007-04",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/characters/caio_portrait_neutral_master_v01.png",
+      "exportPath": "public/assets/characters/caio_portrait_neutral.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        512,
+        512
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Caio adulto 31, pele marrom, cachos pretos curtos, barba curta alinhada, covinha esquerda, olhos castanhos, camiseta creme e avental teal. Retrato de referência; aprovar identidade antes de expressões."
+    },
+    {
+      "id": "char.davi.expressions",
+      "promptId": "B007-05",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/characters/davi_expressions_master_v01.png",
+      "exportPath": "public/assets/characters/davi_expressions.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Atlas 3×2 de bustos: gargalhada, espanto, deboche, constrangimento, determinação, tristeza. Derivar estritamente dos masters Davi aprovados; recortes separados antes de runtime.",
+      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+    },
+    {
+      "id": "char.dalia.expressions",
+      "promptId": "B007-06",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/characters/dalia_expressions_master_v01.png",
+      "exportPath": "public/assets/characters/dalia_expressions.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Atlas 3×2: gargalhada, espanto, deboche, indignação, determinação, emoção. Identidade Dália aprovada, peruca magenta mecha prateada, pintinha sob olho direito; recortes separados.",
+      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+    },
+    {
+      "id": "char.caio.expressions",
+      "promptId": "B007-07",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/characters/caio_expressions_master_v01.png",
+      "exportPath": "public/assets/characters/caio_expressions.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Atlas 3×2: sorriso tímido, riso, surpresa, ironia suave, preocupação, determinação. Depende da aprovação do retrato Caio; recortes separados.",
+      "runtimeNotes": "Atlas is staging only; per-expression runtime exports and face identity QA required."
+    },
+    {
+      "id": "ui.environment.background",
+      "promptId": "B007-08",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/ui/environment_background_master_v01.png",
+      "exportPath": "public/assets/ui/environment_background.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1200,
+        800
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Fundo ambiental discreto, textura de bastidores em ameixa e petróleo, sem competir com objetos ou textos."
+    },
+    {
+      "id": "ui.splash",
+      "promptId": "B007-09",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/ui/splash_master_v01.png",
+      "exportPath": "public/assets/ui/splash.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        1200,
+        800
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Arte de abertura, composição com espaço para logo real e CTA em DOM. Identidade visual dos personagens depende de referências aprovadas."
+    },
+    {
+      "id": "ui.loading",
+      "promptId": "B007-10",
+      "batch": "BATCH_007",
+      "masterPath": "art-source/masters/ui/loading_master_v01.png",
+      "exportPath": "public/assets/ui/loading.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        960,
+        640
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Fundo de carregamento cômico, bastidores de montação, espaço para dicas e progresso real em DOM. Não desenhar barra nem texto."
     }
   ],
   "lastUploadAudit": {
@@ -3214,7 +3439,8 @@
     "BATCH_003",
     "BATCH_004",
     "BATCH_005",
-    "BATCH_006"
+    "BATCH_006",
+    "BATCH_007"
   ],
   "lastHumanPlaytest": {
     "date": "2026-12-09",
