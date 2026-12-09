@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleVersion": "camp_pop_1.1",
   "batch": "001",
-  "notes": "Batch 001: upload audit on main, 2026-12-08. Master paths remain canonical targets; actualRepositoryPath records located binaries. Status generated is not approved; uploadStatus is separate. Header/chunk and alpha inspection are partial technical QA; style and visual approval pending. Existing files not renamed or moved. Runtime exports not checked in this audit.",
+  "notes": "Batch 001: upload audit and canonical path correction on main, 2026-12-08. All 11 master paths located; ten path corrections reuse original Git blobs without binary changes. Status generated is not approved; uploadStatus is separate. Prior header/chunk and alpha inspection remains partial technical QA; style and visual approval pending. Runtime exports were not inspected for technical or visual quality.",
   "assets": [
     {
       "id": "char.davi.preset_a.master",
@@ -24,7 +24,7 @@
       "approvedRevision": null,
       "pivot": null,
       "repositoryBinaryPresent": true,
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/characters/davi_preset_a_master_v01.png.png No visual approval or runtime export verified.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified.",
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": null,
       "previousDraft": {
@@ -37,9 +37,9 @@
         ],
         "repositoryBinaryPresent": false
       },
-      "uploadStatus": "uploaded_path_mismatch",
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/characters/davi_preset_a_master_v01.png.png",
+      "uploadStatus": "uploaded_exact_path",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/characters/davi_preset_a_master_v01.png",
       "repositoryBlobSha": "5ba93d8319919159349e41cc8855530c2a62267c",
       "reportedStyleVersion": "camp_pop_1.1",
       "visualReviewStatus": "pending",
@@ -80,10 +80,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/characters/dalia_drag_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/characters/dalia_drag_master_v01.png",
       "repositoryBlobSha": "010793ee26dc02e1ac707eb2ee2020d03cf47f37",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -104,7 +104,7 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/characters/dalia_drag_master_v01.png.png No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified."
     },
     {
       "id": "loc.apartment.a0.wide",
@@ -126,10 +126,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/environments/apartment_a0_wide_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/environments/apartment_a0_wide_master_v01.png",
       "repositoryBlobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -150,7 +150,7 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/environments/apartment_a0_wide_master_v01.png.png No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.01",
@@ -177,10 +177,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_01_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_01_master_v01.png",
       "repositoryBlobSha": "90afcb2517a841614accc65760df7f6973028ce7",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -205,7 +205,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_01_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.02",
@@ -232,10 +232,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_02_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_02_master_v01.png",
       "repositoryBlobSha": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -260,7 +260,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_02_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.03",
@@ -287,10 +287,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_03_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_03_master_v01.png",
       "repositoryBlobSha": "7dc57289d046579e055e071ab7b2534cf58acb24",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -315,7 +315,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_03_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.04",
@@ -342,10 +342,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_04_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_04_master_v01.png",
       "repositoryBlobSha": "53de192cae6c05098107a160fb4b25ebbcc5ae38",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -370,7 +370,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_04_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.05",
@@ -397,10 +397,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_05_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_05_master_v01.png",
       "repositoryBlobSha": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -425,7 +425,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_05_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "item.coffee.06",
@@ -452,10 +452,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_06_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/items/coffee/coffee_06_master_v01.png",
       "repositoryBlobSha": "58145be6109d54e0d2e455f2b9f44b4387d6c605",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -480,7 +480,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/coffee_06_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "gen.coffee",
@@ -507,10 +507,10 @@
       "approvedRevision": null,
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
-      "uploadStatus": "uploaded_path_mismatch",
+      "uploadStatus": "uploaded_exact_path",
       "repositoryBinaryPresent": true,
-      "canonicalPathPresent": false,
-      "actualRepositoryPath": "art-source/masters/items/coffee/gen_coffee_master_v01.png.png",
+      "canonicalPathPresent": true,
+      "actualRepositoryPath": "art-source/masters/generators/gen_coffee_master_v01.png",
       "repositoryBlobSha": "86e19069567b6cbceeddc45515e1b129aae75f46",
       "actualStyleVersion": null,
       "reportedStyleVersion": "camp_pop_1.1",
@@ -535,7 +535,7 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Actual path differs from masterPath: art-source/masters/items/coffee/gen_coffee_master_v01.png.png Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
     },
     {
       "id": "review.batch001.board",
@@ -588,7 +588,39 @@
     "date": "2026-12-08",
     "branch": "main",
     "located": 11,
-    "canonical": 1,
-    "visualApprovals": 0
+    "canonical": 11,
+    "visualApprovals": 0,
+    "pathCorrections": 10,
+    "originalBlobsPreserved": 11,
+    "runtimeExportPathCheck": [
+      {
+        "path": "public/assets/items/coffee/coffee_01.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/items/coffee/coffee_02.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/items/coffee/coffee_03.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/items/coffee/coffee_04.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/items/coffee/coffee_05.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/items/coffee/coffee_06.png",
+        "present": false
+      },
+      {
+        "path": "public/assets/generators/gen_coffee.png",
+        "present": false
+      }
+    ]
   }
 }
