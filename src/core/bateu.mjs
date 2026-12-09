@@ -1,0 +1,11 @@
+// Bateu! fictional local minigame. No network, timer or compulsory romance.
+export const gate='s01e02.caio',claimId='minigame.bateu.first',reward=5;
+export const routes=['humor','interest','friendship','end'];
+export const turns=[
+ {from:'Caio',text:'Oi, fotógrafo! Meu perfil tá com uma foto de 2019. Você aceita esse tipo de emergência?',choices:[['humor','Aceito, mas vou precisar de um padre e um ring light.','HAHA. Tenho ring light. O padre eu vejo.'],['interest','Aceito. O fotógrafo também está disponível pra um café.','Isso eu gostei de ouvir.'],['friendship','Bora atualizar! Faço preço de amigo.','Fechadíssimo. Amizade com foto boa é luxo.'],['end','Valeu, mas hoje não tô a fim de conversar.','Tranquilo, Davi. Boa noite e boa montação!']]},
+ {from:'Caio',text:'Qual é o seu talento oculto além de fotografia?',choices:[['humor','Cancelar planos e depois reclamar que tô sozinho.','Finalmente alguém com currículo honesto.'],['interest','Encontrar desculpas pra conhecer gente interessante.','Então espero ser uma ótima desculpa.'],['friendship','Indicar lugares bons pra comer e rir.','Isso é serviço de utilidade pública.'],['end','Vou voltar pro camarim. A gente se fala.','Claro! Que a cola de cílios esteja com você.']]},
+ {from:'Caio',text:'Se sobrar tempo, te pago um café. Prometo que não é de cápsula vencida.',choices:[['humor','Só se vier com fofoca e pão de queijo.','Combinado! O cardápio inclui fofoca sem procedência.'],['interest','Fechado. Um café e a gente vê no que dá.','Perfeito. Sem pressão, só café e boa conversa.'],['friendship','Café de amizade? Tô dentro.','Café de amizade, confirmado!'],['end','Obrigadão, mas vou passar.','Sem problemas. Valeu pelo papo!']]}
+];
+export function chooseReply(turn,choice){const t=turns[turn],c=t?.choices.find(x=>x[0]===choice);if(!c)return null;return {answer:c[1],response:c[2],route:c[0],done:c[0]==='end'||turn===turns.length-1,next:turn+1};}
+export function claimBateu(state,route){if(!state.unlockedScenes.includes(gate)||!routes.includes(route)||state.bateu)return null;return {...state,bateu:{claimId,route},coins:state.coins+reward};}
+export function validBateu(state){return state.bateu===undefined||!!state.bateu&&state.unlockedScenes.includes(gate)&&state.bateu.claimId===claimId&&routes.includes(state.bateu.route);}

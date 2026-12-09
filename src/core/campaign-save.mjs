@@ -1,7 +1,8 @@
 import {rules as r} from './campaign.mjs';
 import {decode as decodeLegacy} from './save.mjs';
 import {activateGenerators} from './e02-content.mjs';
-export const VERSION=2;
+import {validBateu,reward} from './bateu.mjs';
+export const VERSION=3;
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&a.every((v,i)=>v===b[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -17,11 +18,12 @@ export function validState(s){
  if(!s.inventory.every(item))return false;
  for(const d of defs){if(s.discovered.includes(d.id)&&((d.family==='beauty'&&!s.unlockedScenes.includes('s01e01.s05'))||(d.family==='fashion'&&!s.unlockedScenes.includes('s01e02.fashion'))))return false;}
  for(const c of r.scenes){const opened=s.unlockedScenes.includes(c.id),i=r.orders.findIndex(o=>o.id===c.after);if(opened&&s.completed.length<=i||!opened&&s.completed.length>i+1)return false;}
+ if(!validBateu(s))return false;
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
- return s.coins===orders.reduce((v,o)=>v+o.coins,0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
+ return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];return {saveVersion:VERSION,catalogVersion:'campaign-0.6',contentVersion:'campaign-0.6',state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
-export function decode(v){if(v?.saveVersion===1){const old=decodeLegacy(v);if(!old)return null;const next=activateGenerators(old);return validState(next)?next:null;}return v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.6'&&v.contentVersion==='campaign-0.6'&&validState(v.state)?encode(v.state).state:null;}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');return {saveVersion:VERSION,catalogVersion:'campaign-0.8',contentVersion:'campaign-0.8',state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function decode(v){if(v?.saveVersion===1){const old=decodeLegacy(v);if(!old)return null;const next=activateGenerators(old);return validState(next)?next:null;}if(v?.saveVersion===2&&v.catalogVersion==='campaign-0.6'&&v.contentVersion==='campaign-0.6'&&v.state?.bateu===undefined)return validState(v.state)?encode(v.state).state:null;return v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.8'&&v.contentVersion==='campaign-0.8'&&validState(v.state)?encode(v.state).state:null;}
 export function inspect(record){
  if(record==null)return {status:'new',state:r.initial()};
  if(record.current?.saveVersion>VERSION||record.backup?.saveVersion>VERSION)return {status:'future',state:null};

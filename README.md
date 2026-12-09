@@ -68,3 +68,6 @@ Playtest humano 0.3: 8/8 aprovados, incluindo BATCH 002. [Persistência local ex
 
 ## 0.6 — E02 and BATCH 003
 [Implementation and QA](docs/E02_006.md) · [BATCH 004 prompts](prompts/BATCH_004.md). E02 rules and migration, preview artwork pending visual approval; Bateu! pending.
+
+## 0.8 — Game feel, som e Bateu!
+[Detalhes v0.7](docs/E07_GAME_FEEL.md) · [Detalhes v0.8](docs/E08_BATEU_AUDIO.md). Desenvolvimento direto na main. Interface de jogo, 14 previews B004, seis cenas cômicas, efeitos audiovisuais e minigame opcional com save v3. QA visual/device e assets finais ainda pendentes.

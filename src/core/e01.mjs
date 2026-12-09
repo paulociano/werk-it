@@ -24,6 +24,7 @@ export function campaign(coffee,extension=null){
  case "rest":{if(s.energy!==0)return fail("Descanso disponível com energia zerada.");n.energy=20;message="+20 energia. Cochilo de diva.";break;}
  case "deliver":{const o=nextOrder(s);if(!o||o.id!==a.id)return fail("Pedido indisponível.");const slots=matches(s,o);if(!slots)return fail("Faltam itens.");for(const p of slots)n[p.zone][p.i]=null;n.coins+=o.coins;n.stars+=o.stars;n.xp+=o.xp;n.completed.push(o.id);message="ENTREGOU TUDO! Pedido entregue.";break;}
  case "scene":{const c=pendingScene(s);if(!c||c.id!==a.id||s.stars<c.cost)return fail("Cena indisponível.");n.stars-=c.cost;n.unlockedScenes.push(c.id);message=c.title;break;}
+ case "bateu":{const claimed=extension?.claimBateu?.(n,a.route);if(!claimed)return fail("Bateu! indisponível ou recompensa já recebida.");n=claimed;message="Deu papo! +5 moedas.";break;}
  default:return fail("Ação desconhecida.");}
  return {ok:true,state:extension?extension.activate(n):n,message};
  }
