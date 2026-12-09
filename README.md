@@ -53,3 +53,6 @@ O estado histórico de pré-produção acima foi superado pelo primeiro recorte 
 
 ## Playtest web
 [Instruções de publicação e QA](docs/WEB_RELEASE.md). Fonte de publicação planejada: branch `gh-pages`, raiz. [Smoke test](qa/smoke/index.html) disponível no snapshot; execução no browser pendente. URL prevista https://paulociano.github.io/werk-it/; ativação Pages ainda necessária.
+
+## Episódio 01 — protótipo 0.2
+Playtest humano de café: 8/8 aprovados. [E01 experimental](episode-01/index.html), [contrato e testes](docs/EPISODE_01_PROTOTYPE.md), [BATCH 002](prompts/BATCH_002.md). Limpeza com placeholders até aprovação; protótipo original preservado.

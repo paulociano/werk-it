@@ -1029,6 +1029,188 @@
         "source": "Explicit user approval of Batch 001",
         "blobSha": "bf9acbe4331433f38866064e830c93abf48749f6"
       }
+    },
+    {
+      "id": "item.cleaning.01",
+      "promptId": "B002-01",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_01_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "item.cleaning.02",
+      "promptId": "B002-02",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_02_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "item.cleaning.03",
+      "promptId": "B002-03",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_03_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "item.cleaning.04",
+      "promptId": "B002-04",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_04_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "item.cleaning.05",
+      "promptId": "B002-05",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_05_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "item.cleaning.06",
+      "promptId": "B002-06",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/items/cleaning/cleaning_06_master_v01.png",
+      "exportPath": "public/assets/items/cleaning/cleaning_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
+    },
+    {
+      "id": "gen.cleaning",
+      "promptId": "B002-07",
+      "batch": "BATCH_002",
+      "masterPath": "art-source/masters/generators/gen_cleaning_master_v01.png",
+      "exportPath": "public/assets/generators/gen_cleaning.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "actualDimensions": null,
+      "actualAlpha": null,
+      "masterRef": null,
+      "pivot": null,
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "technicalReviewStatus": "pending",
+      "provenance": null
     }
   ],
   "lastUploadAudit": {
@@ -1079,5 +1261,25 @@
     "marginReview": "measured_pass",
     "normalizationDate": "2026-12-09",
     "normalizedExports": 7
+  },
+  "batches": [
+    "001",
+    "BATCH_002"
+  ],
+  "lastHumanPlaytest": {
+    "date": "2026-12-09",
+    "source": "Explicit user checklist",
+    "prototype": "0.1",
+    "approved": [
+      "spawn",
+      "merge",
+      "first_order",
+      "rewards",
+      "inventory",
+      "coffee_chain",
+      "sprite_readability",
+      "mobile"
+    ],
+    "scope": "Coffee prototype; does not establish automated smoke, alpha edges or new assets."
   }
 }
