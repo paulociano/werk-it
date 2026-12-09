@@ -2589,11 +2589,42 @@
         640
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Moldura do tabuleiro, vazada, sem grade, cantos preserváveis em nine-slice"
+      "subject": "Moldura do tabuleiro, vazada, sem grade, cantos preserváveis em nine-slice",
+      "actualDimensions": [
+        1122,
+        1402
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
+      "masterSHA256": "9aaabc7cc763b307d5f0508e6a73e05e3dcb9a7002782c24f47de7954669b467",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob hash matches repository, PNG RGBA header and alpha channel inspected",
+        "centerAlphaRange": [
+          0,
+          1
+        ],
+        "sourceCommit": "b12b284497c00dbb91eb123c7410890fdcb567e5"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/board-frame.png",
+        "blobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
+        "bytes": 642727,
+        "actualDimensions": [
+          1122,
+          1402
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "User confirmed upload. Actual dimensions differ from target. Center nearly completely transparent; original blob reused without recompression. CSS border-image slices preserve center hit area, browser QA pending."
     },
     {
       "id": "ui.skin.cell",
@@ -2916,6 +2947,13 @@
     "runtimeBytes": 477930,
     "repositoryBinaryPresent": true,
     "byteIdentityVerified": true,
+    "browserQA": "pending"
+  },
+  "lastBatch006Audit": {
+    "date": "2026-12-09",
+    "mastersPresent": 1,
+    "runtimePreviews": 1,
+    "planned": 11,
     "browserQA": "pending"
   }
 }
