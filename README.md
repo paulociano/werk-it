@@ -47,3 +47,6 @@ Requisito aprovado nesta etapa: até objetos genéricos do merge devem ter comic
 - [Asset Manifest](docs/ASSET_MANIFEST.json): inventário e status verificáveis; caminhos planejados não são arquivos existentes.
 
 Refinamento camp_pop_1.1: acabamento de longa de animação CGI 3D, mantendo arte raster e runtime 2D/2.5D. O draft anterior de Davi exige nova revisão antes de ser master. Prompts do lote atualizados; caminhos intactos.
+
+## Protótipo 0.1 (09/12/2026)
+O estado histórico de pré-produção acima foi superado pelo primeiro recorte de regras: [Café, caos e carão](prototype/index.html), [contrato e QA](docs/PROTOTYPE_001.md). BATCH 001: 11 masters aprovados, 7 exports normalizados; legibilidade visual e playtest ainda pendentes. Execute via servidor HTTP local, sem dependências; não há publicação ativa confirmada.
