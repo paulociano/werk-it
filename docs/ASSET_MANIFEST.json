@@ -2693,11 +2693,42 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Célula dourada de gerador, sem símbolo"
+      "subject": "Célula dourada de gerador, sem símbolo",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "d8f72a13f898fb7caa90671afb5c2790e2a7d1b8",
+      "masterSHA256": "438225771fe2e45e1c8e6229d80e678ff78cc7a6b21a31fbefc6a9eb3e1b20df",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
+        "centerAlphaRange": [
+          252,
+          254
+        ],
+        "sourceCommit": "2df0bc0507dba5f91f6d271a25f0bf1072c7eb2f"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/cell-generator.png",
+        "blobSha": "d8f72a13f898fb7caa90671afb5c2790e2a7d1b8",
+        "bytes": 2102466,
+        "actualDimensions": [
+          1254,
+          1254
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Original blob preserved. Decorative generator skin retains existing + indicator, focus outline and drop feedback. Optimization and browser QA pending."
     },
     {
       "id": "ui.skin.button-primary",
@@ -2982,8 +3013,8 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 2,
-    "runtimePreviews": 2,
+    "mastersPresent": 3,
+    "runtimePreviews": 3,
     "planned": 11,
     "browserQA": "pending"
   }
