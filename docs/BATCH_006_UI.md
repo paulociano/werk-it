@@ -29,3 +29,6 @@ B006-11 achievement-frame: 1536×1024 RGBA, original matches uploaded Git blob, 
 
 ## Batch completion
 All 11 master and runtime preview paths present; 17684040 runtime bytes, original PNG previews not optimized. Integration complete, artistic/device QA and final optimization remain open. No claim of live Pages deployment.
+
+## Stable phone and simplified navigation
+User requested a fixed phone size and less button clutter after browser screenshots. Phone uses viewport-bounded width and height with a single scrollable conversation region; header and exit stay outside that region. Existing answer/claim controls and save guards retained. Phone opening remains owned by installPhone. Main dock now has two semantic controls (Casa and Bateu!) on one reused decorative HUD skin; História and Coleção move into Bastidores, with menu focus recovery. Board actions remain accessible in a single understated rail without individual skins. No new image asset, campaign rule, reward, save schema or B007 content change. Static validation only; fixed dimensions, scrolling, modal focus, mobile and visual checks require browser confirmation.
