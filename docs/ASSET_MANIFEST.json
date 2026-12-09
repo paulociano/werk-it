@@ -1791,10 +1791,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "66afa826346e14da1da2392591394b37ff6f4a3d",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_01_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_01.png",
+        "blobSha": "66afa826346e14da1da2392591394b37ff6f4a3d",
+        "bytes": 1139348,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.beauty.02",
@@ -1811,10 +1821,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "f5b50fc93c4753a063fe9620daa6103269d78008",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_02_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_02.png",
+        "blobSha": "f5b50fc93c4753a063fe9620daa6103269d78008",
+        "bytes": 1845815,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.beauty.03",
@@ -1831,10 +1851,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "2318d8f9b863784f8118be0558faeb6a53a11f4a",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_03_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_03.png",
+        "blobSha": "2318d8f9b863784f8118be0558faeb6a53a11f4a",
+        "bytes": 2228218,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.beauty.04",
@@ -1851,10 +1881,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "cd4c09791c457bab4481b16a35039e8029dfeea8",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_04_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_04.png",
+        "blobSha": "cd4c09791c457bab4481b16a35039e8029dfeea8",
+        "bytes": 2081224,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.beauty.05",
@@ -1871,10 +1911,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "da0e01e98a217df4a300fe7fb499c90a0d788dcd",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_05_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_05.png",
+        "blobSha": "da0e01e98a217df4a300fe7fb499c90a0d788dcd",
+        "bytes": 2263112,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.beauty.06",
@@ -1891,10 +1941,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "ac39eb81a7605f4497dc0188cdc21aec50cf2ce5",
+      "actualRepositoryPath": "art-source/masters/items/beauty/beauty_06_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/beauty/beauty_06.png",
+        "blobSha": "ac39eb81a7605f4497dc0188cdc21aec50cf2ce5",
+        "bytes": 1817872,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "gen.beauty",
@@ -1911,10 +1971,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "dd90265f446993e2b773f558c4a634359f90cc01",
+      "actualRepositoryPath": "art-source/masters/generators/gen_beauty_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/generators/gen_beauty.png",
+        "blobSha": "dd90265f446993e2b773f558c4a634359f90cc01",
+        "bytes": 2121066,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.01",
@@ -1931,10 +2001,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "d0a4a1fd9af9d2051177583a52387902b0bd3804",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_01_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_01.png",
+        "blobSha": "d0a4a1fd9af9d2051177583a52387902b0bd3804",
+        "bytes": 2191084,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.02",
@@ -1951,10 +2031,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "680713ac70b3750c489e9f4f0f50a434e427201f",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_02_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_02.png",
+        "blobSha": "680713ac70b3750c489e9f4f0f50a434e427201f",
+        "bytes": 1997122,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.03",
@@ -1971,10 +2061,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "b01908b5e67e61d9e2f03956e349e587a122e3e5",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_03_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_03.png",
+        "blobSha": "b01908b5e67e61d9e2f03956e349e587a122e3e5",
+        "bytes": 1222479,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.04",
@@ -1991,10 +2091,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "91046691c42affba62ed9d30bca2a61eab607d1c",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_04_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_04.png",
+        "blobSha": "91046691c42affba62ed9d30bca2a61eab607d1c",
+        "bytes": 2031092,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.05",
@@ -2011,10 +2121,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "3d86f2c8dc514df03a938ec28be031d1738f5611",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_05_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_05.png",
+        "blobSha": "3d86f2c8dc514df03a938ec28be031d1738f5611",
+        "bytes": 1632138,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "item.fashion.06",
@@ -2031,10 +2151,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "27bc0938b87f661a00b1425e751e9a476dd23df8",
+      "actualRepositoryPath": "art-source/masters/items/fashion/fashion_06_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/items/fashion/fashion_06.png",
+        "blobSha": "27bc0938b87f661a00b1425e751e9a476dd23df8",
+        "bytes": 2247433,
+        "normalized": false,
+        "approval": "pending"
+      }
     },
     {
       "id": "gen.fashion",
@@ -2051,10 +2181,20 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
-      "visualReviewStatus": "pending"
+      "repositoryBinaryPresent": true,
+      "visualReviewStatus": "pending",
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "05e4aab9fe94b836233aa5758ba99371b61fb233",
+      "actualRepositoryPath": "art-source/masters/generators/gen_fashion_master_v01.png",
+      "runtimePreview": {
+        "path": "public/assets/generators/gen_fashion.png",
+        "blobSha": "05e4aab9fe94b836233aa5758ba99371b61fb233",
+        "bytes": 2379428,
+        "normalized": false,
+        "approval": "pending"
+      }
     }
   ],
   "lastUploadAudit": {
@@ -2146,5 +2286,15 @@
     "artisticApproval": "pending",
     "technicalReview": "PNG IHDR only; actual transparency and dimensions exception need QA",
     "correctedDoubleExtension": true
+  },
+  "lastBatch004Audit": {
+    "date": "2026-12-09",
+    "sourceCommit": "a8e73231b4ffb57a42dd63320033bb121c292864",
+    "mastersPresent": 14,
+    "runtimePreviews": 14,
+    "bytes": 27197431,
+    "normalized": false,
+    "technicalReview": "pending",
+    "visualReview": "pending"
   }
 }
