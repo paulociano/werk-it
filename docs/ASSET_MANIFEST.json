@@ -4221,6 +4221,58 @@
         }
       ],
       "reviewNotes": "Visual preview passes: recognizable face, violet satin open collar and buttons, asymmetry retained, matching general three-quarter camera and six distinct expressions. Subtle head tilt varies with acting; final human approval remains pending."
+    },
+    {
+      "id": "char.davi.expressions.preset-a.b010",
+      "promptId": "B010-01",
+      "masterPath": "art-source/masters/characters/davi_expressions_master_v04.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "referencePaths": [
+        "art-source/masters/characters/davi_portrait_neutral_master_v01.png",
+        "art-source/masters/characters/davi_preset_a_master_v01.png"
+      ],
+      "batch": "BATCH_010",
+      "styleVersion": "camp_pop_1.1",
+      "status": "planned",
+      "repositoryBinaryPresent": false,
+      "finalHumanApproval": "pending",
+      "exportStatus": "not_started"
+    },
+    {
+      "id": "char.bia.master.b010",
+      "promptId": "B010-02",
+      "masterPath": "art-source/masters/characters/bia_master_v01.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "batch": "BATCH_010",
+      "styleVersion": "camp_pop_1.1",
+      "status": "planned",
+      "repositoryBinaryPresent": false,
+      "finalHumanApproval": "pending",
+      "exportStatus": "not_started"
+    },
+    {
+      "id": "char.bruno.master.b010",
+      "promptId": "B010-03",
+      "masterPath": "art-source/masters/characters/bruno_master_v01.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "batch": "BATCH_010",
+      "styleVersion": "camp_pop_1.1",
+      "status": "planned",
+      "repositoryBinaryPresent": false,
+      "finalHumanApproval": "pending",
+      "exportStatus": "not_started"
     }
   ],
   "lastUploadAudit": {

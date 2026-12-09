@@ -86,3 +86,6 @@ Ajuda opcional, sem gasto de energia/moedas ou ações automáticas. [Contrato e
 
 ## 0.9.3.1 — BATCH 008 integrado
 Três looks selecionáveis, retratos normalizados 1024×1024 com margens de 32px; roupa selecionada preservada nos diálogos. Masters mantidos; [QA e exceções](docs/E093_CLOSET.md). Revisão humana e navegador pendentes.
+
+## 0.9.4 — Expressões no Closet e preparação BATCH 010
+[Contrato e QA](docs/E094_CLOSET_EXPRESSIONS.md) · [BATCH 010](prompts/BATCH_010.md). Prévia das expressões registradas por look; preset A permanece retido. Sem alteração de save ou economia. Novos masters planejados, não gerados no commit.
