@@ -61,3 +61,10 @@ Fundo de carregamento cômico, bastidores de montação, espaço para dicas e pr
 Master alvo 1536×1024; export alvo 960×640; background opaco.
 Upload: `art-source/masters/ui/loading_master_v01.png`.
 Runtime: `public/assets/ui/loading.png`.
+
+## Contrato de recorte dos atlas B007-05 a B007-07
+Atlas 1536×1024, 3×2, células 512×512, leitura esquerda→direita e cima→baixo, bustos com mesma escala, olhos e enquadramento; margem transparente em todos os lados de cada célula; sem letras, números, grid ou separadores. Usar retrato neutro e referência de identidade do personagem, sem inventar variações de rosto ou figurino. Masters e atlas runtime mantêm os caminhos acima. Exportar cada célula RGBA individualmente, sem redimensionar o conteúdo de forma desigual, para `public/assets/characters/<slug>_expressions/<frame>.png`. Ordem e slugs:
+- davi: laugh, surprise, shade, embarrassment, determination, sadness.
+- dalia: laugh, surprise, shade, indignation, determination, emotion.
+- caio: shy-smile, laugh, surprise, gentle-irony, concern, determination.
+Os retratos neutros existentes continuam fallback. Não ativar os recortes até verificar identidade, dimensões e transparência; aprovação artística continua separada.

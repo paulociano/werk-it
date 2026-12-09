@@ -3,4 +3,32 @@ export const apartmentAssets={A0:'environments/apartment_a0_wide.png',A1:'enviro
 export const portraits={Davi:'characters/davi_portrait_neutral.png',Dália:'characters/dalia_portrait_neutral.png',Caio:'characters/caio_portrait_neutral.png'};
 export const availableArt=new Set([...Object.values(apartmentAssets),...Object.values(portraits)]); // BATCH 003 runtime previews, visual approval pending.
 export function apartment(s){const clean=s.unlockedScenes.includes('s01e01.reforma'),invited=s.unlockedScenes.includes('s01e01.s05');return {id:clean?'A1':'A0',title:clean?'Faxina feita, dignidade recuperada':'A mudança em estado de calamidade',description:clean?'Caixas organizadas, sofá limpo, planta de pé.':'Caixas, sofá coberto e uma planta pedindo socorro.',invited,steps:[{title:'Chegada',done:true},{title:'Visita de Dália',done:s.unlockedScenes.includes('s01e01.s03')},{title:'Primeira faxina',done:clean},{title:'Convite à boate',done:invited}]};}
-export function dialogue(c){return c.lines.map((line,i)=>{const split=line.indexOf(': '),speaker=split<0?'Narrador':line.slice(0,split);return {id:c.id+'.line'+(i+1),speaker,text:split<0?line:line.slice(split+2),portrait:portraits[speaker]??null};});}
+
+// B007 expression atlas contract: row-major, 3 columns x 2 rows.
+// Only independently exported and registered frames may be loaded at runtime.
+export const expressionFrames=Object.freeze({
+ Davi:Object.freeze(['laugh','surprise','shade','embarrassment','determination','sadness']),
+ 'Dália':Object.freeze(['laugh','surprise','shade','indignation','determination','emotion']),
+ Caio:Object.freeze(['shy-smile','laugh','surprise','gentle-irony','concern','determination'])
+});
+const characterSlugs=Object.freeze({Davi:'davi','Dália':'dalia',Caio:'caio'});
+const sceneExpressions=Object.freeze({
+ 's01e01.s03':['shade','embarrassment','determination'],
+ 's01e01.reforma':['surprise','shade','shade'],
+ 's01e01.s05':['determination','embarrassment','indignation'],
+ 's01e02.fashion':['determination','surprise','shade'],
+ 's01e02.caio':['embarrassment','shy-smile','shade','gentle-irony','laugh'],
+ 's01e02.final':['emotion','determination','determination','surprise','indignation']
+});
+export function expressionPath(speaker,expression){
+ const frames=Object.hasOwn(expressionFrames,speaker)?expressionFrames[speaker]:null;
+ return frames?.includes(expression)?'characters/'+characterSlugs[speaker]+'_expressions/'+expression+'.png':null;
+}
+export function portraitCandidates(line,art=availableArt){
+ return [...new Set([line.expressionPortrait,line.portrait].filter(path=>path&&art.has(path)))];
+}
+// Add frame paths here only after upload, crop/alpha QA and explicit integration.
+export const availableExpressionArt=new Set();
+for(const path of availableExpressionArt)availableArt.add(path);
+
+export function dialogue(c){return c.lines.map((line,i)=>{const split=line.indexOf(': '),speaker=split<0?'Narrador':line.slice(0,split);const requested=Object.hasOwn(sceneExpressions,c.id)?sceneExpressions[c.id][i]:null;const expressionPortrait=expressionPath(speaker,requested);return {id:c.id+'.line'+(i+1),speaker,text:split<0?line:line.slice(split+2),portrait:Object.hasOwn(portraits,speaker)?portraits[speaker]:null,expression:expressionPortrait?requested:null,expressionPortrait};});}
