@@ -4,7 +4,7 @@ Camp Pop 2.5D Cinematic CGI 3D v1.1, match approved B005 icons and palette. Mate
 
 ## B006-01 — board-frame
 Moldura do tabuleiro, vazada, sem grade, cantos preserváveis em nine-slice. Master target 1024x1280, runtime target 512x640.
-Upload master: `art-source/masters/ui/skins/board_frame_master_v01.png`.
+Upload master (revised thicker frame): `art-source/masters/ui/skins/board_frame_master_v02.png`. Preserve v01 as historical master.
 Runtime: `public/assets/ui/skins/board-frame.png`.
 
 ## B006-02 — cell

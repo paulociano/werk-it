@@ -2578,7 +2578,7 @@
       "id": "ui.skin.board-frame",
       "promptId": "B006-01",
       "batch": "BATCH_006",
-      "masterPath": "art-source/masters/ui/skins/board_frame_master_v01.png",
+      "masterPath": "art-source/masters/ui/skins/board_frame_master_v02.png",
       "exportPath": "public/assets/ui/skins/board-frame.png",
       "targetDimensions": [
         1024,
@@ -2600,23 +2600,23 @@
       ],
       "actualAlpha": true,
       "canonicalPathPresent": true,
-      "repositoryBlobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
-      "masterSHA256": "9aaabc7cc763b307d5f0508e6a73e05e3dcb9a7002782c24f47de7954669b467",
+      "repositoryBlobSha": "8b53cd6572b7aa23d8c37c49f762c63c07bcdb07",
+      "masterSHA256": "83c2982c4f3a4a25d4184e9698edab42ec038f75b9820cf11dc3917ac6734153",
       "technicalReviewStatus": "partial",
       "uploadStatus": "uploaded_exact_path",
       "uploadVerification": {
         "date": "2026-12-09",
-        "method": "Local Git blob hash matches repository, PNG RGBA header and alpha channel inspected",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
         "centerAlphaRange": [
           0,
           1
         ],
-        "sourceCommit": "b12b284497c00dbb91eb123c7410890fdcb567e5"
+        "sourceCommit": "6a8a905a60c634915795df55e9fe2463f9f7bad4"
       },
       "runtimePreview": {
         "path": "public/assets/ui/skins/board-frame.png",
-        "blobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
-        "bytes": 642727,
+        "blobSha": "8b53cd6572b7aa23d8c37c49f762c63c07bcdb07",
+        "bytes": 1549798,
         "actualDimensions": [
           1122,
           1402
@@ -2624,7 +2624,31 @@
         "normalized": false,
         "approval": "pending"
       },
-      "reviewNotes": "User confirmed upload. Actual dimensions differ from target. Center nearly completely transparent; original blob reused without recompression. CSS border-image slices preserve center hit area, browser QA pending."
+      "reviewNotes": "v02 replaces visually thin v01. Original v01 retained. CSS nine-slice 20% 24%, 26px desktop / 17px mobile, outer redundant frame reduced to 1px. Browser QA and optimization pending.",
+      "previousVersions": [
+        {
+          "masterPath": "art-source/masters/ui/skins/board_frame_master_v01.png",
+          "repositoryBlobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
+          "masterSHA256": "9aaabc7cc763b307d5f0508e6a73e05e3dcb9a7002782c24f47de7954669b467",
+          "actualDimensions": [
+            1122,
+            1402
+          ],
+          "runtimePreview": {
+            "path": "public/assets/ui/skins/board-frame.png",
+            "blobSha": "8b08e8e71a33f32dc3479eb301888c44e664e80e",
+            "bytes": 642727,
+            "actualDimensions": [
+              1122,
+              1402
+            ],
+            "normalized": false,
+            "approval": "pending"
+          },
+          "status": "superseded",
+          "reason": "User reported border visually too thin"
+        }
+      ]
     },
     {
       "id": "ui.skin.cell",
@@ -2745,11 +2769,42 @@
         128
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Botão teal esculpido, vazio, nine-slice"
+      "subject": "Botão teal esculpido, vazio, nine-slice",
+      "actualDimensions": [
+        2172,
+        724
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "9f3e7e843bf5117d77153ca6b719eed2c6b959e9",
+      "masterSHA256": "8f0f4dce06de66d8f6dd4f57f963449301fa1edf895d6b22ecfd42e57329feec",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local Git blob SHA matches repository; PNG RGBA verified",
+        "centerAlphaRange": [
+          252,
+          254
+        ],
+        "sourceCommit": "6a8a905a60c634915795df55e9fe2463f9f7bad4"
+      },
+      "runtimePreview": {
+        "path": "public/assets/ui/skins/button-primary.png",
+        "blobSha": "9f3e7e843bf5117d77153ca6b719eed2c6b959e9",
+        "bytes": 1931132,
+        "actualDimensions": [
+          2172,
+          724
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Decorative scalable primary-button background, white live text and focus retained; disabled/pressed states remain. Optimization/browser QA pending."
     },
     {
       "id": "ui.skin.button-secondary",
@@ -3013,9 +3068,10 @@
   },
   "lastBatch006Audit": {
     "date": "2026-12-09",
-    "mastersPresent": 3,
-    "runtimePreviews": 3,
+    "mastersPresent": 4,
+    "runtimePreviews": 4,
     "planned": 11,
-    "browserQA": "pending"
+    "browserQA": "pending",
+    "revision": "board frame v02"
   }
 }
