@@ -201,7 +201,15 @@
           "visual": "held_camera_drift",
           "runtime": false
         }
-      ]
+      ],
+      "previewPath": "art-source/reviews/batch-009/preset-a_contact_sheet.png",
+      "previewBlobSha": "e67f7eca050c09dcec5e0aa796b7d29c3795d345",
+      "repositoryVerification": {
+        "originalMasterSHA": "match",
+        "atlasPNGDecodedFromGitHub": true,
+        "independentAuditAtlas48": "pass",
+        "individualFrameTreeSHAs": "6/6 match"
+      }
     },
     {
       "look": "work",
@@ -395,7 +403,15 @@
           "visual": "agent_preview_pass",
           "runtime": true
         }
-      ]
+      ],
+      "previewPath": "art-source/reviews/batch-009/work_contact_sheet.png",
+      "previewBlobSha": "27d37e8346b68387a5b5eaa75bad0da9529fbe0f",
+      "repositoryVerification": {
+        "originalMasterSHA": "match",
+        "atlasPNGDecodedFromGitHub": true,
+        "independentAuditAtlas48": "pass",
+        "individualFrameTreeSHAs": "6/6 match"
+      }
     },
     {
       "look": "party",
@@ -589,7 +605,15 @@
           "visual": "agent_preview_pass",
           "runtime": true
         }
-      ]
+      ],
+      "previewPath": "art-source/reviews/batch-009/party_contact_sheet.png",
+      "previewBlobSha": "c369b807c0f465c8f45e38f5fb57a3a1c413b4a3",
+      "repositoryVerification": {
+        "originalMasterSHA": "match",
+        "atlasPNGDecodedFromGitHub": true,
+        "independentAuditAtlas48": "pass",
+        "individualFrameTreeSHAs": "6/6 match"
+      }
     }
   ],
   "tests": {
@@ -601,5 +625,10 @@
       "tests/e01-story.test.mjs",
       "tests/batch-009.test.mjs"
     ]
+  },
+  "repositoryVerification": {
+    "originalsV01andV02Preserved": true,
+    "atlasGatePass": 3,
+    "frameTreeSHAConfirmed": 18
   }
 }
