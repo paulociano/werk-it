@@ -2212,11 +2212,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "86cfc018a74b340b7a4c0770f12961b41ad2c0c78f0605494c90055468fd00d6",
       "exportSHA256": "d6677fd5aab496575e4d99fcbb186f84a4057d1309de80f44aceed7427aeaec9",
       "exportBytes": 283054,
@@ -2226,7 +2226,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "4449197fec81c73a5bde23fe475a311d769caaf1",
+      "exportGitBlobSha": "69456e29703aeb0940a211a254dfa51444dfa541",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.energy",
@@ -2244,11 +2254,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "5d24dbde93abb92a860dfa1061b0f617bdd2015aaebbb5c6a75ea679cec8d57a",
       "exportSHA256": "16d0759a3dd064a6e6eb04f7eee9c08de4e4283c060f9b37044c81e85563bda3",
       "exportBytes": 18559,
@@ -2258,7 +2268,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "498191645653c320ab116a9a9e010197db4f2896",
+      "exportGitBlobSha": "92b019c876dd0638f13effaf8d614048ec040271",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.star",
@@ -2276,11 +2296,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "11a1988e78dc6317ba1c2939079bc80d8d81ebeb6ac9d8be53507c8d99d05166",
       "exportSHA256": "ac523336492797854fc720f4d82f01baa7155f69e9ab9cc434146570512d8325",
       "exportBytes": 26570,
@@ -2290,7 +2310,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "641437a0bed1283a72e6b9a527901ae6db960854",
+      "exportGitBlobSha": "d8c367fbafeb2f2f2f3bb910516f8b2bf07261b9",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.coin",
@@ -2308,11 +2338,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "47dbc74819ad317a5de881ae8ae5067f6aeae9876802ce15a812d4a2f1359d5b",
       "exportSHA256": "053ed020b5212b636d7ad5a6313f44ee0402c787d88595ae6dee7d7e05e45815",
       "exportBytes": 28420,
@@ -2322,7 +2352,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "4219c4190c476de04fc756f51ee49852d9182aaa",
+      "exportGitBlobSha": "2d8d1eb0ce9d9747775570a54d5bfcee497a7c6a",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.xp",
@@ -2340,11 +2380,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "81f4c8676165361b26a7d88e6d8d0c3ad5c5f34025bf2617ef30e6df131220b9",
       "exportSHA256": "b685b6948e57d853f8a9ba84228d731521c5ad129242a28eaf354d57aefe29aa",
       "exportBytes": 22748,
@@ -2354,7 +2394,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "b63f84d27a179315694332e2e30b9b66dcfa2bb8",
+      "exportGitBlobSha": "56c7172aedfdd79cc755d43ba28191df4ebaa960",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.story",
@@ -2372,11 +2422,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "d2f392b57bf3fac812b9bb9bffc2eec47c8753c3baab011486872bae6024cb52",
       "exportSHA256": "4d25e83c634199b65b4358fa47ce180805157bf5a148ecffbcc7d876785fe647",
       "exportBytes": 23899,
@@ -2386,7 +2436,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "74a7efcf9f617a321699c5b5599c7698624c66d8",
+      "exportGitBlobSha": "d3fa400767379ed675845a2f4eb409a0f6c3c800",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.bag",
@@ -2404,11 +2464,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "015652ce752189b691b60b96aa274956e71c7721e19ba3db51a293f92a4cc6c0",
       "exportSHA256": "69c41f5fea45da3a4aa30e52520f1bb8049953e574ee5ae3a2702b277c3bc6dd",
       "exportBytes": 26238,
@@ -2418,7 +2478,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "20ef94fc0bf80e2b8786325aa2c017d67228b4a8",
+      "exportGitBlobSha": "ac4c8df16fb8b56cf06c79d0269255a3274d36a0",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.home",
@@ -2436,11 +2506,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "48a49e4bd933714a2f4b383fbc261460bef1dfe4ca88a6691a94c12840ae639f",
       "exportSHA256": "5407b9a31234917314f6de26bcc84758807b4aafd37a949becc7dd51703fcf74",
       "exportBytes": 29568,
@@ -2450,7 +2520,17 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "d26920ecadc542e944be2237c3d6518e70edf190",
+      "exportGitBlobSha": "fecd83929e13238e81fef42c92b27d1f2601c787",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
     },
     {
       "id": "ui.phone",
@@ -2468,11 +2548,11 @@
       ],
       "alphaRequired": true,
       "actualAlpha": true,
-      "status": "approved",
+      "status": "exported",
       "visualReviewStatus": "approved",
-      "technicalReviewStatus": "local_partial",
-      "repositoryBinaryPresent": false,
-      "uploadStatus": "awaiting_upload",
+      "technicalReviewStatus": "partial",
+      "repositoryBinaryPresent": true,
+      "uploadStatus": "uploaded_exact_path",
       "masterSHA256": "2976938f95d010655bb367ad8695c55f5ac3240b6d9058f8729f5d405273636c",
       "exportSHA256": "51f6239ec0f351a6777bd3eef237f869eeb65afe00dcb0a5be8234784dac57c9",
       "exportBytes": 18874,
@@ -2482,7 +2562,248 @@
       },
       "targetStyleVersion": "camp_pop_1.1",
       "actualStyleVersion": "camp_pop_1.1",
-      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed."
+      "reviewNotes": "Local PNG original retained; export trims alpha below 32 then scales proportionally to centered 90% canvas. Browser QA pending. No repository binary upload claimed.",
+      "masterGitBlobSha": "20babfd53a0bb3a3db49ee40a2a843bbcc944adf",
+      "exportGitBlobSha": "42e21647f10e05081d1ffa3e03764bf842cd56e6",
+      "canonicalPathPresent": true,
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Git blob SHA-1 of original ZIP bytes matched every uploaded blob; moved unchanged",
+        "sourceCommit": "90d603f36dfca8d5d98f1b87b57fbde11aeb57cf",
+        "byteIdentity": true,
+        "browserQA": "pending"
+      }
+    },
+    {
+      "id": "ui.skin.board-frame",
+      "promptId": "B006-01",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/board_frame_master_v01.png",
+      "exportPath": "public/assets/ui/skins/board-frame.png",
+      "targetDimensions": [
+        1024,
+        1280
+      ],
+      "exportDimensions": [
+        512,
+        640
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Moldura do tabuleiro, vazada, sem grade, cantos preserváveis em nine-slice"
+    },
+    {
+      "id": "ui.skin.cell",
+      "promptId": "B006-02",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/cell_master_v01.png",
+      "exportPath": "public/assets/ui/skins/cell.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Célula neutra quadrada, superfície fosca rebaixada, sem ícones"
+    },
+    {
+      "id": "ui.skin.cell-generator",
+      "promptId": "B006-03",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/cell_generator_master_v01.png",
+      "exportPath": "public/assets/ui/skins/cell-generator.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Célula dourada de gerador, sem símbolo"
+    },
+    {
+      "id": "ui.skin.button-primary",
+      "promptId": "B006-04",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/button_primary_master_v01.png",
+      "exportPath": "public/assets/ui/skins/button-primary.png",
+      "targetDimensions": [
+        1536,
+        512
+      ],
+      "exportDimensions": [
+        384,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Botão teal esculpido, vazio, nine-slice"
+    },
+    {
+      "id": "ui.skin.button-secondary",
+      "promptId": "B006-05",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/button_secondary_master_v01.png",
+      "exportPath": "public/assets/ui/skins/button-secondary.png",
+      "targetDimensions": [
+        1536,
+        512
+      ],
+      "exportDimensions": [
+        384,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Botão marfim esculpido, vazio, nine-slice"
+    },
+    {
+      "id": "ui.skin.hud-frame",
+      "promptId": "B006-06",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/hud_frame_master_v01.png",
+      "exportPath": "public/assets/ui/skins/hud-frame.png",
+      "targetDimensions": [
+        1536,
+        512
+      ],
+      "exportDimensions": [
+        384,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Cápsula plum vazia, nine-slice"
+    },
+    {
+      "id": "ui.skin.order-card",
+      "promptId": "B006-07",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/order_card_master_v01.png",
+      "exportPath": "public/assets/ui/skins/order-card.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        384,
+        384
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Cartão de pedido marfim, borda dourada discreta, sem texto"
+    },
+    {
+      "id": "ui.skin.speech-bubble",
+      "promptId": "B006-08",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/speech_bubble_master_v01.png",
+      "exportPath": "public/assets/ui/skins/speech-bubble.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        384,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Balão marfim com contorno plum, sem texto, cauda discreta"
+    },
+    {
+      "id": "ui.skin.phone-frame",
+      "promptId": "B006-09",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/phone_frame_master_v01.png",
+      "exportPath": "public/assets/ui/skins/phone-frame.png",
+      "targetDimensions": [
+        1024,
+        1536
+      ],
+      "exportDimensions": [
+        384,
+        576
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Moldura celular plum com centro transparente e sem tela desenhada"
+    },
+    {
+      "id": "ui.skin.sparkle",
+      "promptId": "B006-10",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/sparkle_master_v01.png",
+      "exportPath": "public/assets/ui/skins/sparkle.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "exportDimensions": [
+        128,
+        128
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Faísca dourada isolada, sem glow amplo"
+    },
+    {
+      "id": "ui.skin.achievement-frame",
+      "promptId": "B006-11",
+      "batch": "BATCH_006",
+      "masterPath": "art-source/masters/ui/skins/achievement_frame_master_v01.png",
+      "exportPath": "public/assets/ui/skins/achievement-frame.png",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "exportDimensions": [
+        384,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "targetStyleVersion": "camp_pop_1.1",
+      "repositoryBinaryPresent": false,
+      "visualReviewStatus": "pending",
+      "subject": "Moldura conquista plum e ouro, centro neutro vazio, sem texto"
     }
   ],
   "lastUploadAudit": {
@@ -2539,7 +2860,8 @@
     "BATCH_002",
     "BATCH_003",
     "BATCH_004",
-    "BATCH_005"
+    "BATCH_005",
+    "BATCH_006"
   ],
   "lastHumanPlaytest": {
     "date": "2026-12-09",
@@ -2589,10 +2911,11 @@
   "lastBatch005Audit": {
     "date": "2026-12-09",
     "approved": 9,
-    "localMasters": 9,
-    "localExports": 9,
+    "masters": 9,
+    "exports": 9,
     "runtimeBytes": 477930,
-    "repositoryBinaryPresent": false,
-    "notes": "Code uses PNGs first, falls back to existing SVGs if absent. Upload 18 files from prepared archive."
+    "repositoryBinaryPresent": true,
+    "byteIdentityVerified": true,
+    "browserQA": "pending"
   }
 }
