@@ -20,15 +20,18 @@ const sceneExpressions=Object.freeze({
  's01e02.caio':['embarrassment','shy-smile','shade','gentle-irony','laugh'],
  's01e02.final':['emotion','determination','determination','surprise','indignation']
 });
-export function expressionPath(speaker,expression){
+const daviExpressionDirectories=Object.freeze({'preset-a':'davi_expressions',work:'davi_work_expressions',party:'davi_party_expressions'});
+export function expressionPath(speaker,expression,look='preset-a'){
  const frames=Object.hasOwn(expressionFrames,speaker)?expressionFrames[speaker]:null;
- return frames?.includes(expression)?'characters/'+characterSlugs[speaker]+'_expressions/'+expression+'.png':null;
+ if(!frames?.includes(expression))return null;
+ const directory=speaker==='Davi'?(Object.hasOwn(daviExpressionDirectories,look)?daviExpressionDirectories[look]:null):characterSlugs[speaker]+'_expressions';
+ return directory?'characters/'+directory+'/'+expression+'.png':null;
 }
 export function portraitCandidates(line,art=availableArt){
  return [...new Set([line.expressionPortrait,line.portrait].filter(path=>path&&art.has(path)))];
 }
 // Add frame paths here only after upload, crop/alpha QA and explicit integration.
-export const availableExpressionArt=new Set(["characters/dalia_expressions/laugh.png","characters/dalia_expressions/surprise.png","characters/dalia_expressions/shade.png","characters/dalia_expressions/indignation.png","characters/dalia_expressions/determination.png","characters/dalia_expressions/emotion.png","characters/caio_expressions/shy-smile.png","characters/caio_expressions/laugh.png","characters/caio_expressions/surprise.png","characters/caio_expressions/gentle-irony.png","characters/caio_expressions/concern.png","characters/caio_expressions/determination.png"]);
+export const availableExpressionArt=new Set(["characters/dalia_expressions/laugh.png","characters/dalia_expressions/surprise.png","characters/dalia_expressions/shade.png","characters/dalia_expressions/indignation.png","characters/dalia_expressions/determination.png","characters/dalia_expressions/emotion.png","characters/caio_expressions/shy-smile.png","characters/caio_expressions/laugh.png","characters/caio_expressions/surprise.png","characters/caio_expressions/gentle-irony.png","characters/caio_expressions/concern.png","characters/caio_expressions/determination.png","characters/davi_work_expressions/laugh.png","characters/davi_work_expressions/surprise.png","characters/davi_work_expressions/shade.png","characters/davi_work_expressions/embarrassment.png","characters/davi_work_expressions/determination.png","characters/davi_work_expressions/sadness.png","characters/davi_party_expressions/laugh.png","characters/davi_party_expressions/surprise.png","characters/davi_party_expressions/shade.png","characters/davi_party_expressions/embarrassment.png","characters/davi_party_expressions/determination.png","characters/davi_party_expressions/sadness.png"]);
 for(const path of availableExpressionArt)availableArt.add(path);
 
 export function dialogue(c){return c.lines.map((line,i)=>{const split=line.indexOf(': '),speaker=split<0?'Narrador':line.slice(0,split);const requested=Object.hasOwn(sceneExpressions,c.id)?sceneExpressions[c.id][i]:null;const expressionPortrait=expressionPath(speaker,requested);return {id:c.id+'.line'+(i+1),speaker,text:split<0?line:line.slice(split+2),portrait:Object.hasOwn(portraits,speaker)?portraits[speaker]:null,expression:expressionPortrait?requested:null,expressionPortrait};});}

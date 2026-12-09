@@ -3990,6 +3990,237 @@
         "approval": "technical_preview_only"
       },
       "reviewNotes": "Source bust bottom touches edge, matching original portrait convention; normalization adds padding but cannot reconstruct cropped source shoulders. Appearance visually consistent in small preview; final human and runtime browser QA pending."
+    },
+    {
+      "id": "char.davi.expressions.preset-a.b009",
+      "promptId": "B009-01",
+      "batch": "BATCH_009",
+      "masterPath": "art-source/masters/characters/davi_expressions_master_v03.png",
+      "repositoryBlobSha": "992fb960587260f676b0b1f912546d221b12cc88",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "styleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "technicalReviewStatus": "normalized_pass_48px_alpha255",
+      "visualReviewStatus": "held_camera_drift",
+      "finalHumanApproval": "pending",
+      "exportPath": "art-source/reviews/batch-009/davi_expressions.png",
+      "exportRepositoryBlobSha": "09a626b6bb9d4deaeb3dce8cbfa01a6b110ae3d9",
+      "exportStatus": "review_only",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "art-source/reviews/batch-009/davi_expressions/laugh.png",
+          "blobSha": "0c2bdf81f27d9fdb6a794dc6f5d64143287f327b",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "surprise",
+          "path": "art-source/reviews/batch-009/davi_expressions/surprise.png",
+          "blobSha": "fe46e3533c01822a2393f1a3fa9d32a13d1f4ec3",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "shade",
+          "path": "art-source/reviews/batch-009/davi_expressions/shade.png",
+          "blobSha": "937fefd0def90de37af52d0fcb18f06edf40d0b9",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "embarrassment",
+          "path": "art-source/reviews/batch-009/davi_expressions/embarrassment.png",
+          "blobSha": "c9439083bdd849dc3aa19f837b284c896aa33e03",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "determination",
+          "path": "art-source/reviews/batch-009/davi_expressions/determination.png",
+          "blobSha": "c637eaef446402e9d7fb9d73a0273c8c3eee2c17",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        },
+        {
+          "expression": "sadness",
+          "path": "art-source/reviews/batch-009/davi_expressions/sadness.png",
+          "blobSha": "bf5bb9a1b72f6802b9a02af7f9cd6171c00737da",
+          "technical": "pass",
+          "visual": "held_camera_drift",
+          "runtime": false
+        }
+      ],
+      "reviewNotes": "Recognizable Davi, correct coral outfit and expression order; source is more frontal than the three-quarter neutral reference. Camera lock fails strict visual continuity; retain as review candidate only."
+    },
+    {
+      "id": "char.davi.expressions.work.b009",
+      "promptId": "B009-02",
+      "batch": "BATCH_009",
+      "masterPath": "art-source/masters/characters/davi_work_expressions_master_v01.png",
+      "repositoryBlobSha": "6a852763e79c883e7faa2d4d2f30d144cae7cd8b",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "styleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "technicalReviewStatus": "normalized_pass_48px_alpha255",
+      "visualReviewStatus": "agent_preview_pass",
+      "finalHumanApproval": "pending",
+      "exportPath": "public/assets/characters/davi_work_expressions.png",
+      "exportRepositoryBlobSha": "47c589fcae6f9f76032eeb16ff9d8632d3000abe",
+      "exportStatus": "runtime_preview",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "public/assets/characters/davi_work_expressions/laugh.png",
+          "blobSha": "8f85f2fe2e49dd62b65bf7df898912868ddae0c4",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "surprise",
+          "path": "public/assets/characters/davi_work_expressions/surprise.png",
+          "blobSha": "eb5593a558dd3e24827718779b83fe11fcfe7d25",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "shade",
+          "path": "public/assets/characters/davi_work_expressions/shade.png",
+          "blobSha": "3b21c8f8d712e65dc86f2cfb9ad31ce33cf8a8e7",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "embarrassment",
+          "path": "public/assets/characters/davi_work_expressions/embarrassment.png",
+          "blobSha": "25f5fc9149406243316eee5ee3a53d02c11b2e95",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "determination",
+          "path": "public/assets/characters/davi_work_expressions/determination.png",
+          "blobSha": "cb7e526ca1f13561407879b6929d25da3c7a2575",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "sadness",
+          "path": "public/assets/characters/davi_work_expressions/sadness.png",
+          "blobSha": "7364bf976024e9ab171845454f386534fc40bf12",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        }
+      ],
+      "reviewNotes": "Visual preview passes: recognizable face, correct teal overshirt and cream tee, asymmetry retained, matching general three-quarter camera and six distinct expressions. Subtle head tilt varies with acting; final human approval remains pending."
+    },
+    {
+      "id": "char.davi.expressions.party.b009",
+      "promptId": "B009-03",
+      "batch": "BATCH_009",
+      "masterPath": "art-source/masters/characters/davi_party_expressions_master_v01.png",
+      "repositoryBlobSha": "b1d5d75a56cb184b7aa84a18ba3cc4866a267777",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": true,
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": true,
+      "styleVersion": "camp_pop_1.1",
+      "status": "generated",
+      "technicalReviewStatus": "normalized_pass_48px_alpha255",
+      "visualReviewStatus": "agent_preview_pass",
+      "finalHumanApproval": "pending",
+      "exportPath": "public/assets/characters/davi_party_expressions.png",
+      "exportRepositoryBlobSha": "f05df37d833a577f8dd6be72591a48a7782514de",
+      "exportStatus": "runtime_preview",
+      "frames": [
+        {
+          "expression": "laugh",
+          "path": "public/assets/characters/davi_party_expressions/laugh.png",
+          "blobSha": "5cf4a7cf6859ffdde4019c9dc3865cd604359f48",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "surprise",
+          "path": "public/assets/characters/davi_party_expressions/surprise.png",
+          "blobSha": "faff6fbf3a03a172803de4853f33fbc0e3f25d65",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "shade",
+          "path": "public/assets/characters/davi_party_expressions/shade.png",
+          "blobSha": "4600b25be4f1375d626c2cc7b3979b672f17b54a",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "embarrassment",
+          "path": "public/assets/characters/davi_party_expressions/embarrassment.png",
+          "blobSha": "f18a9fb7112a04cd57b45f9599dd88de46629985",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "determination",
+          "path": "public/assets/characters/davi_party_expressions/determination.png",
+          "blobSha": "a12c9671cb315bd307d42ffc291c21c7c110055a",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        },
+        {
+          "expression": "sadness",
+          "path": "public/assets/characters/davi_party_expressions/sadness.png",
+          "blobSha": "3d26e05148e71720adae17d1efe0b45bf37c40f8",
+          "technical": "pass",
+          "visual": "agent_preview_pass",
+          "runtime": true
+        }
+      ],
+      "reviewNotes": "Visual preview passes: recognizable face, violet satin open collar and buttons, asymmetry retained, matching general three-quarter camera and six distinct expressions. Subtle head tilt varies with acting; final human approval remains pending."
     }
   ],
   "lastUploadAudit": {
@@ -4135,5 +4366,19 @@
     "masterExceptions": "1254 square instead of 1024; lower-edge bust framing, work right edge low-alpha contact; no synthetic reconstruction",
     "test": "PASS 35 avatar profile checks",
     "browser": "pending"
+  },
+  "lastBatch009Audit": {
+    "date": "2026-12-09",
+    "mastersPreserved": true,
+    "normalizedAtlases": 3,
+    "technicalPass": 18,
+    "registeredRuntimePreviewFrames": 12,
+    "heldFrames": 6,
+    "minimumPadding": 53,
+    "unsafePixels": 0,
+    "report": "docs/BATCH_009_QA.json",
+    "humanApproval": "pending",
+    "browserQA": "pending",
+    "integration": "work/party expression-first and same-look neutral; preset-a neutral-only"
   }
 }
