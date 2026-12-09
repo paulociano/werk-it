@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "channel": "playtest",
+  "sourceCommit": "cd883b0e7868319c1b590c0d891ff5e8fa977b04",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "index.html",
+      "blob": "17c55629ae8ed18e1d2b63299a0ca444e56904e4"
+    },
+    {
+      "path": "prototype/app.mjs",
+      "blob": "2db7d17429d5b0097f574effb12fd3b1c9f66933"
+    },
+    {
+      "path": "prototype/index.html",
+      "blob": "f162f4546df28dda379e444881fd0681bf560cdd"
+    },
+    {
+      "path": "prototype/style.css",
+      "blob": "2063c28a30939da85efb866af6af1ea58db215bb"
+    },
+    {
+      "path": "public/assets/generators/gen_coffee.png",
+      "blob": "2efdcce489e9cba39c1d4388e2facedd19b0992b"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_01.png",
+      "blob": "172aeb1442d07f59433bfea4e4685e44314b1b0f"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_02.png",
+      "blob": "cbffbc48776559f7868fe9bbe4541fa88857f36e"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_03.png",
+      "blob": "5b16ef20204ee35fdd83c33ebbe7b4ff17ed866e"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_04.png",
+      "blob": "6d4722546ad923011f653b9c75c41857c47900a1"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_05.png",
+      "blob": "4ee832a7c54f5175c3951fd67a23d6f8e19e9145"
+    },
+    {
+      "path": "public/assets/items/coffee/coffee_06.png",
+      "blob": "8a2efe2031c7501deb90c730f018a8ff708353b3"
+    },
+    {
+      "path": "qa/batch-001/index.html",
+      "blob": "0fe95728eba0788ef0fbd23546e7ee7f60d092b1"
+    },
+    {
+      "path": "qa/smoke/index.html",
+      "blob": "71afe34d98ec14f896c8e3b99f13d0f6d65cfb75"
+    },
+    {
+      "path": "src/core/coffee.mjs",
+      "blob": "eacc983f3b1dd6e8521b0155b97c4f87dc3f04f0"
+    }
+  ],
+  "browserQA": "pending"
+}
