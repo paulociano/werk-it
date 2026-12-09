@@ -1,6 +1,6 @@
 {
-  "version": "0.5",
-  "sourceCommit": "70a86f367aeb7a4bf3e903cadec63eb2634735b0",
+  "version": "0.6",
+  "sourceCommit": "a25fa928ff7c4b4b51a8cca963a9ae4c464aaf0c",
   "channel": "playtest",
   "humanApproved": "0.3",
   "partialPlaytest": "0.4: 7/8",

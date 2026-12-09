@@ -1,6 +1,6 @@
 // Presentation only: all durable facts derive from the existing E01 save.
 export const apartmentAssets={A0:'environments/apartment_a0_wide.png',A1:'environments/apartment_a1_wide.png'};
-export const availableArt=new Set([apartmentAssets.A0]); // Promote BATCH 003 paths here only after runtime export.
 export const portraits={Davi:'characters/davi_portrait_neutral.png',Dália:'characters/dalia_portrait_neutral.png'};
+export const availableArt=new Set([...Object.values(apartmentAssets),...Object.values(portraits)]); // BATCH 003 runtime previews, visual approval pending.
 export function apartment(s){const clean=s.unlockedScenes.includes('s01e01.reforma'),invited=s.unlockedScenes.includes('s01e01.s05');return {id:clean?'A1':'A0',title:clean?'Faxina feita, dignidade recuperada':'A mudança em estado de calamidade',description:clean?'Caixas organizadas, sofá limpo, planta de pé.':'Caixas, sofá coberto e uma planta pedindo socorro.',invited,steps:[{title:'Chegada',done:true},{title:'Visita de Dália',done:s.unlockedScenes.includes('s01e01.s03')},{title:'Primeira faxina',done:clean},{title:'Convite à boate',done:invited}]};}
 export function dialogue(c){return c.lines.map((line,i)=>{const split=line.indexOf(': '),speaker=split<0?'Narrador':line.slice(0,split);return {id:c.id+'.line'+(i+1),speaker,text:split<0?line:line.slice(split+2),portrait:portraits[speaker]??null};});}

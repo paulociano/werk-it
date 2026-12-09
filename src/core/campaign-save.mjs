@@ -1,0 +1,37 @@
+import {rules as r} from './campaign.mjs';
+import {decode as decodeLegacy} from './save.mjs';
+import {activateGenerators} from './e02-content.mjs';
+export const VERSION=2;
+const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&a.every((v,i)=>v===b[i]);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export function validState(s){
+ if(!s||!int(s.revision)||!int(s.nextId,1)||!int(s.energy,0,100)||!int(s.free,0,2)||!int(s.coins)||!int(s.xp)||!int(s.stars))return false;
+ if(!Array.isArray(s.board)||s.board.length!==63||!Array.isArray(s.inventory)||s.inventory.length!==8)return false;
+ if(!prefix(s.completed,r.orders.map(o=>o.id))||!prefix(s.unlockedScenes,r.scenes.map(c=>c.id)))return false;
+ const defs=Object.values(r.catalog).flat(),known=new Set(defs.map(d=>d.id));
+ if(!Array.isArray(s.discovered)||new Set(s.discovered).size!==s.discovered.length||!s.discovered.every(d=>known.has(d)))return false;
+ const ids=new Set();const fixed=activateGenerators({...r.initial(),unlockedScenes:s.unlockedScenes}).board;
+ function item(v){if(v===null)return true;if(!v||v.kind!=='item'||!Object.hasOwn(r.catalog,v.family)||!int(v.level,1,r.catalog[v.family].length)||!int(v.id,1,s.nextId-1)||ids.has(v.id)||!s.discovered.includes(r.catalog[v.family][v.level-1].id))return false;ids.add(v.id);return true;}
+ for(let i=0;i<63;i++){const v=s.board[i],f=fixed[i];if(f){if(!v||v.kind!==f.kind||v.family!==f.family)return false;}else if(!item(v))return false;}
+ if(!s.inventory.every(item))return false;
+ for(const d of defs){if(s.discovered.includes(d.id)&&((d.family==='beauty'&&!s.unlockedScenes.includes('s01e01.s05'))||(d.family==='fashion'&&!s.unlockedScenes.includes('s01e02.fashion'))))return false;}
+ for(const c of r.scenes){const opened=s.unlockedScenes.includes(c.id),i=r.orders.findIndex(o=>o.id===c.after);if(opened&&s.completed.length<=i||!opened&&s.completed.length>i+1)return false;}
+ const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
+ return s.coins===orders.reduce((v,o)=>v+o.coins,0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
+}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];return {saveVersion:VERSION,catalogVersion:'campaign-0.6',contentVersion:'campaign-0.6',state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function decode(v){if(v?.saveVersion===1){const old=decodeLegacy(v);if(!old)return null;const next=activateGenerators(old);return validState(next)?next:null;}return v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.6'&&v.contentVersion==='campaign-0.6'&&validState(v.state)?encode(v.state).state:null;}
+export function inspect(record){
+ if(record==null)return {status:'new',state:r.initial()};
+ if(record.current?.saveVersion>VERSION||record.backup?.saveVersion>VERSION)return {status:'future',state:null};
+ const current=decode(record.current);if(current)return {status:'ok',state:current};
+ const backup=decode(record.backup);return backup?{status:'recover',state:backup}:{status:'corrupt',state:null};
+}
+export function nextRecord(previous,state){return {current:encode(state),backup:decode(previous?.current)?previous.current:decode(previous?.backup)?previous.backup:null};}
+export function openStore(idb=globalThis.indexedDB){
+ return new Promise((resolve,reject)=>{if(!idb){reject(Error('Armazenamento indisponível.'));return;}const q=idb.open('werk-it-e01',1);q.onupgradeneeded=()=>q.result.createObjectStore('saves');q.onerror=()=>reject(q.error);q.onblocked=()=>reject(Error('Banco bloqueado por outra aba.'));q.onsuccess=()=>{const db=q.result;db.onversionchange=()=>db.close();resolve({
+ read:()=>new Promise((yes,no)=>{const tx=db.transaction('saves','readonly'),get=tx.objectStore('saves').get('slot');get.onsuccess=()=>yes(get.result??null);get.onerror=()=>no(get.error);tx.onabort=()=>no(tx.error);}),
+ write:(expected,state)=>new Promise((yes,no)=>{const tx=db.transaction('saves','readwrite'),os=tx.objectStore('saves'),get=os.get('slot');let result,reason;tx.oncomplete=()=>yes(result);tx.onabort=()=>no(reason??tx.error??Error('Gravação interrompida.'));get.onsuccess=()=>{try{const previous=get.result??null;if(!same(previous,expected))throw Error('Outra aba alterou a partida. Recarregue.');result=nextRecord(previous,state);os.put(result,'slot');}catch(e){reason=e;tx.abort();}};})
+ });};});
+}
