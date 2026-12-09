@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleVersion": "camp_pop_1.1",
   "batch": "001",
-  "notes": "Batch 001: upload audit and canonical path correction on main, 2026-12-08. All 11 master paths located; ten path corrections reuse original Git blobs without binary changes. Status generated is not approved; uploadStatus is separate. Prior header/chunk and alpha inspection remains partial technical QA; style and visual approval pending. Runtime exports were not inspected for technical or visual quality.",
+  "notes": "Batch 001: upload audit and canonical path correction on main, 2026-12-08. All 11 master paths located; ten path corrections reuse original Git blobs without binary changes. Status generated is not approved; uploadStatus is separate. Prior header/chunk and alpha inspection remains partial technical QA; style and visual approval pending. Runtime exports were not inspected for technical or visual quality. All eleven masters artistically approved by user on 2026-12-08; technical QA and runtime exports remain separate.",
   "assets": [
     {
       "id": "char.davi.preset_a.master",
@@ -13,20 +13,20 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1536,
         1024
       ],
       "actualAlpha": false,
-      "masterRef": null,
+      "masterRef": "5ba93d8319919159349e41cc8855530c2a62267c",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "repositoryBinaryPresent": true,
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified.",
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
       "targetStyleVersion": "camp_pop_1.1",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "previousDraft": {
         "provenance": "Original image generated in ChatGPT, 2026-12-08; generation e0958071-3ad5-43a9-bada-d0b3dcdd36b3. Binary not imported to GitHub.",
         "actualStyleVersion": "camp_pop_1.0",
@@ -42,7 +42,7 @@
       "actualRepositoryPath": "art-source/masters/characters/davi_preset_a_master_v01.png",
       "repositoryBlobSha": "5ba93d8319919159349e41cc8855530c2a62267c",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -58,6 +58,11 @@
         "alphaInspectionError": null,
         "dimensionsMatch": true,
         "pngChunksPresent": true
+      },
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "5ba93d8319919159349e41cc8855530c2a62267c"
       }
     },
     {
@@ -69,15 +74,15 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1536,
         1024
       ],
       "actualAlpha": false,
-      "masterRef": null,
+      "masterRef": "010793ee26dc02e1ac707eb2ee2020d03cf47f37",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -85,9 +90,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/characters/dalia_drag_master_v01.png",
       "repositoryBlobSha": "010793ee26dc02e1ac707eb2ee2020d03cf47f37",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -104,7 +109,12 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "010793ee26dc02e1ac707eb2ee2020d03cf47f37"
+      }
     },
     {
       "id": "loc.apartment.a0.wide",
@@ -115,15 +125,15 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1536,
         1024
       ],
       "actualAlpha": false,
-      "masterRef": null,
+      "masterRef": "6d414976e22b04b80b4ef2b6088166a5bf5b4756",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -131,9 +141,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/environments/apartment_a0_wide_master_v01.png",
       "repositoryBlobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -150,7 +160,12 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "6d414976e22b04b80b4ef2b6088166a5bf5b4756"
+      }
     },
     {
       "id": "item.coffee.01",
@@ -166,15 +181,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "90afcb2517a841614accc65760df7f6973028ce7",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -182,9 +197,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_01_master_v01.png",
       "repositoryBlobSha": "90afcb2517a841614accc65760df7f6973028ce7",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -205,7 +220,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "90afcb2517a841614accc65760df7f6973028ce7"
+      }
     },
     {
       "id": "item.coffee.02",
@@ -221,15 +241,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -237,9 +257,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_02_master_v01.png",
       "repositoryBlobSha": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -260,7 +280,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "2e436c183a2f8899b4d1563ea7cb4ac9469bec6a"
+      }
     },
     {
       "id": "item.coffee.03",
@@ -276,15 +301,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "7dc57289d046579e055e071ab7b2534cf58acb24",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -292,9 +317,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_03_master_v01.png",
       "repositoryBlobSha": "7dc57289d046579e055e071ab7b2534cf58acb24",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -315,7 +340,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "7dc57289d046579e055e071ab7b2534cf58acb24"
+      }
     },
     {
       "id": "item.coffee.04",
@@ -331,15 +361,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "53de192cae6c05098107a160fb4b25ebbcc5ae38",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -347,9 +377,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_04_master_v01.png",
       "repositoryBlobSha": "53de192cae6c05098107a160fb4b25ebbcc5ae38",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -370,7 +400,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "53de192cae6c05098107a160fb4b25ebbcc5ae38"
+      }
     },
     {
       "id": "item.coffee.05",
@@ -386,15 +421,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -402,9 +437,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_05_master_v01.png",
       "repositoryBlobSha": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -425,7 +460,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "8c1da103d1f217bf7b369a489fd4b4a5d79dcd13"
+      }
     },
     {
       "id": "item.coffee.06",
@@ -441,15 +481,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "58145be6109d54e0d2e455f2b9f44b4387d6c605",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -457,9 +497,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/items/coffee/coffee_06_master_v01.png",
       "repositoryBlobSha": "58145be6109d54e0d2e455f2b9f44b4387d6c605",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -480,7 +520,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "58145be6109d54e0d2e455f2b9f44b4387d6c605"
+      }
     },
     {
       "id": "gen.coffee",
@@ -496,15 +541,15 @@
         256
       ],
       "alphaRequired": true,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1254,
         1254
       ],
       "actualAlpha": true,
-      "masterRef": null,
+      "masterRef": "86e19069567b6cbceeddc45515e1b129aae75f46",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -512,9 +557,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/masters/generators/gen_coffee_master_v01.png",
       "repositoryBlobSha": "86e19069567b6cbceeddc45515e1b129aae75f46",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -535,7 +580,12 @@
         "dimensionsMatch": false,
         "pngChunksPresent": true
       },
-      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified."
+      "reviewNotes": "Canonical path corrected; original Git blob preserved. Actual dimensions 1254x1254 differ from target 1024x1024. Preserve master; normalize export after review. RGBA with nonopaque pixels confirmed; edge cleanliness not reviewed. No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "86e19069567b6cbceeddc45515e1b129aae75f46"
+      }
     },
     {
       "id": "review.batch001.board",
@@ -546,15 +596,15 @@
         1536
       ],
       "alphaRequired": false,
-      "status": "generated",
+      "status": "approved",
       "actualDimensions": [
         1024,
         1536
       ],
       "actualAlpha": false,
-      "masterRef": null,
+      "masterRef": "bf9acbe4331433f38866064e830c93abf48749f6",
       "provenance": "User-reported upload to GitHub, 2026-12-08; binary independently located and header checked on main. Rendering style and origin not independently verified.",
-      "approvedRevision": null,
+      "approvedRevision": "v01",
       "pivot": null,
       "targetStyleVersion": "camp_pop_1.1",
       "uploadStatus": "uploaded_exact_path",
@@ -562,9 +612,9 @@
       "canonicalPathPresent": true,
       "actualRepositoryPath": "art-source/reviews/batch_001_board_mockup_v01.png",
       "repositoryBlobSha": "bf9acbe4331433f38866064e830c93abf48749f6",
-      "actualStyleVersion": null,
+      "actualStyleVersion": "camp_pop_1.1",
       "reportedStyleVersion": "camp_pop_1.1",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "approved",
       "technicalReviewStatus": "partial",
       "uploadVerification": {
         "checkedAt": "2026-12-08",
@@ -581,7 +631,12 @@
         "dimensionsMatch": true,
         "pngChunksPresent": true
       },
-      "reviewNotes": "No visual approval or runtime export verified."
+      "reviewNotes": "No visual approval or runtime export verified. Artistic approval explicitly granted by user; technical QA remains partial.",
+      "artisticApproval": {
+        "date": "2026-12-08",
+        "source": "Explicit user approval of Batch 001",
+        "blobSha": "bf9acbe4331433f38866064e830c93abf48749f6"
+      }
     }
   ],
   "lastUploadAudit": {
@@ -589,7 +644,7 @@
     "branch": "main",
     "located": 11,
     "canonical": 11,
-    "visualApprovals": 0,
+    "visualApprovals": 11,
     "pathCorrections": 10,
     "originalBlobsPreserved": 11,
     "runtimeExportPathCheck": [
