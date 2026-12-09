@@ -3329,11 +3329,38 @@
         512
       ],
       "alphaRequired": true,
-      "status": "planned",
+      "status": "generated",
       "targetStyleVersion": "camp_pop_1.1",
-      "repositoryBinaryPresent": false,
+      "repositoryBinaryPresent": true,
       "visualReviewStatus": "pending",
-      "subject": "Caio adulto 31, pele marrom, cachos pretos curtos, barba curta alinhada, covinha esquerda, olhos castanhos, camiseta creme e avental teal. Retrato de referência; aprovar identidade antes de expressões."
+      "subject": "Caio adulto 31, pele marrom, cachos pretos curtos, barba curta alinhada, covinha esquerda, olhos castanhos, camiseta creme e avental teal. Retrato de referência; aprovar identidade antes de expressões.",
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "canonicalPathPresent": true,
+      "repositoryBlobSha": "c151007e9f7b976df1d34875872575a6048748da",
+      "masterSHA256": "c9162bef6b6a141d8f816046873df69f9a1bc919c36313a6de864cf7de87f79e",
+      "technicalReviewStatus": "partial",
+      "uploadStatus": "uploaded_exact_path",
+      "uploadVerification": {
+        "date": "2026-12-09",
+        "method": "Local PIL verified RGBA, corner pixel transparent; SHA-1 of original Git blob matches repository",
+        "sourceCommit": "36157d89cc551e2cd738a14c96c355eaf92b4637"
+      },
+      "runtimePreview": {
+        "path": "public/assets/characters/caio_portrait_neutral.png",
+        "blobSha": "c151007e9f7b976df1d34875872575a6048748da",
+        "bytes": 1901423,
+        "actualDimensions": [
+          1254,
+          1254
+        ],
+        "normalized": false,
+        "approval": "pending"
+      },
+      "reviewNotes": "Portrait preview in Bateu and Caio dialogue; neutral initial fallback if image fails. User confirmed upload, not explicit artistic approval. Optimization and browser QA pending."
     },
     {
       "id": "char.davi.expressions",
@@ -3592,8 +3619,8 @@
   "lastBatch007Audit": {
     "date": "2026-12-09",
     "planned": 10,
-    "mastersPresent": 3,
-    "runtimePreviews": 3,
+    "mastersPresent": 4,
+    "runtimePreviews": 4,
     "browserQA": "pending"
   }
 }

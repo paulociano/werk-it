@@ -141,3 +141,9 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 /* B007-03: backstage for the second half of E02, using existing scene progression. */
 .stage.club[data-location="club-dressing"]:after{background-image:url('../public/assets/environments/club_dressing_c0_wide.png'),url('../public/assets/environments/club_stage_c0_wide.png'),url('../public/assets/environments/club_entry_c0_wide.png'),linear-gradient(135deg,#3b2049,#176c74);background-size:cover,cover,cover,cover;background-position:center 45%,center 48%,center 42%,center;background-repeat:no-repeat}
 @media(max-width:620px){.stage.club[data-location="club-dressing"]:after{background-position:center 43%,center 46%,center 45%,center}}
+
+/* B007-04: portrait replaces generic profile initial; stable footprint even on failed loading. */
+#phoneDialog .profile-avatar{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;overflow:hidden;background:#176c74;border:1px solid #b98576}
+#phoneDialog .profile-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+#phoneDialog .profile-avatar [hidden]{display:none!important}
+#phoneDialog .profile-avatar .profile-initial{width:100%;height:100%;border-radius:0}
