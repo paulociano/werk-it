@@ -1,5 +1,6 @@
 // The artwork is presentation only. Its loading never holds the dialogue controls.
 export function createSceneVisual({frame,compare,asset}) {
+ const images = new Map();
  let previousStep = null;
  let request = 0;
  let showingBefore = false;
@@ -7,6 +8,7 @@ export function createSceneVisual({frame,compare,asset}) {
  function reset() {
   request++;
   previousStep = null;
+  images.clear();
   frame.replaceChildren();
   frame.style.removeProperty('--scene-fill');
   delete frame.dataset.motion;
@@ -14,13 +16,14 @@ export function createSceneVisual({frame,compare,asset}) {
   compare.hidden = true;
  }
 
- async function imageFor(place) {
+ async function decodeImage(place,priority) {
   const img = document.createElement('img');
   img.className = 'scene-art';
   img.alt = place.description;
   if (place.lighting) img.dataset.lighting = place.lighting;
   img.width = 1536;
   img.height = 1024;
+  img.fetchPriority = priority;
   img.src = asset + place.source;
   try {
    await img.decode();
@@ -28,6 +31,15 @@ export function createSceneVisual({frame,compare,asset}) {
   } catch {
    return null;
   }
+ }
+
+ function imageFor(place,priority = 'auto') {
+  if (!images.has(place)) images.set(place,decodeImage(place,priority));
+  return images.get(place);
+ }
+
+ function prepare(next) {
+  if (next && !navigator.connection?.saveData) imageFor(next.place,'low');
  }
 
  function setFill(img) {
@@ -51,8 +63,11 @@ export function createSceneVisual({frame,compare,asset}) {
   updateComparison();
  };
 
- async function show(step) {
-  if (previousStep === step || (previousStep?.kind === 'line' && step.kind === 'line' && previousStep.place === step.place)) return;
+ async function show(step,next) {
+  if (previousStep === step || (previousStep?.kind === 'line' && step.kind === 'line' && previousStep.place === step.place)) {
+   prepare(next);
+   return;
+  }
   previousStep = step;
   const revision = ++request;
   showingBefore = false;
@@ -70,7 +85,10 @@ export function createSceneVisual({frame,compare,asset}) {
    previous.dataset.layer = 'previous';
    previous.setAttribute('aria-hidden',String(!!current));
   }
-  if (current) current.dataset.layer = 'current';
+  if (current) {
+   current.dataset.layer = 'current';
+   current.removeAttribute('aria-hidden');
+  }
   frame.replaceChildren(...[previous,current].filter(Boolean));
   setFill(current ?? previous);
   if (!current && !previous) {
@@ -85,6 +103,7 @@ export function createSceneVisual({frame,compare,asset}) {
    compare.hidden = !step.cut.motion;
    updateComparison();
   }
+  prepare(next);
  }
 
  return {reset,show};

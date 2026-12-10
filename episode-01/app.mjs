@@ -16,12 +16,18 @@ import {openStore, inspect, encode, decode} from '../src/core/campaign-save.mjs'
 import {apartment, apartmentAssets, availableArt, portraitCandidates} from '../src/ui/e01-story.mjs';
 import {sceneSequence} from '../src/ui/scene-sequence.mjs';
 import {createSceneVisual} from '../src/ui/scene-visual.mjs';
+import {createSceneBookmark} from '../src/ui/scene-bookmark.mjs';
 
 const by = id => document.getElementById(id);
 const asset = '../public/assets/';
 const stage = document.querySelector('.stage');
 const tray = document.querySelector('.order-tray');
 const sceneVisual = createSceneVisual({frame:by('sceneVisual'),compare:by('compareScene'),asset});
+const sceneBookmark = createSceneBookmark({
+ getItem:key => sessionStorage.getItem(key),
+ setItem:(key,value) => sessionStorage.setItem(key,value),
+ removeItem:key => sessionStorage.removeItem(key)
+});
 const board = createBoardView(by('board'), 63, r, visual, chooseBoard);
 const bag = createBoardView(by('inventory'), 8, r, visual, chooseBag);
 const closet = installCloset({
@@ -78,6 +84,8 @@ let renderedOrder = null;
 let sceneSteps = [];
 let sceneIndex = 0;
 let reopeningCuePlayed = false;
+let trackScene = false;
+let pausedScene = false;
 let shown = null;
 let dialogueOrigin = null;
 let pendingAchievement = null;
@@ -315,6 +323,7 @@ function render() {
   announceFeedback('');
  }
  renderOrder();
+ renderSceneResume();
  renderHint();
 }
 
@@ -349,7 +358,7 @@ function chooseBag(index) {
  else if (selected?.zone === 'board') apply({type:'store',from:selected.i,slot:index});
 }
 
-async function persist(next) {
+async function persist(next,{replaceCampaign=false}={}) {
  if (!store || busy || !readReady) return false;
  busy = true;
  by('deliver').setAttribute('aria-disabled','true');
@@ -357,6 +366,7 @@ async function persist(next) {
  try {
   record = await store.write(record,next);
   state = next;
+  if (replaceCampaign) sceneBookmark.clear();
   selected = null;
   blocked = false;
   recovery = null;
@@ -441,11 +451,14 @@ function renderSceneStep() {
  } else {
   renderLine(step.line);
  }
- sceneVisual.show(step);
+ sceneVisual.show(step,next);
  setLocationMusic(step.place.music ?? 'club');
  if (step.cut?.to === 'reopening' && !reopeningCuePlayed) {
   reopeningCuePlayed = true;
   playCue('reopening');
+ }
+ if (trackScene) {
+  sceneBookmark.save({sceneId:shown,stepId:step.id,revision:state.revision,reopeningPlayed:reopeningCuePlayed});
  }
  by('previousLine').disabled = sceneIndex === 0;
  text('closeScene',last ? 'Voltar ao tabuleiro' : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
@@ -454,13 +467,29 @@ function renderSceneStep() {
  text('openSceneActivity',activity ? 'Jogar ' + activity.title : '');
 }
 
-function showScene(scene, origin = by('deliver')) {
+function sceneToResume() {
+ const saved = sceneBookmark.read(state);
+ if (!saved) return null;
+ const scene = r.scenes.find(candidate => candidate.id === saved.sceneId);
+ return scene ? {scene,stepId:saved.stepId,reopeningPlayed:saved.reopeningPlayed} : null;
+}
+
+function renderSceneResume() {
+ const resume = !busy && !blocked ? sceneToResume() : null;
+ by('sceneResume').hidden = !resume;
+ if (resume) text('sceneResumeTitle',resume.scene.title);
+}
+
+function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningPlayed=false} = {}) {
  if (by('sceneDialog').open) return;
  shown = scene.id;
  dialogueOrigin = origin;
  sceneSteps = sceneSequence(scene);
- sceneIndex = 0;
- reopeningCuePlayed = false;
+ sceneIndex = Math.max(0,sceneSteps.findIndex(step => step.id === stepId));
+ reopeningCuePlayed = reopeningPlayed;
+ trackScene = track;
+ pausedScene = false;
+ by('pauseScene').hidden = !track;
  sceneVisual.reset();
  text('sceneTitle',scene.title);
  renderSceneStep();
@@ -483,7 +512,7 @@ function showAchievement(id,{celebrate=false,reopeningPlayed=false,origin=docume
 }
 
 function returnFocus(origin) {
- const target = origin?.isConnected && !origin.disabled ? origin :
+ const target = origin?.isConnected && origin.getClientRects().length > 0 && !origin.disabled ? origin :
   by('deliver').disabled ? by('openMenu') : by('deliver');
  target.focus({preventScroll:true});
 }
@@ -492,7 +521,7 @@ by('deliver').onclick = async () => {
  if (busy || blocked) return;
  const scene = r.pendingScene(state);
  if (scene) {
-  if (await apply({type:'scene',id:scene.id})) showScene(scene);
+  if (await apply({type:'scene',id:scene.id})) showScene(scene,by('deliver'),{track:true});
  } else {
   const order = r.nextOrder(state);
   if (order) await apply({type:'deliver',id:order.id});
@@ -511,6 +540,23 @@ by('previousLine').onclick = () => {
  renderSceneStep();
  if (sceneIndex === 0) by('closeScene').focus();
 };
+by('resumeScene').onclick = () => {
+ if (busy || blocked) return;
+ const resume = sceneToResume();
+ if (!resume) return;
+ pendingAchievement = Object.hasOwn(milestones,resume.scene.id) ? resume.scene.id : null;
+ showScene(resume.scene,by('resumeScene'),{track:true,stepId:resume.stepId,reopeningPlayed:resume.reopeningPlayed});
+};
+by('pauseScene').onclick = () => {
+ pausedScene = true;
+ by('sceneDialog').close();
+};
+by('sceneDialog').addEventListener('cancel',event => {
+ if (trackScene) {
+  event.preventDefault();
+  by('pauseScene').click();
+ }
+});
 by('skipScene').onclick = () => by('sceneDialog').close();
 by('openSceneActivity').onclick = () => {
  const activity = activities.find(activity => activity.gate === shown);
@@ -521,9 +567,11 @@ by('openSceneActivity').onclick = () => {
 by('sceneDialog').addEventListener('close',() => {
  const id = pendingAchievement;
  pendingAchievement = null;
+ if (trackScene && !pausedScene) sceneBookmark.clear();
+ renderSceneResume();
  sceneVisual.reset();
  setLocationMusic(stage.dataset.location);
- if (id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;
+ if (!pausedScene && id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;
  if (!document.querySelector('dialog[open]')) returnFocus(dialogueOrigin);
 });
 by('closeAchievement').onclick = () => by('achievementDialog').close();
@@ -549,7 +597,7 @@ document.addEventListener('keydown',event => {
 
 by('reset').onclick = async () => {
  if (!busy && confirm('Reiniciar toda a campanha? Exporte seu save antes se quiser preservar o progresso.')) {
-  if (await persist(r.initial())) announceFeedback('Mudança reiniciada.',{show:true});
+  if (await persist(r.initial(),{replaceCampaign:true})) announceFeedback('Mudança reiniciada.',{show:true});
  }
 };
 by('exportSave').onclick = () => {
@@ -570,13 +618,13 @@ by('importSave').onchange = async event => {
   if (file.size > 1000000) throw Error('Arquivo muito grande.');
   const next = decode(JSON.parse(await file.text()));
   if (!next) throw Error('Save inválido ou versão incompatível.');
-  if (confirm('Substituir a partida atual pelo save importado?')) await persist(next);
+  if (confirm('Substituir a partida atual pelo save importado?')) await persist(next,{replaceCampaign:true});
  } catch (error) {
   text('saveStatus',error.message);
  }
 };
 by('restoreSave').onclick = async () => {
- if (!busy && recovery && confirm('Restaurar a última revisão válida?')) await persist(recovery);
+ if (!busy && recovery && confirm('Restaurar a última revisão válida?')) await persist(recovery,{replaceCampaign:true});
 };
 
 async function boot() {

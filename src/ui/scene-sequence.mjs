@@ -101,11 +101,11 @@ export function sceneSequence(scene) {
  const cut = cuts[scene.id];
  const steps = [];
  dialogue(scene).forEach((line,index) => {
-  steps.push({kind:'line',line,place});
+  steps.push({kind:'line',id:line.id,line,place});
   if (cut?.after === index + 1) {
    const previous = place;
    place = places[cut.to];
-   steps.push({kind:'shot',place,previous,cut});
+   steps.push({kind:'shot',id:scene.id + '.shot.' + cut.to,place,previous,cut});
   }
  });
  return steps;

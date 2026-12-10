@@ -98,13 +98,13 @@ Davi casual v04 normalizado e integrado como preview; três looks com seis expre
 ## 0.10 — Episódio 03 e BATCH 011
 [Contrato e QA](docs/E03_010.md). Três novos pedidos, duas cenas, Bia e Bruno em diálogo, nova conquista e migração v1–v3 para v4. Retratos de runtime são previews normalizados; revisão humana e playtest em navegador pendentes. Objetos escondidos permanece no roadmap.
 
-## 0.14 — Primeira temporada jogável
+## 0.15 — Primeira temporada jogável
 
 Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v7 e as atividades podem ser rejogadas.
 
 O save local importa versões 1–6. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
 
-**Cenas da história** · Todas as 22 cenas exibem o cenário em destaque com as falas e os retratos. Em oito momentos, `Ver cenário` abre uma tomada entre falas ou depois do diálogo. A faxina e a reabertura têm transições entre as duas artes e permitem comparar antes e depois. As cenas podem ser revistas em Bastidores → História.
+**Cenas da história** · Todas as 22 cenas exibem o cenário em destaque com as falas e os retratos. Em oito momentos, `Ver cenário` abre uma tomada entre falas ou depois do diálogo. A faxina e a reabertura têm transições entre as duas artes e permitem comparar antes e depois. As cenas podem ser revistas em Bastidores → História. Use **Pausar** para voltar ao tabuleiro e **Retomar cena** para voltar à última fala ou tomada, inclusive se recarregar a mesma aba. Durante a leitura, o jogo prepara a próxima imagem em segundo plano.
 
 **Closet do Davi** · Use as moedas da campanha para comprar fundos opcionais. Veja cada fundo na prévia, compre com o saldo do jogo e salve o visual para usá-lo nos diálogos. O save da campanha conserva os fundos comprados ao exportar e importar.
 
@@ -113,3 +113,9 @@ O save local importa versões 1–6. Na migração do v5, itens de Tecnologia vi
 **Rodar localmente** · Na raiz, execute `python3 -m http.server 3000` e abra `http://localhost:3000/`. Os testes de regras rodam com `node --test tests/*.test.mjs`.
 
 **QA** · Rota completa em Chromium, toque emulado a 360×800, teclado, saves v4 e v5 importados, reload e reprises. Inspeção de largura também a 390×844 e 1024×768. Medição local com Chromium a 1280×900, a partir da tela inicial, registrou ~21,6 MB → ~1,2 MB de imagens na primeira tela de jogo. Playtest humano de ritmo e aprovação artística do BATCH 012 pendentes.
+
+## Próximas iterações
+
+1. **Jornada da temporada.** Mostrar os capítulos, locais visitados, reformas e atividades em um painel de progresso.
+2. **Fluidez do merge.** Testar em celulares reais e medir o tempo entre tocar no gerador e ver o item. A partir das medições, reduzir toques repetidos e reprocessamento visual no tabuleiro e na bolsa.
+3. **Pós-final.** Experimentar pedidos opcionais do Último Salto, com objetivos curtos e motivos para continuar usando as famílias desbloqueadas. Ajustar energia, tempo entre cenas e preços do Closet com os resultados do playtest.
