@@ -1,113 +1,315 @@
 # BATCH 012 · Arte da primeira temporada
 
-Gere **um arquivo por linha**, concatenando o prompt-base com a instrução individual. Anexe a referência indicada para manter câmera, material e proporções. A direção visual é [Camp Pop 2.5D Cinematic CGI 3D v1.1](../docs/ART_BIBLE.md). Os nomes e as piadas são exibidos pela interface.
+Cada bloco é um prompt completo. Gere um asset por vez. No gerador de imagens, anexe o [retalho estilizado do BATCH 004](../art-source/masters/items/fashion/fashion_01_master_v01.png) como referência visual para os itens. Para os geradores, anexe também a [cafeteira do jogo](../public/assets/generators/gen_coffee.png). Use a referência do jogo para silhueta, materiais, luz e acabamento.
 
-## 1. Itens das quatro novas famílias e seus geradores
+O estilo oficial é [Camp Pop 2.5D Cinematic CGI 3D v1.1](../docs/ART_BIBLE.md). Todos os prompts de imagem começam com a direção de ilustração e terminam com as restrições de render. Se o gerador tiver um campo de prompt negativo, você pode mover a última frase para esse campo.
 
-**Referência de estilo e escala** [retalho do BATCH 004](../art-source/masters/items/fashion/fashion_01_master_v01.png). Anexe também o nível anterior da mesma família depois de revisar o resultado. Gere L1 e L3 de cada família primeiro para aprovar silhueta e paleta antes de abrir o lote inteiro.
+## Bar · E05
 
-**Prompt-base para copiar**
+### B012-01 · `items/drinks/drinks_01.png`
 
-> Create one original isolated merge-game prop for Werk It!, an adult queer Brazilian nightclub sitcom. Camp Pop 2.5D cinematic stylized feature-film CGI, tactile materials, rounded sculpted forms, playful asymmetry, concise visual innuendo through object shape. Orthographic front three-quarter view from about 20 degrees above, front and right side visible, soft upper-left key, short occlusion contained within the silhouette, strong contours and limited high-contrast detail. Center horizontally with a consistent lower-center pivot. Object fills 78–86% of a square 1024×1024 canvas with true transparent RGBA margins. Prioritize recognition at 48 pixels. Keep the entire prop inside the canvas. Export a single prop without text, numbers, logos, checkerboard, background, floor plane or cast shadow.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape a squat, hand-squeezed lime half with six large glossy segments, an exaggerated dent and a tiny wedge peeking out behind it. Use lime green and warm yellow as broad color bands.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-### Bar · Primeiro uso no E05
+### B012-02 · `items/drinks/drinks_02.png`
 
-Paleta principal em verde-limão, âmbar e aço escovado. Runtime em `public/assets/items/drinks/`.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a tonic bottle with a bulging body, cinched waist, stubby green neck and oversized crown cap. Use a few large graphic bubbles and broad mint glass highlights.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-| ID | Arquivo de exportação | Instrução individual para acrescentar |
-| --- | --- | --- |
-| B012-01 | `drinks_01.png` | A bright Tahiti lime half with a dramatic hand-squeezed dent, wide juicy segments and a tiny contrasting second wedge tucked behind it. Strong citrus silhouette. |
-| B012-02 | `drinks_02.png` | A stout glass tonic bottle with a cinched waist, pale bubbles, crown cap and short green neck. Read the bottle as tonic through color and carbonation. |
-| B012-03 | `drinks_03.png` | A brushed-steel cocktail shaker, voluptuous curved base, wide conical lid and one lime-green silicone band. The three nested metal sections must read clearly at icon size. |
-| B012-04 | `drinks_04.png` | A short coupe with a jewel-toned mocktail, one faceted clear ice cube and a flamboyant curled citrus peel. Use a readable wide brim and slim stem. |
-| B012-05 | `drinks_05.png` | A rounded serving tray with three structurally different mocktail glasses: coupe, tall tumbler and short lowball. Keep each silhouette visible, with gold tray rim and a curled towel at the base. |
-| B012-06 | `drinks_06.png` | A compact portable mocktail bar cart, arched brass handle, ribbed plum front, lime bowl, one cocktail shaker and a rack for two glasses. Treat the cart as one compact object. |
-| B012-07 | `generators/gen_drinks.png` | A compact teal bar station with a deep circular ice well, one lemon bin, chrome tap and raised worktop rim. A chunky stationary silhouette larger and calmer than the portable cart. |
+### B012-03 · `items/drinks/drinks_03.png`
 
-### Perucas · Primeiro uso no E06
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a pear-shaped cocktail shaker with an oversized tapered lid, three chunky interlocking sections and a lime silicone band. Use wide painted silver highlight bands.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-Paleta com preto articulado por roxo, verde ácido e cobre. A evolução passa de material solto a peça de palco. Runtime em `public/assets/items/wigs/`.
+### B012-04 · `items/drinks/drinks_04.png`
 
-| ID | Arquivo de exportação | Instrução individual para acrescentar |
-| --- | --- | --- |
-| B012-08 | `wigs_01.png` | A single dark auburn hairstyling weft, gathered by one lilac band with a sweeping sculpted curl. Show the stitched top of the weft. |
-| B012-09 | `wigs_02.png` | A soft stretch-mesh wig cap over a shallow curved form, with a lilac elastic hem. Use enlarged mesh texture and a visibly open base. |
-| B012-10 | `wigs_03.png` | A partially styled dark plum lace-front wig with a visible transparent tan lace flap, one exaggerated S-wave and a lime pin. Make the lace flap integral to the shape. |
-| B012-11 | `wigs_04.png` | A completed drag wig with two asymmetrical swept rolls, deep plum color and one lime streak. Show the clean inner lower opening and a sculpted high silhouette. |
-| B012-12 | `wigs_05.png` | A short gold wig stand with a face-free matte plum block, wearing a full copper bouffant and one silver duckbill clip. Let the base and visible stem establish a distinct silhouette. |
-| B012-13 | `wigs_06.png` | A spectacular graphic lime and purple wig sculpture on a weighted black display bust, offset lightning-shaped crest and sweeping ribbon-like curls. Hair and stand should read as one trophy-like display. |
-| B012-14 | `generators/gen_wigs.png` | An open plum lace supply box with a curved lid, rolled wig mesh, one sculptural dark starter weft and oversize copper clasp. The box dominates the silhouette. |
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a wide, low coupe with a narrow plum stem, a jewel-colored mocktail, one oversized geometric ice cube and a theatrical spiral citrus peel.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-### Tecnologia · Primeiro uso no E07
+### B012-05 · `items/drinks/drinks_05.png`
 
-Roxo escuro, azul-petróleo e detalhes ciano. Telas exibem formas gráficas abstratas. Runtime em `public/assets/items/tech/`.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Arrange a broad oval gold serving tray with a squat coupe, a tall tumbler and a lowball. Keep all three silhouettes separate and add one rolled teal towel at the front.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-| ID | Arquivo de exportação | Instrução individual para acrescentar |
-| --- | --- | --- |
-| B012-15 | `tech_01.png` | A looped teal data cable with two simplified metallic ends and an oddly elegant S-shaped kink. Make both plugs distinguishable at icon size. |
-| B012-16 | `tech_02.png` | A nodding rounded power adapter with two short visible metal pins, compact deep-plum casing and a loose teal cable loop attached neatly. |
-| B012-17 | `tech_03.png` | An upright smartphone in a thick blue-petrol case with a single graphic lavender message bubble and a tiny paper-plane symbol. Use abstract forms without legible writing. |
-| B012-18 | `tech_04.png` | A landscape tablet tilted on a folding case, with two overlapping abstract message cards and one coral notification dot. Read at a glance as a wider device than the phone. |
-| B012-19 | `tech_05.png` | A short compact audio and lighting control board with three chunky sliders, one trackball-size knob and one small aqua display. Strong angled wedge silhouette. |
-| B012-20 | `tech_06.png` | A compact theatrical server rack with three stacked rounded modules, violet latches, an oversized chrome fan grill and restrained teal indicator lights. |
-| B012-21 | `generators/gen_tech.png` | A half-open plum equipment drawer with stainless pulls, a knotted teal cable that curls out like a spring, short dividers and a rolled Velcro tie. No text on labels. |
+### B012-06 · `items/drinks/drinks_06.png`
 
-### Palco · Primeiro uso no E05, recorrência no final
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape a compact mobile mocktail cart with a deep-plum fluted front, thick brass arches, oversized wheels, a lime bowl, a shaker and two hanging glasses. Read as one compact prop.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-Plum, metais escovados e mel. Runtime em `public/assets/items/stage/`.
+### B012-07 · `generators/gen_drinks.png`
 
-| ID | Arquivo de exportação | Instrução individual para acrescentar |
-| --- | --- | --- |
-| B012-22 | `stage_01.png` | A roll of matte amber stage-marking tape with a short deliberately folded end forming a visible arrow-like bend. The tape's material and center hole should read at icon size. |
-| B012-23 | `stage_02.png` | A chunky compact stage bulb, clear rounded glass and visible gold filament in the shape of a curl, dark plum bayonet base. Keep glow inside the glass. |
-| B012-24 | `stage_03.png` | A gold-and-plum portable theater spotlight with a small bracket, two thick barn doors and warm amber lens. Lens front fully visible. No beam. |
-| B012-25 | `stage_04.png` | A short sturdy telescopic tripod with broad-reaching black legs and one small gold focus lamp. Group legs and fixture into a readable silhouette. No beam. |
-| B012-26 | `stage_05.png` | A compact curved footlight rail with three inset warm lamps, plum metal base and slightly scuffed brass carrying handles. No cast light. |
-| B012-27 | `stage_06.png` | A miniature modular nightclub stage unit with low dark tiled riser, two small golden footlights and two velvet curtain edges framing an empty performance space. |
-| B012-28 | `generators/gen_stage.png` | A wide open wheeled plum flight case with thick gold corner bumpers, fitted black foam, folded tripod leg and one warm replacement lamp. The lid and wheels define the overall shape. |
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a chunky stationary teal bar station with a broad counter lip, a deep round ice well, a lime bin and an oversized chrome tap. The wide square body anchors the silhouette.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-Para cada item, use `art-source/masters/items/<família>/<arquivo-sem-extensão>_master_v01.png`. Para cada gerador, use `art-source/masters/generators/gen_<família>_master_v01.png` e exporte para `public/assets/generators/`.
+## Perucas · E06
 
-## 2. Cenários
+### B012-08 · `items/wigs/wigs_01.png`
 
-Gere separadamente em **1536×1024, 3:2**, sem tipografia. Exporte em WebP de largura máxima 1536 mantendo a perspectiva e o recorte. O jogo usa uma faixa horizontal acima do tabuleiro e aplica o degradê para legibilidade. Confira o recorte estreito visualmente em 360 px.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Draw one dark auburn hair weft with thick sculpted locks curling into an S, a wide lilac tie and a clearly visible stitched root.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-### B012-29 · Café de Vila Jasmim, E04
+### B012-09 · `items/wigs/wigs_02.png`
 
-Referência de materiais e distrito [apartamento A1](../art-source/masters/environments/apartment_a1_wide_master_v01.png). Master `art-source/masters/environments/cafe_jasmim_wide_master_v01.png`. Runtime `public/assets/environments/cafe_jasmim_wide.webp`.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape an open soft wig cap with a broad lilac elastic hem and a few enlarged graphic mesh openings. Tilt the open base toward the viewer.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-> Create a wide 3:2 cinematic stylized CGI environment for the fictional Nova Aurora. A small Brazilian neighborhood café with ivory geometric tile, turquoise service counter, coral sunshades, dense potted leaves and two modest outdoor tables. Warm late-afternoon sun, tactile enamel and ceramic, original adult sitcom art direction, gentle humor from a wobbling outdoor table with a folded napkin under one leg. Eye-level three-quarter view. Keep the lower-left center quiet and darker for crop and episode text, place the counter and café identity on the right. No characters, brand marks, writing, menu lettering or UI. Use the reference for material and neighborhood color continuity.
+### B012-10 · `items/wigs/wigs_03.png`
 
-### B012-30 · Bar do Último Salto, E05
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a half-styled plum lace-front wig with one huge S-wave, a wide translucent beige lace tab and a lime pin. Sculpt the hair in clear ribbons.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-Referência de planta [boate C0 e posição do palco](../art-source/masters/environments/club_stage_c0_wide_master_v01.png). Master `art-source/masters/environments/club_bar_c1_wide_master_v01.png`. Runtime `public/assets/environments/club_bar_c1_wide.webp`.
+### B012-11 · `items/wigs/wigs_04.png`
 
-> Derive a wide camp-pop CGI view of the Último Salto bar from the attached club interior. Shoot from aisle height toward the bar at left, with the original wine curtains and checkerboard floor still recognizable behind it. Preserve the architecture and keep the aisle, right dressing-room corridor and stage position coherent with the reference. Foreground bar with teal ribbed counter, amber practical light, a citrus crate filled a little too high and a towel folded over the stainless rail. Clear, maintained bar surface, subtle age in fixtures. Quiet darker left-center area behind game overlay, warm visual identity to the right. No people, signage, labels or UI.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a finished drag wig with two tall, asymmetric plum rolls, one lime streak and a clean opening at the bottom. Sculpt the rolls as broad hair ribbons.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-### B012-31 · Camarim para CSI Paetê, E03
+### B012-12 · `items/wigs/wigs_05.png`
 
-Referência [camarim C0](../art-source/masters/environments/club_dressing_c0_wide_master_v01.png). Master `art-source/masters/environments/club_dressing_search_wide_master_v01.png`. Runtime `public/assets/environments/club_dressing_search_wide.webp`.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape a copper bouffant on a short gold wig stand with a featureless plum block, an oversized silver clip, a visible thick stem and a broad weighted base.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-> Reframe the attached dressing room for a hidden-object game. Keep the original vanity mirror with bulbs, rack, plum woodwork, makeup-station proportions and offbeat theatrical CGI materials. Wide 3:2, one continuous eye-level three-quarter camera. Create seven clean matte landing areas around normalized view coordinates (21%,63%), (57%,74%), (81%,79%), (39%,48%), (66%,40%), (83%,47%) and (31%,80%). Preserve local contrast so isolated runtime props remain readable. The top third can hold the fixed dressing-room detail. Leave the landing areas empty. The game overlays the lipstick, sewing kit, sponge, cup, palette, fabric swatch and compact separately. No characters, duplicate clue props, instructions, grid, labels or baked glow.
+### B012-13 · `items/wigs/wigs_06.png`
 
-### B012-32 · Reabertura C3, E10
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Sculpt a lime-and-purple drag wig trophy with a crooked lightning crest, broad ribbon curls and a low matte black display bust. Keep the silhouette readable as one object.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-Consultar C0, a [planta do Último Salto](../docs/WORLD_BIBLE.md) e o [palco existente](../art-source/masters/environments/club_stage_c0_wide_master_v01.png). Master `art-source/masters/environments/club_stage_c3_wide_master_v01.png`. Runtime `public/assets/environments/club_stage_c3_wide.webp`.
+### B012-14 · `generators/gen_wigs.png`
 
-> Render the same Último Salto stage in reopening state C3, with the reference camera, construction, checkerboard, wine curtains, side bar, right corridor and disco ball positions preserved. Repair the worn fixtures and light the stage with warm gold and controlled pink bulbs. Two offset spotlights, clean floor and modest handmade decorations by the community. Lit curtains to the right with a dark area left of center for the title overlay. The room is recognizable as the same club after a careful, affordable repair. No performers, crowd, signs, confetti storm or game UI. Wide 3:2 original premium stylized feature-film CGI.
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build an open plum lace supply box with a bulky curved lid and an oversize copper clasp. Show one sculpted dark weft and rolled wig mesh. Let the box dominate the silhouette.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-## 3. Áudio para acabamento
+## Tecnologia · E07
 
-O navegador já tem efeitos sintetizados para as ações principais. Gere os arquivos abaixo como lote de produção opcional. Grave/processe em WAV PCM, 48 kHz/24 bits. Entregue loop com início e fim aprovados em Ogg Opus e efeitos curtos em Ogg Opus mono. Anote gerador, prompt, fonte e licença no manifesto quando importar.
+### B012-15 · `items/tech/tech_01.png`
 
-| ID | Asset | Prompt para copiar |
-| --- | --- | --- |
-| B012-A1 | Loop apartamento/café, 45–60 s | Original instrumental Brazilian sitcom lounge underscore, relaxed 96 BPM, plucked nylon-string guitar, upright bass and light rim percussion. Short playful phrase, clear space for voice, even dynamics, seamless downbeat-to-downbeat loop. No voices, samples of known tracks, recognizable melodies or ending sting. |
-| B012-A2 | Loop Último Salto, 45–60 s | Original nightclub backstage instrumental at 112 BPM, warm disco bass, muted funk guitar, soft clap, light Brazilian percussion and a restrained retro synth hook. Bright but low fatigue and dialogue-friendly, exact seamless loop, no crowd bed or vocals. |
-| B012-A3 | Vinheta de reabertura, 5–7 s | Original theatrical club reopening sting: brass-synth pickup, two dry claps, brief bass flourish and resolved warm major-sixth chord. Short ending and compact dynamics for game dialogue. |
-| B012-A4 | Pista encontrada, 300–450 ms | Dry tactile click like a small gold clasp, followed by two rising toy-vibraphone notes. Lower pitch than a currency reward, clean mono transient and quick decay. |
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape one thick teal data cable into a jaunty S-loop with two simplified, noticeably different metal connector ends. Add a single broad cyan edge highlight.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
 
-## 4. Conferência antes da integração
+### B012-16 · `items/tech/tech_02.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a squat plum power adapter with two stubby silver pins, soft corners and a short thick teal cable loop. Tilt the chunky body gently upward.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-17 · `items/tech/tech_03.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design an upright smartphone with a thick rounded petrol-blue case, a graphic lavender message bubble and a tiny paper-plane pictogram. Keep the screen graphics abstract.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-18 · `items/tech/tech_04.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a wide horizontal tablet on a chunky plum folding stand. Set two oversized abstract message cards and a coral dot into the blue screen.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-19 · `items/tech/tech_05.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape a wide wedge-shaped control console with three chunky sliders, an extra-large circular knob and a simple aqua display. Keep the controls readable at icon scale.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-20 · `items/tech/tech_06.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a compact rack with three fat rounded plum modules, violet latches, a broad circular silver fan grille and a few restrained teal dots.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-21 · `generators/gen_tech.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a half-open plum equipment drawer with huge rounded silver handles, a thick teal cable curling out like a spring, shallow dividers and a rolled strap.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+## Palco · E05 em diante
+
+### B012-22 · `items/stage/stage_01.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape a squat amber roll of stage-marking tape with a wide plum center hole and a short folded tab curling outward into a clear arrow-like shape.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-23 · `items/stage/stage_02.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a stubby stage bulb with thick rounded graphic glass, an oversized curled gold filament and a deep plum bayonet base. Contain the glow inside the bulb.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-24 · `items/stage/stage_03.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Design a squat gold-and-plum theater spotlight with two huge barn doors, a wide amber lens and a thick theatrical bracket. Keep the lens visible and omit the beam.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-25 · `items/stage/stage_04.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a short telescopic tripod with three broad dark legs and a small gold focus lamp. Angle the legs outward in a stable readable arrangement. Omit the beam.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-26 · `items/stage/stage_05.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Shape an arched plum footlight rail with three oversized inset honey-colored lamps and exaggerated brushed brass handles. Keep all light inside the lamps.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-27 · `items/stage/stage_06.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a compact miniature nightclub stage with a squat tiled riser, two gold footlights and thick velvet curtain edges around an empty center. Make the stage a single board prop.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+### B012-28 · `generators/gen_stage.png`
+
+```text
+Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
+Build a wide open plum touring case with chunky gold corners, oversized wheels and graphic black foam. Show a folded tripod leg and an amber lamp in the case. Let the lid and base dominate.
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+```
+
+Os caminhos acima são relativos a `public/assets/`. Guarde os masters nos mesmos subdiretórios de `art-source/masters/`, com o sufixo `_master_v01.png`.
+
+## Cenários
+
+### B012-29 · `environments/cafe_jasmim_wide.webp`
+
+Anexe o [apartamento A1](../art-source/masters/environments/apartment_a1_wide_master_v01.png) pela paleta e pelos materiais de Vila Jasmim.
+
+```text
+Illustrate a 1536×1024 Camp Pop 2.5D cinematic CGI cartoon background for Werk It! Build the set from broad sculpted shapes, oversized rounded props, thick bevels, simplified patterns and warm painted light. Match the attached game's stylization and palette.
+Show a small Vila Jasmim café in fictional Nova Aurora with ivory geometric tile, a chunky turquoise counter, coral awnings, broad glossy plant leaves and two modest outdoor tables. Wedge a folded napkin under one wobbly table leg. Use an eye-level three-quarter view in warm late-afternoon light. Keep the left-center darker and quieter for the episode title.
+Exclude photography, photorealistic architecture, grain, real signs, characters, writing, logos and UI.
+```
+
+### B012-30 · `environments/club_bar_c1_wide.webp`
+
+Anexe o [palco C0 do Último Salto](../art-source/masters/environments/club_stage_c0_wide_master_v01.png) pela planta e pelo acabamento.
+
+```text
+Illustrate a 1536×1024 Camp Pop 2.5D cinematic CGI cartoon background for Werk It! Use broad sculpted shapes, thick beveled edges, exaggerated theatrical fixtures and simple saturated materials with graphic reflections. Match the attached game's stylization.
+Look from the aisle toward the Último Salto bar on the left. Keep the stage position, wine curtains, checkerboard floor and right dressing-room corridor coherent with the reference. Show a thick ribbed teal counter, amber practical lights, a crate of oversized lime shapes and one cloth over a rounded metal rail. Keep the left-center visually quiet for the episode title.
+Exclude photography, photorealistic interiors, grain, crowds, signs, text, logos and UI.
+```
+
+### B012-31 · `environments/club_dressing_search_wide.webp`
+
+Anexe o [camarim C0](../art-source/masters/environments/club_dressing_c0_wide_master_v01.png) pelo layout, pela câmera e pelos materiais.
+
+```text
+Illustrate a 1536×1024 Camp Pop 2.5D cinematic CGI cartoon dressing room for the Werk It! hidden-object game. Use sculpted plum woodwork, chunky furniture, oversize vanity bulbs and warm graphic highlights. Match the game's stylization in the reference.
+Preserve the vanity, rack and makeup station from the reference in one eye-level three-quarter view. Leave seven matte, uncluttered areas at normalized (x%, y%) coordinates (21,63), (57,74), (81,79), (39,48), (66,40), (83,47) and (31,80). The game places the clue sprites on these areas. Keep the main dressing-room detail in the top third.
+Exclude photography, photorealistic textures, grain, people, duplicate clue props, markers, grid, text and UI.
+```
+
+### B012-32 · `environments/club_stage_c3_wide.webp`
+
+Anexe o [palco C0](../art-source/masters/environments/club_stage_c0_wide_master_v01.png) pela perspectiva e pelo layout.
+
+```text
+Illustrate a 1536×1024 Camp Pop 2.5D cinematic CGI cartoon background for the Werk It! finale. Use chunky sculpted theater forms, broad folds in wine-colored velvet, warm graphic reflections and gold-pink stage lighting. Match the stylized geometry of the attached game art.
+Show the same Último Salto stage at its reopening, with the C0 camera, checkerboard floor, wine curtains, bar, right corridor and disco ball positions preserved. Repair the old fixtures, add two offset spotlights and a few handmade community decorations, and leave a darker title area left of center.
+Exclude photography, photorealistic stage lighting, grain, performers, crowd, signs, writing, logos and UI.
+```
+
+Guarde a versão master dos cenários em `art-source/masters/environments/<nome>_master_v01.png`.
+
+## Áudio
+
+
+### B012-A1 · Loop apartamento e café
+
+```text
+Compose an original 45–60 second instrumental Brazilian sitcom lounge loop for Werk It! Use relaxed 96 BPM, plucked nylon-string guitar, upright bass and light rim percussion. Write a short playful motif, leave room for dialogue and keep the dynamics even. Make the last bar join the first on the downbeat. No vocals, recognizable melodies or ending sting. Deliver a 48 kHz WAV master.
+```
+
+### B012-A2 · Loop Último Salto
+
+```text
+Compose an original 45–60 second nightclub backstage loop for Werk It! Use 112 BPM, warm disco bass, muted funk guitar, soft claps, light Brazilian percussion and a restrained retro synth motif. Keep it bright and dialogue-friendly with a seamless downbeat loop. No vocals, crowd bed or recognizable melodies. Deliver a 48 kHz WAV master.
+```
+
+### B012-A3 · Vinheta de reabertura
+
+```text
+Compose an original 5–7 second theatrical club reopening sting for Werk It! Use a brass-synth pickup, two dry claps, a brief bass flourish and a warm resolved major-sixth chord. Give it compact dynamics and a clean ending for use after game dialogue. No vocals or recognizable melodies. Deliver a 48 kHz WAV master.
+```
+
+### B012-A4 · Pista encontrada
+
+```text
+Create an original 300–450 ms game sound for finding a clue in Werk It! Start with a dry gold-clasp click and follow it with two rising toy-vibraphone notes. Use a clean mono transient, quick decay and a lower pitch than a currency reward. No voice, ambience or long reverb. Deliver a 48 kHz mono WAV master.
+```
+
+## Conferência antes da integração
 
 1. Itens e geradores. Confirme transparência real, nenhuma borda cortada, eixo consistente, interior opaco e silhueta reconhecível a 48 e 64 px. Exporte PNG RGBA 256×256 e uma cópia WebP com alfa. Registre o PNG aprovado em `seasonArt` de [season-one.mjs](../src/core/season-one.mjs) para trocar o marcador no jogo.
 2. Cenários. Compare a planta C0 com o novo enquadramento. Depois de aprovar o WebP, troque o fundo temporário correspondente em [style.css](../episode-01/style.css). Preserve a posição e a leitura dos objetos de CSI Paetê.
