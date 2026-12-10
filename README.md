@@ -98,11 +98,13 @@ Davi casual v04 normalizado e integrado como preview; três looks com seis expre
 ## 0.10 — Episódio 03 e BATCH 011
 [Contrato e QA](docs/E03_010.md). Três novos pedidos, duas cenas, Bia e Bruno em diálogo, nova conquista e migração v1–v3 para v4. Retratos de runtime são previews normalizados; revisão humana e playtest em navegador pendentes. Objetos escondidos permanece no roadmap.
 
-## 0.13 — Primeira temporada jogável
+## 0.14 — Primeira temporada jogável
 
 Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v7 e as atividades podem ser rejogadas.
 
 O save local importa versões 1–6. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
+
+**Cenas da história** · Todas as 22 cenas exibem o cenário em destaque com as falas e os retratos. Em oito momentos, `Ver cenário` abre uma tomada entre falas ou depois do diálogo. A faxina e a reabertura têm transições entre as duas artes e permitem comparar antes e depois. As cenas podem ser revistas em Bastidores → História.
 
 **Closet do Davi** · Use as moedas da campanha para comprar fundos opcionais. Veja cada fundo na prévia, compre com o saldo do jogo e salve o visual para usá-lo nos diálogos. O save da campanha conserva os fundos comprados ao exportar e importar.
 

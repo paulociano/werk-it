@@ -13,12 +13,15 @@ import {activities} from '../src/core/activities.mjs';
 import {installCloset} from '../src/ui/closet.mjs';
 import {daviPortraitCandidates} from '../src/core/avatar-profile.mjs';
 import {openStore, inspect, encode, decode} from '../src/core/campaign-save.mjs';
-import {apartment, apartmentAssets, availableArt, dialogue, portraitCandidates} from '../src/ui/e01-story.mjs';
+import {apartment, apartmentAssets, availableArt, portraitCandidates} from '../src/ui/e01-story.mjs';
+import {sceneSequence} from '../src/ui/scene-sequence.mjs';
+import {createSceneVisual} from '../src/ui/scene-visual.mjs';
 
 const by = id => document.getElementById(id);
 const asset = '../public/assets/';
 const stage = document.querySelector('.stage');
 const tray = document.querySelector('.order-tray');
+const sceneVisual = createSceneVisual({frame:by('sceneVisual'),compare:by('compareScene'),asset});
 const board = createBoardView(by('board'), 63, r, visual, chooseBoard);
 const bag = createBoardView(by('inventory'), 8, r, visual, chooseBag);
 const closet = installCloset({
@@ -72,8 +75,9 @@ let renderedApartment = null;
 let renderedStory = '';
 let renderedDiscoveries = '';
 let renderedOrder = null;
-let dialogueLines = [];
-let lineIndex = 0;
+let sceneSteps = [];
+let sceneIndex = 0;
+let reopeningCuePlayed = false;
 let shown = null;
 let dialogueOrigin = null;
 let pendingAchievement = null;
@@ -390,11 +394,9 @@ async function apply(action) {
  return true;
 }
 
-function renderLine() {
- const line = dialogueLines[lineIndex];
+function renderLine(line) {
  text('sceneSpeaker',line.speaker);
  text('sceneText',line.text);
- text('sceneCounter',(lineIndex + 1) + ' / ' + dialogueLines.length);
  const fallback = by('portraitFallback');
  fallback.textContent = line.speaker.slice(0,1);
  fallback.hidden = false;
@@ -420,28 +422,53 @@ function renderLine() {
   });
  }
  tryPortrait(0);
- by('previousLine').disabled = lineIndex === 0;
- const lastLine = lineIndex === dialogueLines.length - 1;
- text('closeScene',lastLine ? 'Fim do babado' : 'Conta mais');
- const activity = lastLine && activities.find(activity => activity.gate === shown);
+ animateLine();
+}
+
+function renderSceneStep() {
+ const step = sceneSteps[sceneIndex];
+ const last = sceneIndex === sceneSteps.length - 1;
+ const isShot = step.kind === 'shot';
+ const next = sceneSteps[sceneIndex + 1];
+ by('sceneDialogue').hidden = isShot;
+ by('sceneShot').hidden = !isShot;
+ by('sceneDialog').dataset.step = step.kind;
+ text('sceneLocation',step.place.name);
+ text('sceneCounter',(sceneIndex + 1) + ' / ' + sceneSteps.length);
+ if (isShot) {
+  text('sceneShotTitle',step.cut.title);
+  text('sceneShotCopy',step.cut.caption);
+ } else {
+  renderLine(step.line);
+ }
+ sceneVisual.show(step);
+ setLocationMusic(step.place.music ?? 'club');
+ if (step.cut?.to === 'reopening' && !reopeningCuePlayed) {
+  reopeningCuePlayed = true;
+  playCue('reopening');
+ }
+ by('previousLine').disabled = sceneIndex === 0;
+ text('closeScene',last ? 'Voltar ao tabuleiro' : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
+ const activity = last && activities.find(activity => activity.gate === shown);
  by('openSceneActivity').hidden = !activity;
  text('openSceneActivity',activity ? 'Jogar ' + activity.title : '');
- animateLine();
 }
 
 function showScene(scene, origin = by('deliver')) {
  if (by('sceneDialog').open) return;
  shown = scene.id;
  dialogueOrigin = origin;
- dialogueLines = dialogue(scene);
- lineIndex = 0;
+ sceneSteps = sceneSequence(scene);
+ sceneIndex = 0;
+ reopeningCuePlayed = false;
+ sceneVisual.reset();
  text('sceneTitle',scene.title);
- renderLine();
+ renderSceneStep();
  by('sceneDialog').showModal();
  by('closeScene').focus();
 }
 
-function showAchievement(id,{celebrate=false,origin=document.activeElement}={}) {
+function showAchievement(id,{celebrate=false,reopeningPlayed=false,origin=document.activeElement}={}) {
  const data = Object.hasOwn(milestones,id) ? milestones[id] : null;
  if (!data || !state.unlockedScenes.includes(id) || document.querySelector('dialog[open]')) return false;
  achievementOrigin = origin;
@@ -451,7 +478,7 @@ function showAchievement(id,{celebrate=false,origin=document.activeElement}={}) 
   'EPISÓDIO ' + String(data.chapter).padStart(2,'0') + ' CONCLUÍDO');
  by('achievementDialog').showModal();
  by('closeAchievement').focus();
- if (celebrate) playCue(data.chapter === 10 ? 'reopening' : 'reward');
+ if (celebrate && !reopeningPlayed) playCue(data.chapter === 10 ? 'reopening' : 'reward');
  return true;
 }
 
@@ -473,16 +500,16 @@ by('deliver').onclick = async () => {
  }
 };
 by('closeScene').onclick = () => {
- if (lineIndex < dialogueLines.length - 1) {
-  lineIndex++;
-  renderLine();
+ if (sceneIndex < sceneSteps.length - 1) {
+  sceneIndex++;
+  renderSceneStep();
  } else by('sceneDialog').close();
 };
 by('previousLine').onclick = () => {
- if (lineIndex <= 0) return;
- lineIndex--;
- renderLine();
- if (lineIndex === 0) by('closeScene').focus();
+ if (sceneIndex <= 0) return;
+ sceneIndex--;
+ renderSceneStep();
+ if (sceneIndex === 0) by('closeScene').focus();
 };
 by('skipScene').onclick = () => by('sceneDialog').close();
 by('openSceneActivity').onclick = () => {
@@ -494,7 +521,9 @@ by('openSceneActivity').onclick = () => {
 by('sceneDialog').addEventListener('close',() => {
  const id = pendingAchievement;
  pendingAchievement = null;
- if (id === shown && showAchievement(id,{celebrate:true,origin:dialogueOrigin})) return;
+ sceneVisual.reset();
+ setLocationMusic(stage.dataset.location);
+ if (id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;
  if (!document.querySelector('dialog[open]')) returnFocus(dialogueOrigin);
 });
 by('closeAchievement').onclick = () => by('achievementDialog').close();

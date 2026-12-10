@@ -7,7 +7,7 @@ A publicação usa a raiz da branch `main` no GitHub Pages. A raiz abre o menu d
 - Execute `node --test tests/*.test.mjs` antes do merge.
 - Confira o build de Pages do commit publicado em Actions. Verifique o carregamento do menu, da campanha e dos assets.
 - Confira a geração, o merge e as primeiras entregas. Em Bastidores → Closet do Davi, teste a prévia, a compra com moedas e a persistência depois de recarregar.
-- Confirme a troca de trilha entre apartamento, café e clube, a pista no CSI Paetê e a vinheta na conclusão do E10.
+- Confirme a troca de trilha entre apartamento, café e clube, a pista no CSI Paetê e a vinheta durante a reabertura no E10. Na cena da faxina, avance até `Ver cenário` e confira a comparação em `Ver antes` e `Ver depois`.
 - A página `qa/smoke/` testa o laboratório de café. O percurso completo da temporada começa em `episode-01/`.
 
 ## Atualizar

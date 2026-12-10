@@ -30,4 +30,32 @@
 <button id="closeActivities" data-close="activitiesDialog" type="button" class="primary">Voltar ao jogo</button>
 </div>
 </dialog>
-<dialog id="phoneDialog" class="phone-dialog" aria-labelledby="phoneTitle"><div class="phone-screen"><header class="phone-top"><h2 id="phoneTitle">Bateu!</h2><span>● App fictício</span></header><div class="phone-scroll" id="phoneScroll" tabindex="0" role="region" aria-label="Conversa e respostas"><div class="phone-profile"><span class="profile-avatar" aria-hidden="true"><span class="profile-initial">C</span><img src="../public/assets/characters/caio_portrait_neutral.webp" alt="" width="64" height="64" decoding="async" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span><div><strong>Caio, 31</strong><small>Bartender · café e conversa boa</small></div></div><p id="phoneStatus" role="status"></p><div id="phoneChat" class="phone-chat" role="log" aria-live="polite"></div><div id="phoneChoices" class="phone-choices"></div><button id="phoneReplay" hidden>Jogar de novo</button></div><footer class="phone-footer"><button data-close="phoneDialog" class="phone-exit" type="button">Voltar ao jogo</button></footer></div></dialog><dialog id="sceneDialog" aria-labelledby="sceneTitle"><div class="scene-chapter">NO CAPÍTULO DE HOJE</div><h2 id="sceneTitle"></h2><div class="dialogue-card"><div class="portrait-wrap"><img id="scenePortrait" alt="" hidden><span id="portraitFallback" aria-hidden="true"></span></div><div class="speech" aria-live="polite"><h3 id="sceneSpeaker"></h3><p id="sceneText"></p></div></div><p id="sceneCounter" class="hint"></p><div class="dialogue-actions"><button id="previousLine">Anterior</button><button id="skipScene">Pular</button><button id="openSceneActivity" type="button" hidden></button><button class="primary" id="closeScene">Continuar</button></div></dialog><dialog id="achievementDialog" aria-labelledby="achievementTitle" aria-describedby="achievementDetail"><div class="achievement-body"><img src="../public/assets/ui/star.png" alt="" class="achievement-star"><p class="achievement-kicker">CONQUISTA DESBLOQUEADA</p><h2 id="achievementTitle"></h2><p id="achievementDetail"></p><p id="achievementProgress" class="achievement-progress"></p><button class="primary" id="closeAchievement">Arrasou!</button></div></dialog><div id="fxLayer" aria-hidden="true"></div><script type="module" src="./app.mjs"></script></body></html>
+<dialog id="phoneDialog" class="phone-dialog" aria-labelledby="phoneTitle"><div class="phone-screen"><header class="phone-top"><h2 id="phoneTitle">Bateu!</h2><span>● App fictício</span></header><div class="phone-scroll" id="phoneScroll" tabindex="0" role="region" aria-label="Conversa e respostas"><div class="phone-profile"><span class="profile-avatar" aria-hidden="true"><span class="profile-initial">C</span><img src="../public/assets/characters/caio_portrait_neutral.webp" alt="" width="64" height="64" decoding="async" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span><div><strong>Caio, 31</strong><small>Bartender · café e conversa boa</small></div></div><p id="phoneStatus" role="status"></p><div id="phoneChat" class="phone-chat" role="log" aria-live="polite"></div><div id="phoneChoices" class="phone-choices"></div><button id="phoneReplay" hidden>Jogar de novo</button></div><footer class="phone-footer"><button data-close="phoneDialog" class="phone-exit" type="button">Voltar ao jogo</button></footer></div></dialog><dialog id="sceneDialog" aria-labelledby="sceneTitle">
+  <header class="scene-heading">
+    <p id="sceneLocation" class="scene-chapter"></p>
+    <h2 id="sceneTitle"></h2>
+    <p id="sceneCounter" class="hint"></p>
+  </header>
+  <div id="sceneVisual" class="scene-visual"></div>
+  <div class="dialogue-card" id="sceneDialogue">
+    <div class="portrait-wrap">
+      <img id="scenePortrait" alt="" hidden>
+      <span id="portraitFallback" aria-hidden="true"></span>
+    </div>
+    <div class="speech" aria-live="polite" aria-atomic="true">
+      <h3 id="sceneSpeaker"></h3><p id="sceneText"></p>
+    </div>
+  </div>
+  <section id="sceneShot" class="scene-shot" aria-labelledby="sceneShotTitle" hidden>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <h3 id="sceneShotTitle"></h3><p id="sceneShotCopy"></p>
+    </div>
+    <button id="compareScene" type="button" hidden>Ver antes</button>
+  </section>
+  <div class="dialogue-actions">
+    <button id="previousLine" type="button">Anterior</button>
+    <button id="skipScene" type="button">Pular cena</button>
+    <button id="openSceneActivity" type="button" hidden></button>
+    <button class="primary" id="closeScene" type="button">Continuar</button>
+  </div>
+</dialog><dialog id="achievementDialog" aria-labelledby="achievementTitle" aria-describedby="achievementDetail"><div class="achievement-body"><img src="../public/assets/ui/star.png" alt="" class="achievement-star"><p class="achievement-kicker">CONQUISTA DESBLOQUEADA</p><h2 id="achievementTitle"></h2><p id="achievementDetail"></p><p id="achievementProgress" class="achievement-progress"></p><button class="primary" id="closeAchievement">Arrasou!</button></div></dialog><div id="fxLayer" aria-hidden="true"></div><script type="module" src="./app.mjs"></script></body></html>
