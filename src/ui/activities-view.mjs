@@ -62,7 +62,7 @@ export function installActivities({getState, commit, renderProp}) {
   return heading;
  }
 
- async function finish(result, message) {
+ async function finish(result, message, cue = "reward") {
   const current = game;
   if (current.saving) return;
   current.saving = true;
@@ -81,7 +81,7 @@ export function installActivities({getState, commit, renderProp}) {
   summary.textContent = already ? 'Feito! Esta foi uma reprise.' : 'Atividade concluída e salva.';
   content.append(summary, action('Jogar de novo', () => start(current.activity)));
   heading.focus();
-  playCue('reward');
+  playCue(cue);
  }
 
  function renderSearch() {
@@ -102,11 +102,11 @@ export function installActivities({getState, commit, renderProp}) {
      return;
     }
     if (game.step === searchGoals.length - 1) {
-     await finish('found', goal.response);
+     await finish('found', goal.response, 'clue');
      return;
     }
     status.textContent = goal.response;
-    playCue('merge');
+    playCue('clue');
     game.step++;
     renderSearch();
     prompt().focus();

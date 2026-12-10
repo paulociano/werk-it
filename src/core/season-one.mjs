@@ -7,7 +7,12 @@ function scene(id, after, cost, title, lines) {
 }
 
 // Register reviewed B012 runtime paths here after technical and artistic QA.
-export const seasonArt = new Set();
+export const seasonArt = new Set(
+ ['drinks','wigs','toys','cruising'].flatMap(family=>[
+  'generators/gen_'+family+'.png',
+  ...Array.from({length:6},(_,index)=>'items/'+family+'/'+family+'_0'+(index+1)+'.png')
+ ])
+);
 export const seasonCatalog = {};
 export const seasonGenerators = {};
 const supplies = {

@@ -22,3 +22,7 @@ Allowlist atual: index.html, .nojekyll, prototype/, episode-01/, src/core/, src/
 ## Snapshot 0.11
 
 Inclua `public/assets/**/*.webp` no snapshot. A campanha usa esses arquivos para os fundos, as molduras e as versões compactas dos sprites. Preserve os PNGs de runtime para o fallback e as páginas de QA. A entrada continua em `index.html` e a campanha em `episode-01/`. O smoke legado cobre o laboratório de café. Para a campanha, valide a criação e importação dos saves pelo menu Bastidores, a sequência E03 → E04 e o final do E10.
+
+## BATCH 012
+
+Inclua `public/assets/audio/**/*.ogg` junto dos PNGs e WebPs. Confirme que a primeira interação inicia a trilha com o controle de música habilitado. Confira a troca de faixa no café e na boate, a pista no CSI Paetê e a vinheta na conclusão do E10. Os masters permanecem em `art-source/`.

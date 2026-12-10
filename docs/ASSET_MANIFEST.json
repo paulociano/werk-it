@@ -4399,8 +4399,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_01.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "8ff263649d56c74056e8b20833d4df6a35023b20",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.drinks.02",
@@ -4416,8 +4426,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_02.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "eace4a56b798f1aabfe17b472907528046f1b5e9",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.drinks.03",
@@ -4433,8 +4453,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_03.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "243bc811fdd3b0a3cdf35357de2388c140b54480",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.drinks.04",
@@ -4450,8 +4480,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_04.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "276ffe76995a03e788276b3598d4b89e8ba6a105",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.drinks.05",
@@ -4467,8 +4507,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_05.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "0ba24e3ce126d88f3869f9fea85a3e4bae105f7e",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.drinks.06",
@@ -4484,8 +4534,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/drinks/drinks_06.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "0faf06ba9c569252664c0a0b3a9dfef3e384b34b",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "gen.drinks",
@@ -4501,8 +4561,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/generators/gen_drinks.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "d4840320855efa6f8bea04b657dd7401d48a0e67",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.01",
@@ -4518,8 +4588,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_01.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "487b6415218c167b50d8d636a34b0c7454e42890",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.02",
@@ -4535,8 +4615,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_02.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "401f742b14a490490bcddd5cdc6a5ab4f51ff16e",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.03",
@@ -4552,8 +4642,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_03.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "a087c1f331af24531566660b58dcf07587c23f06",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.04",
@@ -4569,8 +4669,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_04.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "f26bd6e0b7c9f93064f7d6bab6492c66c3367570",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.05",
@@ -4586,8 +4696,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_05.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "970fe8cbdef344235a424737d47cf487d3a45b41",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.wigs.06",
@@ -4603,8 +4723,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/wigs/wigs_06.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "68ae4ecb5089fd6853fc7adbdd82015b2768d4d9",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "gen.wigs",
@@ -4620,8 +4750,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/generators/gen_wigs.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "5e721673239417ca793d7f219318138b1522aea0",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.01",
@@ -4637,8 +4777,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_01.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "905a4e33c841453a4e33379d6d30047171c8da75",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.02",
@@ -4654,8 +4804,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_02.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "4e8975a6f6dcd9a22dc16042d3ba89a91c2c196f",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.03",
@@ -4671,8 +4831,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_03.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "a43e333b33fd2de12d6cdecc707faedb631cf793",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.04",
@@ -4688,8 +4858,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_04.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "e508e64bfc35d5ba0b1a3569ab38820422f11fc8",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.05",
@@ -4705,8 +4885,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_05.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "fc9d085cd58de2e68dca64e29de1618801be387d",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.toys.06",
@@ -4722,8 +4912,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/toys/toys_06.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "50f0cac1bf3fd728eda0a1c24364d083d9cca970",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "gen.toys",
@@ -4739,8 +4939,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/generators/gen_toys.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "253eb485fe2eaa45bbb3d8fe0d58b30da32cfd65",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.01",
@@ -4756,8 +4966,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_01.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "7ebce05c683cf99fc4d152cd3033697f2ee09ef1",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.02",
@@ -4773,8 +4993,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_02.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "79b58957ecc762f8d0b9e1cf6bcc063b595602a9",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.03",
@@ -4790,8 +5020,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_03.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "89e957f3d41e2a255eb4ffd9cdb7dbcf249f4232",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.04",
@@ -4807,8 +5047,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_04.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "f11d1721c7b32dd11fcb5697954786eadb9152ae",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.05",
@@ -4824,8 +5074,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_05.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "8b8ac05995eeaa0a5865b50175c03685884a7535",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "item.cruising.06",
@@ -4841,8 +5101,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/items/cruising/cruising_06.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "8630ff7a63b1cf3f1b06bcf47fe451f9f8d140c8",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "gen.cruising",
@@ -4858,8 +5128,18 @@
         256
       ],
       "alphaRequired": true,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1254,
+        1254
+      ],
+      "actualAlpha": true,
+      "runtimeWebpPath": "public/assets/generators/gen_cruising.webp",
+      "runtimeMinTransparentMarginPx": 20,
+      "repositoryBlobSha": "aad5eef0fbdafc54a0351a8e26736776fc1a7a6e",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "env.cafe_jasmim_wide",
@@ -4871,8 +5151,20 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "runtimeDimensions": [
+        1536,
+        1024
+      ],
+      "repositoryBlobSha": "8cef01e07555addc9ab20ec736331f6000dff8fb",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "env.club_bar_c1_wide",
@@ -4884,8 +5176,20 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "runtimeDimensions": [
+        1536,
+        1024
+      ],
+      "repositoryBlobSha": "78749f16da966c2b88d619c5ae894bbb00cafeb6",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "env.club_dressing_search_wide",
@@ -4897,8 +5201,20 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "runtimeDimensions": [
+        1536,
+        1024
+      ],
+      "repositoryBlobSha": "f03dd7c65eda68bfe755db8c995d622663b71317",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
     },
     {
       "id": "env.club_stage_c3_wide",
@@ -4910,8 +5226,116 @@
         1024
       ],
       "alphaRequired": false,
-      "status": "planned",
-      "repositoryBinaryPresent": false
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "actualDimensions": [
+        1536,
+        1024
+      ],
+      "actualAlpha": false,
+      "runtimeDimensions": [
+        1536,
+        1024
+      ],
+      "repositoryBlobSha": "165f33386ca72f290e23f3069f968c087ed72979",
+      "provenance": "Upload de 6ddc518 e seus commits de origem na main. Master preservado byte a byte.",
+      "reviewNotes": "Arte conferida visualmente em folha de contato. Conversão e integração de runtime."
+    },
+    {
+      "id": "audio.apartment_cafe_loop",
+      "promptId": "B012-A1",
+      "masterPath": "art-source/masters/audio/apartment_cafe_loop_master_v01.mp3",
+      "runtimePath": "public/assets/audio/music/apartment_cafe_loop.ogg",
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "repositoryBlobSha": "375201f5e66586443e32343e8aee82879c545f41",
+      "sourceAudio": {
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "durationSeconds": 62.276
+      },
+      "runtimeAudio": {
+        "codec": "opus",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "durationSeconds": 48.007
+      },
+      "loop": true,
+      "provenance": "Upload na main. Arquivo de origem preservado byte a byte.",
+      "reviewNotes": "Recorte de 48 s a partir de 5.4 s e transição circular de 12 ms. Ajuste de ganho de -6.0 dB."
+    },
+    {
+      "id": "audio.ultimo_salto_loop",
+      "promptId": "B012-A2",
+      "masterPath": "art-source/masters/audio/ultimo_salto_loop_master_v01.mp3",
+      "runtimePath": "public/assets/audio/music/ultimo_salto_loop.ogg",
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "repositoryBlobSha": "cfcc686044714a0a06b7a02a62e13482d9606395",
+      "sourceAudio": {
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "durationSeconds": 67.788
+      },
+      "runtimeAudio": {
+        "codec": "opus",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "durationSeconds": 48.007
+      },
+      "loop": true,
+      "provenance": "Upload na main. Arquivo de origem preservado byte a byte.",
+      "reviewNotes": "Recorte de 48 s a partir de 9.273 s e transição circular de 12 ms. Ajuste de ganho de -6.0 dB."
+    },
+    {
+      "id": "audio.reopening_sting",
+      "promptId": "B012-A3",
+      "masterPath": "art-source/masters/audio/reopening_sting_master_v01.wav",
+      "runtimePath": "public/assets/audio/sfx/reopening_sting.ogg",
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "repositoryBlobSha": "2a3bffde86d39b264fb9d62021cf580dbe4e7a07",
+      "sourceAudio": {
+        "codec": "pcm_s16le",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "durationSeconds": 6.56
+      },
+      "runtimeAudio": {
+        "codec": "opus",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "durationSeconds": 6.566
+      },
+      "loop": false,
+      "provenance": "Upload na main. Arquivo de origem preservado byte a byte.",
+      "reviewNotes": "Ajuste de ganho de -1.0 dB."
+    },
+    {
+      "id": "audio.clue_found",
+      "promptId": "B012-A4",
+      "masterPath": "art-source/masters/audio/clue_found_master_v01.wav",
+      "runtimePath": "public/assets/audio/sfx/clue_found.ogg",
+      "status": "exported",
+      "repositoryBinaryPresent": true,
+      "repositoryBlobSha": "7a7b055061b1e439326c2efcceda588018295d74",
+      "sourceAudio": {
+        "codec": "pcm_s16le",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "durationSeconds": 0.486
+      },
+      "runtimeAudio": {
+        "codec": "opus",
+        "sampleRateHz": 48000,
+        "channels": 1,
+        "durationSeconds": 0.493
+      },
+      "loop": false,
+      "provenance": "Upload na main. Arquivo de origem preservado byte a byte.",
+      "reviewNotes": "Conversão estéreo para mono."
     }
   ],
   "lastUploadAudit": {
@@ -5088,6 +5512,10 @@
     "prompts": "prompts/BATCH_012.md",
     "scope": "Bar, Perucas, Sex Toys and Cruising merge chains and generators, 4 campaign environments, optional original audio",
     "plannedVisualAssets": 32,
-    "artisticApproval": "pending"
+    "artisticApproval": "pending",
+    "sourceCommit": "6ddc518fb14ef84ac1179c9d8602ae0be2c86230",
+    "exportedVisualAssets": 32,
+    "exportedAudioAssets": 4,
+    "visualReview": "Rendering and fit checked in a contact sheet. Runtime exports normalized without changing masters."
   }
 }

@@ -1,4 +1,4 @@
-import {audioPrefs, setAudio, unlockAudio, playCue} from '../src/ui/game-audio.mjs';
+import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
 import {milestones, newMilestone, latestMilestone} from '../src/ui/achievements.mjs';
 import {effectFor, playEffect, animateLine} from '../src/ui/game-fx.mjs';
@@ -175,6 +175,7 @@ function renderStage() {
   ? (state.unlockedScenes.includes('s01e02.caio') ? 'club-dressing' :
    state.unlockedScenes.includes('s01e02.fashion') ? 'club-stage' : 'club-entry')
   : episode.location;
+ setLocationMusic(stage.dataset.location);
 }
 
 function renderOrder() {
@@ -444,7 +445,7 @@ function showAchievement(id,{celebrate=false,origin=document.activeElement}={}) 
   'EPISÓDIO ' + String(data.chapter).padStart(2,'0') + ' CONCLUÍDO');
  by('achievementDialog').showModal();
  by('closeAchievement').focus();
- if (celebrate) playCue('reward');
+ if (celebrate) playCue(data.chapter === 10 ? 'reopening' : 'reward');
  return true;
 }
 
@@ -587,6 +588,15 @@ for (const button of document.querySelectorAll('[data-close]')) button.onclick =
 const prefs = audioPrefs();
 by('sfxToggle').checked = prefs.enabled;
 by('sfxVolume').value = String(Math.round(prefs.volume * 100));
+const music = musicPrefs();
+by('musicToggle').checked = music.enabled;
+by('musicVolume').value = String(Math.round(music.volume * 100));
+function updateMusic() {
+ setMusic(by('musicToggle').checked,Number(by('musicVolume').value) / 100);
+ unlockAudio();
+}
+by('musicToggle').onchange = updateMusic;
+by('musicVolume').oninput = updateMusic;
 function updateAudio() {
  setAudio(by('sfxToggle').checked,Number(by('sfxVolume').value) / 100);
  unlockAudio();
@@ -599,6 +609,8 @@ by('testSound').onclick = async () => {
 };
 document.addEventListener('pointerdown',unlockAudio,{passive:true});
 document.addEventListener('keydown',unlockAudio);
+document.addEventListener('click',unlockAudio);
+document.addEventListener('visibilitychange',syncAudioVisibility);
 installPhone({getState:() => state, commit:apply});
 const activityView = installActivities({getState:() => state, commit:apply, renderProp:(family,level) => visual(r.catalog[family][level - 1])});
 installDrag({getState:() => state, commit:apply, onCancel:() => {

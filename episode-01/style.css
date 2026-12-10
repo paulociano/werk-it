@@ -195,13 +195,12 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  white-space: nowrap;
 }
 .stage { height: auto; min-height: clamp(118px, 22vw, 164px); }
-.stage.club[data-location="bar"]:after,
-.stage.club[data-location="reopening"]:after {
- background-image: url('../public/assets/environments/club_stage_c0_wide.webp'), linear-gradient(135deg,#3b2049,#176c74);
- background-position: center 67%,center;
+.stage.club[data-location="bar"]:after {
+ background-image: url('../public/assets/environments/club_bar_c1_wide.webp'), linear-gradient(135deg,#3b2049,#176c74);
+ background-position: center 59%,center;
 }
 .stage.club[data-location="cafe"]:after {
- background-image: url('../public/assets/environments/apartment_a1_wide.webp'), linear-gradient(135deg,#3b2049,#176c74);
+ background-image: url('../public/assets/environments/cafe_jasmim_wide.webp'), linear-gradient(135deg,#3b2049,#176c74);
  background-position: left 54%,center;
 }
 .stage-copy { max-width: 78%; padding: 12px 15px; }
@@ -250,8 +249,8 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  font-size: 11px;
  line-height: 1.1;
 }
-.shelf-generator img { width: 32px; height: 32px; object-fit: contain; }
-.shelf-generator:before { content: '+'; font-size: 15px; font-weight: 900; }
+.shelf-generator img { width: clamp(20px,6.5vw,32px); aspect-ratio: 1; flex: none; object-fit: contain; }
+.shelf-generator:not(:has(img)):before { content: '+'; font-size: 15px; font-weight: 900; }
 [data-family="drinks"] { --family-tint: #f8d478; --family-ink: #704011; }
 [data-family="wigs"] { --family-tint: #f6b2d6; --family-ink: #742045; }
 [data-family="toys"] { --family-tint: #ffc1b5; --family-ink: #762344; }
@@ -312,7 +311,7 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  overflow: hidden;
  border: 2px solid #6d4050;
  border-radius: 10px;
- background: linear-gradient(0deg,#3b204999,transparent 95%),url('../public/assets/environments/club_dressing_c0_wide.webp') center/cover;
+ background: linear-gradient(0deg,#3b204999,transparent 95%),url('../public/assets/environments/club_dressing_search_wide.webp') center/cover;
 }
 #activityContent .search-prop {
  position: absolute;
@@ -363,5 +362,5 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  grid-row: 2;
 }
 .stage.club[data-location="reopening"]:after {
- background-image: linear-gradient(135deg,transparent 45%,#f5c45b3b),url('../public/assets/environments/club_stage_c0_wide.webp');
+ background-image: linear-gradient(135deg,transparent 45%,#f5c45b3b),url('../public/assets/environments/club_stage_c3_wide.webp');
 }

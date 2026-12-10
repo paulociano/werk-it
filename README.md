@@ -102,7 +102,7 @@ Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 
 
 O save local importa versões 1–5. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
 
-**Arte da temporada** · O [BATCH 012](prompts/BATCH_012.md) traz prompts por arquivo, referências e critérios de exportação. As quatro famílias novas usam marcadores provisórios. Café, bar, camarim da busca e reabertura usam referências de cenário existentes até o lote ser aprovado.
+**Arte e áudio da temporada** · Os 28 sprites e os quatro cenários do [BATCH 012](prompts/BATCH_012.md) estão integrados. O [manifesto](docs/ASSET_MANIFEST.json) registra os masters e exports. Duas trilhas acompanham os locais da campanha. A vinheta toca na reabertura e o efeito de pista é usado no CSI Paetê. O menu Bastidores permite ajustar música e efeitos separadamente.
 
 **Rodar localmente** · Na raiz, execute `python3 -m http.server 3000` e abra `http://localhost:3000/`. Os testes de regras rodam com `node --test tests/*.test.mjs`.
 

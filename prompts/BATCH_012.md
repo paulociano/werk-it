@@ -341,6 +341,19 @@ Compose an original 5–7 second theatrical club reopening sting for Werk It! Us
 Create an original 300–450 ms game sound for finding a clue in Werk It! Start with a dry gold-clasp click and follow it with two rising toy-vibraphone notes. Use a clean mono transient, quick decay and a lower pitch than a currency reward. No voice, ambience or long reverb. Deliver a 48 kHz mono WAV master.
 ```
 
+## Arquivos recebidos e integrados
+
+Os 28 sprites chegaram em PNG RGBA 1254×1254. Os exports preservam a proporção em um canvas transparente de 256×256, com margem mínima de 20 px. Os quatro cenários foram exportados em WebP 1536×1024. O manifesto registra caminhos, dimensões e blobs dos arquivos recebidos.
+
+| ID | Arquivo de origem em `art-source/masters/audio/` | Arquivo de jogo em `public/assets/audio/` |
+|---|---|---|
+| B012-A1 | `apartment_cafe_loop_master_v01.mp3` | `music/apartment_cafe_loop.ogg` |
+| B012-A2 | `ultimo_salto_loop_master_v01.mp3` | `music/ultimo_salto_loop.ogg` |
+| B012-A3 | `reopening_sting_master_v01.wav` | `sfx/reopening_sting.ogg` |
+| B012-A4 | `clue_found_master_v01.wav` | `sfx/clue_found.ogg` |
+
+Os dois arquivos MP3 de origem foram preservados. Os exports em Ogg Opus a 48 kHz incluem duas trilhas de 48 segundos, a vinheta estéreo e o efeito de pista em mono.
+
 ## Conferência antes da integração
 
 1. Itens e geradores. Confirme transparência real, nenhuma borda cortada, eixo consistente, interior opaco e silhueta reconhecível a 48 e 64 px. Exporte PNG RGBA 256×256 e uma cópia WebP com alfa. Registre o PNG aprovado em `seasonArt` de [season-one.mjs](../src/core/season-one.mjs) para trocar o marcador no jogo.
