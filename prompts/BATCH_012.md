@@ -122,118 +122,150 @@ Use an orthographic front-right three-quarter view from slightly above. Center t
 
 ## Sex Toys · E07
 
+A arte desta família usa embalagens fechadas, uma joia, um gancho de ventosa e uma vitrine de presentes. O nome de cada item aparece na interface do jogo.
+
 ### B012-15 · `items/toys/toys_01.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a pocket bullet vibrator as a squat rounded capsule with a thick coral silicone shell, one plum circular button and two broad highlights. Add a cap seam and a tiny heart-shaped charge indicator. Keep it recognizably a playful adult novelty product with a purely geometric silhouette.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a sealed coral capsule-shaped gift tin with a flat base, a thick lid seam and a tiny gold lightning emblem. Make the tin squat and broad, with a lilac edge and a toy-like enamel finish.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-16 · `items/toys/toys_02.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a jewel-topped butt plug as a smooth lilac teardrop with a very wide heart-shaped flared base. Set one oversized faceted raspberry jewel into the visible face of the base. Use abstract geometric contours and broad candy-gloss accents.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a raspberry heart-shaped costume brooch displayed on a squat lilac velvet cushion. Give the brooch a large faceted jewel and a thick scalloped gold rim. Tilt the cushion so its silhouette reads clearly.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-17 · `items/toys/toys_03.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a wand massager with a huge rounded coral head on a short curved lilac handle. Add a chunky teal control button, a broad soft highlight and a tiny raised star molded into the end cap. Use a bold lollipop-like silhouette with unmistakable controls.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a sealed rectangular lilac gift box with rounded corners, a wide coral ribbon and an oversized gold star charm. Give the box a long silhouette and a thick folded lid with a teal edge.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-18 · `items/toys/toys_04.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a silicone suction toy with a squat rounded coral body on an exaggerated wide teal suction cup. Use stylized stacked curves, a thick scalloped rim and one big glossy highlight. Keep the form abstract and playful.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a novelty teal bathroom suction hook with a broad round rubber base and a short coral J-shaped hook. Give the base a scalloped rim and the hook a single large glossy highlight.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-19 · `items/toys/toys_05.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate an open heart-shaped case holding exactly two novelty toys, a coral capsule vibrator and a short lilac wand massager. Use a thick purple zipper, graphic peach padding and a single gold pull tab. Let the case and its two large compartments define the silhouette.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate an open heart-shaped gift case with a chunky purple zipper and peach padding. Inside it, place two closed geometric gift cartons, one coral with a gold star and one lilac with a mint lightning icon.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-20 · `items/toys/toys_06.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a compact adult boutique counter display with a chunky plum pedestal, coral arch and three simplified geometric products, a capsule vibrator, a short wand and a jewel-topped plug on a wide flared base. Use saturated silicone colors and make the counter display read as one merge object.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a compact novelty gift-shop display with a plum pedestal and a broad coral arch. Display three sealed geometric packages, a round tin, a tall rectangular box and a heart-shaped box, with simple star, bolt and heart icons.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-21 · `generators/gen_toys.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate an open rounded retro adult boutique carry case with a broad coral shell, oversize lilac handle and heavy gold clasps. Show one spare capsule vibrator and a compact padded compartment. Keep the shell dominant and use broad two-tone silicone accents.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a closed retro coral carry case. Use a chunky lilac handle, two oversized gold latches, rounded corners and one raised gold lightning emblem on the front. Make its broad rectangular shell the main silhouette.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ## Cruising · E05 em diante
 
+A arte desta família usa acessórios de festa, sinalização, um mapa fictício e um passe de entrada.
+
 ### B012-22 · `items/cruising/cruising_01.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a folded magenta pocket handkerchief with an oversize knot, a thick lilac stitched edge and two large simplified folds. Give it the theatrical silhouette of a queer nightlife accessory.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a folded magenta pocket square with a chunky lilac stitched edge and two broad triangular folds. Use graphic satin highlights and a tiny mint star stitched into one corner.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-23 · `items/cruising/cruising_02.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a chunky translucent cobalt club wristband open at an angle, with one very large glowing mint heart charm and a clearly visible clasp. Use bold graphic glow inside the charm, with broad colored highlights elsewhere.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a cobalt festival wristband with a large mint heart charm and a visible clasp. Open the bracelet into a tilted oval. Keep the glow inside the charm with broad graphic highlights on the band.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-24 · `items/cruising/cruising_03.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a folded fictional queer nightlife pocket map with thick plum paper, broad mint routes, one large heart pin, a disco-ball pictogram and a square symbol for the club entrance. Curl up one corner. Keep the diagram abstract and text-free.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a folded pocket map of a fictional arts district. Use thick plum paper, bold mint paths, a gold stage pictogram, a coral coffee-cup pictogram and a single heart-shaped meeting pin. Curl one corner and use symbols only.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-25 · `items/cruising/cruising_04.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate one wide plum after-party invitation card inside a translucent cobalt sleeve. Show a large mint speech-bubble pictogram, an oversized coral heart seal and a round corner tab. Keep all graphics free of lettering.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a plum dance-party guest pass in a translucent cobalt sleeve. Feature a large mint speech-bubble pictogram, a coral heart seal and a round corner tab. Use flat graphic shapes for the pass design.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-26 · `items/cruising/cruising_05.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate an open cobalt late-night pouch with a wide theater fan, one neon club bracelet and a folded abstract pocket map. Use an oversize mint zipper and broad fabric folds. Make the pouch and its three visible props read together as a single item.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate an open cobalt evening-event pouch holding a folded theater fan, a mint festival bracelet and a folded pocket map. Give the pouch an oversized mint zipper and broad fabric folds. Keep the pieces close together so the bundle reads as one game icon.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-27 · `items/cruising/cruising_06.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate an upright after-party meeting-point marker with a thick cobalt base, a large mint speech bubble and a translucent raspberry heart above it. Add one compact disco-ball ornament and two broad light accents. Keep it readable as one pocket-sized game object.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a freestanding tabletop event sign with a thick cobalt base, a large mint speech bubble and a translucent raspberry heart above it. Add one small disco-ball ornament and two broad highlights.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 ### B012-28 · `generators/gen_cruising.png`
 
 ```text
-Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Illustrate a compact queer nightclub cruising accessory counter with a rounded cobalt body, curved mint trim, a little bowl of club bracelets and one folded magenta handkerchief. Add a thick heart-shaped gold handle. Use a broad, low silhouette for a stationary generator.
-Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
+Create a stylized Camp Pop 2.5D cartoon game sprite. Use chunky sculpted 3D forms, bold graphic colors, rounded bevels, broad illustrated highlights and soft plum shadows. Light from the upper left.
+
+Illustrate a compact festival merchandise counter with a rounded cobalt front and curved mint trim. Put a little bowl of festival wristbands and a folded magenta pocket square on top. Add one gold heart emblem to the counter front.
+
+Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette on a 1024×1024 transparent RGBA canvas. Keep it readable at 48 px. Exclude photorealism, people, lettering, logos, backgrounds and cast shadows.
 ```
 
 Os caminhos acima são relativos a `public/assets/`. Guarde os masters nos mesmos subdiretórios de `art-source/masters/`, com o sufixo `_master_v01.png`.
