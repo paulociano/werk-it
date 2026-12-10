@@ -96,14 +96,14 @@ Davi casual v04 normalizado e integrado como preview; três looks com seis expre
 ## 0.10 — Episódio 03 e BATCH 011
 [Contrato e QA](docs/E03_010.md). Três novos pedidos, duas cenas, Bia e Bruno em diálogo, nova conquista e migração v1–v3 para v4. Retratos de runtime são previews normalizados; revisão humana e playtest em navegador pendentes. Objetos escondidos permanece no roadmap.
 
-## 0.11 — Primeira temporada jogável
+## 0.12 — Primeira temporada jogável
 
-Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Tecnologia e Palco chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v5 e as atividades podem ser rejogadas.
+Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v6 e as atividades podem ser rejogadas.
 
-O save local importa versões 1–4. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
+O save local importa versões 1–5. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
 
 **Arte da temporada** · O [BATCH 012](prompts/BATCH_012.md) traz prompts por arquivo, referências e critérios de exportação. As quatro famílias novas usam marcadores provisórios. Café, bar, camarim da busca e reabertura usam referências de cenário existentes até o lote ser aprovado.
 
 **Rodar localmente** · Na raiz, execute `python3 -m http.server 3000` e abra `http://localhost:3000/`. Os testes de regras rodam com `node --test tests/*.test.mjs`.
 
-**QA** · Rota completa em Chromium, toque emulado a 360×800, teclado, save v4 importado, reload e reprises. Inspeção de largura também a 390×844 e 1024×768. Medição local com Chromium a 1280×900, a partir da tela inicial, registrou ~21,6 MB → ~1,2 MB de imagens na primeira tela de jogo. Playtest humano de ritmo e aprovação artística do BATCH 012 pendentes.
+**QA** · Rota completa em Chromium, toque emulado a 360×800, teclado, saves v4 e v5 importados, reload e reprises. Inspeção de largura também a 390×844 e 1024×768. Medição local com Chromium a 1280×900, a partir da tela inicial, registrou ~21,6 MB → ~1,2 MB de imagens na primeira tela de jogo. Playtest humano de ritmo e aprovação artística do BATCH 012 pendentes.

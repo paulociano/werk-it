@@ -1,12 +1,12 @@
+import {seasonGenerators} from '../core/season-one.mjs';
+
 const families = {
  coffee:{name:'Café', code:'C'}, cleaning:{name:'Limpeza', code:'L'},
- beauty:{name:'Beleza', code:'B'}, fashion:{name:'Moda', code:'M'},
- drinks:{name:'Bar', code:'BAR'}, wigs:{name:'Perucas', code:'PER'},
- tech:{name:'Tecnologia', code:'TEC'}, stage:{name:'Palco', code:'PAL'}
+ beauty:{name:'Beleza', code:'B'}, fashion:{name:'Moda', code:'M'}
 };
 
-export const familyName = family => families[family].name;
-export const familyCode = family => families[family].code;
+export const familyName = family => families[family]?.name ?? seasonGenerators[family].familyName;
+export const familyCode = family => families[family]?.code ?? seasonGenerators[family].abbreviation;
 
 function contents(value, index, zone, rules, visual) {
  let label = (zone === 'board' ? 'Célula ' : 'Bolsa ') + (index + 1) + ': ';

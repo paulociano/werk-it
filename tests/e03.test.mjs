@@ -9,6 +9,6 @@ for(let i=0;i<300;i++){const h=nextHint(s,r);if(s.unlockedScenes.includes('s01e0
 check(old&&r.nextOrder(old).id==='o11','E03 unlocked only after E02');
 check(s.completed.length===13&&s.unlockedScenes.length===8&&s.stars===0,'E03 complete');
 check(r.nextOrder(s)?.id==='o14'&&!r.pendingScene(s),'next episode without duplicate scene');
-check(JSON.stringify(decode(encode(s)))===JSON.stringify(s),'v5 roundtrip');
+check(JSON.stringify(decode(encode(s)))===JSON.stringify(s),'current save roundtrip');
 check(!decode({saveVersion:3,catalogVersion:'campaign-0.8',contentVersion:'campaign-0.8',state:s}),'reject E03 in legacy envelope');
 for(const scene of e03Scenes)for(const line of dialogue(scene)){check(portraitCandidates(line).length>0,'portrait '+line.id);}

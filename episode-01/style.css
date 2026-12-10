@@ -254,8 +254,8 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 .shelf-generator:before { content: '+'; font-size: 15px; font-weight: 900; }
 [data-family="drinks"] { --family-tint: #f8d478; --family-ink: #704011; }
 [data-family="wigs"] { --family-tint: #f6b2d6; --family-ink: #742045; }
-[data-family="tech"] { --family-tint: #abdde2; --family-ink: #174d59; }
-[data-family="stage"] { --family-tint: #dad0f6; --family-ink: #49347a; }
+[data-family="toys"] { --family-tint: #ffc1b5; --family-ink: #762344; }
+[data-family="cruising"] { --family-tint: #bdc9f8; --family-ink: #253874; }
 .item-preview {
  display: grid;
  place-content: center;

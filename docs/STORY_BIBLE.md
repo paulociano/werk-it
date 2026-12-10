@@ -36,12 +36,12 @@ Ato 1 E01–E03: mudança, convite, risco de fechamento e decisão de ajudar. At
 | s01e02 | O último salto | passeio → compromisso com reforma | beleza, figurino; Bateu! | figurino sumiu |
 | s01e03 | A santa do camarim | acusação → pista legítima sobre sumiço | figurino, limpeza; objetos escondidos | Bruno é contato do fornecedor |
 | s01e04 | Dois dates e um boleto | expectativa → limites mais claros | café, moda; Date Night | pedido urgente do bar |
-| s01e05 | Bar aberto, juízo fechado | equipe tensa → cooperação | bebidas, palco; Bar Disaster | vazamento ameaça palco |
+| s01e05 | Bar aberto, juízo fechado | equipe tensa → cooperação | bebidas, limpeza e pulseiras de cruising; Bar Disaster | vazamento ameaça palco |
 | s01e06 | A peruca tem advogado | briga artística → acordo de crédito | perucas, maquiagem; Serve the Look | concorrente anuncia evento rival |
-| s01e07 | O print não perdoa | boato → verdade parcial | tecnologia, café; Group Chat Chaos | orçamento real aparece |
-| s01e08 | Ensaio geral do apocalipse | confiança → revés e risco de fechar | palco, figurino; Lip Sync Battle | Davi precisa pedir ajuda |
-| s01e09 | A comunidade faz barulho | isolamento → mutirão | decoração, palco; preparação do show | abertura com surpresa técnica |
-| s01e10 | A noite é nossa | medo → realização coletiva | pedidos finais; show com alternativa acessível | proposta de festival |
+| s01e07 | O print não perdoa | boato → verdade parcial | sex toys para a rifa e café; Group Chat Chaos | orçamento real aparece |
+| s01e08 | Ensaio geral do apocalipse | confiança → revés e risco de fechar | cruising, sex toys e figurino; Lip Sync Battle | Davi precisa pedir ajuda |
+| s01e09 | A comunidade faz barulho | isolamento → mutirão | limpeza, cruising, bebidas e sex toys para a rifa; preparação do show | abertura com surpresa técnica |
+| s01e10 | A noite é nossa | medo → realização coletiva | beleza, figurino, bebidas e mapa do after; show com alternativa acessível | proposta de festival |
 ### S2 — A cidade é uma passarela (proposta)
 10 episódios: convite ao festival; disputa de conceito; ateliê; crise de imagem; primeira apresentação; ex retorna com oportunidade; rivalidade; chuva e plano B; desfile comunitário; festival concluído. Arco: sucesso versus autenticidade, expansão de mapa e carreira, escolhas de parceria.
 ### S3 — Quem mandou virar referência? (proposta)

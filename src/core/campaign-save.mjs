@@ -3,8 +3,8 @@ import {decode as decodeLegacy} from './save.mjs';
 import {activateGenerators} from './e02-content.mjs';
 import {validBateu,reward} from './bateu.mjs';
 import {validActivities} from './activities.mjs';
-export const VERSION=5;
-const contentVersion='campaign-0.11';
+export const VERSION=6;
+const contentVersion='campaign-0.12';
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).every((v,i)=>v===a[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -27,7 +27,25 @@ export function validState(s){
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
  return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');return {saveVersion:VERSION,catalogVersion:'campaign-0.11',contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');return {saveVersion:VERSION,catalogVersion:contentVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+const v5Families = {tech:'toys', stage:'cruising'};
+
+function migrateV5(state){
+ if(!Array.isArray(state?.board)||!Array.isArray(state.inventory)||!Array.isArray(state.discovered))return null;
+ function rename(item){
+  return item?.kind==='item'&&Object.hasOwn(v5Families,item.family) ? {...item,family:v5Families[item.family]} : item;
+ }
+ const newFamilies=Object.values(v5Families);
+ if([...state.board,...state.inventory].some(item=>newFamilies.includes(item?.family))
+  ||state.discovered.some(id=>typeof id==='string'&&newFamilies.some(family=>id.startsWith('item.'+family+'.'))))return null;
+ return {
+  ...state,
+  board:state.board.map(rename),
+  inventory:state.inventory.map(rename),
+  discovered:state.discovered.map(id=>typeof id==='string' ? id.replace(/^item\.(tech|stage)\./,(_,family)=>'item.'+v5Families[family]+'.') : id)
+ };
+}
+
 export function decode(v){
  if(v?.saveVersion===1){
   const old=decodeLegacy(v);
@@ -35,8 +53,12 @@ export function decode(v){
   const next=activateGenerators(old);
   return validState(next)?next:null;
  }
- if(v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.11'&&v.contentVersion===contentVersion){
+ if(v?.saveVersion===VERSION&&v.catalogVersion===contentVersion&&v.contentVersion===contentVersion){
   return validState(v.state)?encode(v.state).state:null;
+ }
+ if(v?.saveVersion===5&&v.catalogVersion==='campaign-0.11'&&v.contentVersion==='campaign-0.11'){
+  const migrated=migrateV5(v.state);
+  return validState(migrated)?encode(migrated).state:null;
  }
  const version={
   2:{catalog:'campaign-0.6',content:'campaign-0.6',orders:10,scenes:6},

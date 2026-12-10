@@ -15,3 +15,24 @@ for(const o of r.orders){for(const q of o.requirements)s=create(s,q.family,q.lev
 }
 check(JSON.stringify(decode(encode(s)))===JSON.stringify(s),'save roundtrip '+o.id);}
 check(s.completed.length===27&&s.unlockedScenes.length===22&&s.stars===0&&s.coins===682&&s.energy===2,'complete route rewards and energy');check(!r.nextOrder(s)&&!r.pendingScene(s),'campaign complete');
+
+// The old families can be present in the bag, board and discovery history at once.
+let current = act(s,{type:'spawn',family:'toys'});
+let from = current.board.findIndex(item=>item?.kind==='item'&&item.family==='toys');
+current = act(current,{type:'store',from,slot:2});
+current = act(current,{type:'spawn',family:'cruising'});
+const oldFamily = {toys:'tech',cruising:'stage'};
+const toV5Item = item => oldFamily[item?.family] ? {...item,family:oldFamily[item.family]} : item;
+const v5 = {
+ saveVersion:5,catalogVersion:'campaign-0.11',contentVersion:'campaign-0.11',
+ state:{
+  ...current,
+  inventory:current.inventory.map(toV5Item),
+  board:current.board.map(toV5Item),
+  discovered:current.discovered.map(id=>id.replace(/^item\.(toys|cruising)\./,(_,family)=>'item.'+oldFamily[family]+'.'))
+ }
+};
+check(JSON.stringify(decode(v5))===JSON.stringify(current),'v5 family migration preserves slots, IDs, levels, discoveries and progress');
+check(encode(decode(v5)).saveVersion===6,'migrated save exports as v6');
+check(!decode({...v5,state:current}),'v5 rejects new-family payloads');
+check(!decode({...encode(current),state:v5.state}),'v6 rejects old-family payloads');

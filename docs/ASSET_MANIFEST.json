@@ -4624,10 +4624,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.01",
+      "id": "item.toys.01",
       "promptId": "B012-15",
-      "masterPath": "art-source/masters/items/tech/tech_01_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_01.png",
+      "masterPath": "art-source/masters/items/toys/toys_01_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_01.png",
       "targetDimensions": [
         1024,
         1024
@@ -4641,10 +4641,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.02",
+      "id": "item.toys.02",
       "promptId": "B012-16",
-      "masterPath": "art-source/masters/items/tech/tech_02_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_02.png",
+      "masterPath": "art-source/masters/items/toys/toys_02_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_02.png",
       "targetDimensions": [
         1024,
         1024
@@ -4658,10 +4658,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.03",
+      "id": "item.toys.03",
       "promptId": "B012-17",
-      "masterPath": "art-source/masters/items/tech/tech_03_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_03.png",
+      "masterPath": "art-source/masters/items/toys/toys_03_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_03.png",
       "targetDimensions": [
         1024,
         1024
@@ -4675,10 +4675,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.04",
+      "id": "item.toys.04",
       "promptId": "B012-18",
-      "masterPath": "art-source/masters/items/tech/tech_04_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_04.png",
+      "masterPath": "art-source/masters/items/toys/toys_04_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_04.png",
       "targetDimensions": [
         1024,
         1024
@@ -4692,10 +4692,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.05",
+      "id": "item.toys.05",
       "promptId": "B012-19",
-      "masterPath": "art-source/masters/items/tech/tech_05_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_05.png",
+      "masterPath": "art-source/masters/items/toys/toys_05_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_05.png",
       "targetDimensions": [
         1024,
         1024
@@ -4709,10 +4709,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.tech.06",
+      "id": "item.toys.06",
       "promptId": "B012-20",
-      "masterPath": "art-source/masters/items/tech/tech_06_master_v01.png",
-      "runtimePath": "public/assets/items/tech/tech_06.png",
+      "masterPath": "art-source/masters/items/toys/toys_06_master_v01.png",
+      "runtimePath": "public/assets/items/toys/toys_06.png",
       "targetDimensions": [
         1024,
         1024
@@ -4726,10 +4726,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "gen.tech",
+      "id": "gen.toys",
       "promptId": "B012-21",
-      "masterPath": "art-source/masters/generators/gen_tech_master_v01.png",
-      "runtimePath": "public/assets/generators/gen_tech.png",
+      "masterPath": "art-source/masters/generators/gen_toys_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_toys.png",
       "targetDimensions": [
         1024,
         1024
@@ -4743,10 +4743,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.01",
+      "id": "item.cruising.01",
       "promptId": "B012-22",
-      "masterPath": "art-source/masters/items/stage/stage_01_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_01.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_01_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_01.png",
       "targetDimensions": [
         1024,
         1024
@@ -4760,10 +4760,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.02",
+      "id": "item.cruising.02",
       "promptId": "B012-23",
-      "masterPath": "art-source/masters/items/stage/stage_02_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_02.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_02_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_02.png",
       "targetDimensions": [
         1024,
         1024
@@ -4777,10 +4777,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.03",
+      "id": "item.cruising.03",
       "promptId": "B012-24",
-      "masterPath": "art-source/masters/items/stage/stage_03_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_03.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_03_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_03.png",
       "targetDimensions": [
         1024,
         1024
@@ -4794,10 +4794,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.04",
+      "id": "item.cruising.04",
       "promptId": "B012-25",
-      "masterPath": "art-source/masters/items/stage/stage_04_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_04.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_04_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_04.png",
       "targetDimensions": [
         1024,
         1024
@@ -4811,10 +4811,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.05",
+      "id": "item.cruising.05",
       "promptId": "B012-26",
-      "masterPath": "art-source/masters/items/stage/stage_05_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_05.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_05_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_05.png",
       "targetDimensions": [
         1024,
         1024
@@ -4828,10 +4828,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "item.stage.06",
+      "id": "item.cruising.06",
       "promptId": "B012-27",
-      "masterPath": "art-source/masters/items/stage/stage_06_master_v01.png",
-      "runtimePath": "public/assets/items/stage/stage_06.png",
+      "masterPath": "art-source/masters/items/cruising/cruising_06_master_v01.png",
+      "runtimePath": "public/assets/items/cruising/cruising_06.png",
       "targetDimensions": [
         1024,
         1024
@@ -4845,10 +4845,10 @@
       "repositoryBinaryPresent": false
     },
     {
-      "id": "gen.stage",
+      "id": "gen.cruising",
       "promptId": "B012-28",
-      "masterPath": "art-source/masters/generators/gen_stage_master_v01.png",
-      "runtimePath": "public/assets/generators/gen_stage.png",
+      "masterPath": "art-source/masters/generators/gen_cruising_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_cruising.png",
       "targetDimensions": [
         1024,
         1024
@@ -5086,7 +5086,7 @@
   },
   "batch012": {
     "prompts": "prompts/BATCH_012.md",
-    "scope": "4 new merge chains and generators, 4 campaign environments, optional original audio",
+    "scope": "Bar, Perucas, Sex Toys and Cruising merge chains and generators, 4 campaign environments, optional original audio",
     "plannedVisualAssets": 32,
     "artisticApproval": "pending"
   }

@@ -120,119 +120,119 @@ Build an open plum lace supply box with a bulky curved lid and an oversize coppe
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-## Tecnologia · E07
+## Sex Toys · E07
 
-### B012-15 · `items/tech/tech_01.png`
+### B012-15 · `items/toys/toys_01.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Shape one thick teal data cable into a jaunty S-loop with two simplified, noticeably different metal connector ends. Add a single broad cyan edge highlight.
+Illustrate a pocket bullet vibrator as a squat rounded capsule with a thick coral silicone shell, one plum circular button and two broad highlights. Add a cap seam and a tiny heart-shaped charge indicator. Keep it recognizably a playful adult novelty product with a purely geometric silhouette.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-16 · `items/tech/tech_02.png`
+### B012-16 · `items/toys/toys_02.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Design a squat plum power adapter with two stubby silver pins, soft corners and a short thick teal cable loop. Tilt the chunky body gently upward.
+Illustrate a jewel-topped butt plug as a smooth lilac teardrop with a very wide heart-shaped flared base. Set one oversized faceted raspberry jewel into the visible face of the base. Use abstract geometric contours and broad candy-gloss accents.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-17 · `items/tech/tech_03.png`
+### B012-17 · `items/toys/toys_03.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Design an upright smartphone with a thick rounded petrol-blue case, a graphic lavender message bubble and a tiny paper-plane pictogram. Keep the screen graphics abstract.
+Illustrate a wand massager with a huge rounded coral head on a short curved lilac handle. Add a chunky teal control button, a broad soft highlight and a tiny raised star molded into the end cap. Use a bold lollipop-like silhouette with unmistakable controls.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-18 · `items/tech/tech_04.png`
+### B012-18 · `items/toys/toys_04.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Design a wide horizontal tablet on a chunky plum folding stand. Set two oversized abstract message cards and a coral dot into the blue screen.
+Illustrate a silicone suction toy with a squat rounded coral body on an exaggerated wide teal suction cup. Use stylized stacked curves, a thick scalloped rim and one big glossy highlight. Keep the form abstract and playful.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-19 · `items/tech/tech_05.png`
+### B012-19 · `items/toys/toys_05.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Shape a wide wedge-shaped control console with three chunky sliders, an extra-large circular knob and a simple aqua display. Keep the controls readable at icon scale.
+Illustrate an open heart-shaped case holding exactly two novelty toys, a coral capsule vibrator and a short lilac wand massager. Use a thick purple zipper, graphic peach padding and a single gold pull tab. Let the case and its two large compartments define the silhouette.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-20 · `items/tech/tech_06.png`
+### B012-20 · `items/toys/toys_06.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Build a compact rack with three fat rounded plum modules, violet latches, a broad circular silver fan grille and a few restrained teal dots.
+Illustrate a compact adult boutique counter display with a chunky plum pedestal, coral arch and three simplified geometric products, a capsule vibrator, a short wand and a jewel-topped plug on a wide flared base. Use saturated silicone colors and make the counter display read as one merge object.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-21 · `generators/gen_tech.png`
+### B012-21 · `generators/gen_toys.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Build a half-open plum equipment drawer with huge rounded silver handles, a thick teal cable curling out like a spring, shallow dividers and a rolled strap.
+Illustrate an open rounded retro adult boutique carry case with a broad coral shell, oversize lilac handle and heavy gold clasps. Show one spare capsule vibrator and a compact padded compartment. Keep the shell dominant and use broad two-tone silicone accents.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-## Palco · E05 em diante
+## Cruising · E05 em diante
 
-### B012-22 · `items/stage/stage_01.png`
+### B012-22 · `items/cruising/cruising_01.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Shape a squat amber roll of stage-marking tape with a wide plum center hole and a short folded tab curling outward into a clear arrow-like shape.
+Illustrate a folded magenta pocket handkerchief with an oversize knot, a thick lilac stitched edge and two large simplified folds. Give it the theatrical silhouette of a queer nightlife accessory.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-23 · `items/stage/stage_02.png`
+### B012-23 · `items/cruising/cruising_02.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Design a stubby stage bulb with thick rounded graphic glass, an oversized curled gold filament and a deep plum bayonet base. Contain the glow inside the bulb.
+Illustrate a chunky translucent cobalt club wristband open at an angle, with one very large glowing mint heart charm and a clearly visible clasp. Use bold graphic glow inside the charm, with broad colored highlights elsewhere.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-24 · `items/stage/stage_03.png`
+### B012-24 · `items/cruising/cruising_03.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Design a squat gold-and-plum theater spotlight with two huge barn doors, a wide amber lens and a thick theatrical bracket. Keep the lens visible and omit the beam.
+Illustrate a folded fictional queer nightlife pocket map with thick plum paper, broad mint routes, one large heart pin, a disco-ball pictogram and a square symbol for the club entrance. Curl up one corner. Keep the diagram abstract and text-free.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-25 · `items/stage/stage_04.png`
+### B012-25 · `items/cruising/cruising_04.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Build a short telescopic tripod with three broad dark legs and a small gold focus lamp. Angle the legs outward in a stable readable arrangement. Omit the beam.
+Illustrate one wide plum after-party invitation card inside a translucent cobalt sleeve. Show a large mint speech-bubble pictogram, an oversized coral heart seal and a round corner tab. Keep all graphics free of lettering.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-26 · `items/stage/stage_05.png`
+### B012-26 · `items/cruising/cruising_05.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Shape an arched plum footlight rail with three oversized inset honey-colored lamps and exaggerated brushed brass handles. Keep all light inside the lamps.
+Illustrate an open cobalt late-night pouch with a wide theater fan, one neon club bracelet and a folded abstract pocket map. Use an oversize mint zipper and broad fabric folds. Make the pouch and its three visible props read together as a single item.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-27 · `items/stage/stage_06.png`
+### B012-27 · `items/cruising/cruising_06.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Build a compact miniature nightclub stage with a squat tiled riser, two gold footlights and thick velvet curtain edges around an empty center. Make the stage a single board prop.
+Illustrate an upright after-party meeting-point marker with a thick cobalt base, a large mint speech bubble and a translucent raspberry heart above it. Add one compact disco-ball ornament and two broad light accents. Keep it readable as one pocket-sized game object.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
-### B012-28 · `generators/gen_stage.png`
+### B012-28 · `generators/gen_cruising.png`
 
 ```text
 Illustrate one stylized CGI cartoon sprite for Werk It! in Camp Pop 2.5D. Use chunky sculpted shapes, exaggerated proportions, broad bevels, clean saturated color blocks and soft plum occlusion. Keep material detail broad and graphic. Light from upper left with soft cinematic bounce.
-Build a wide open plum touring case with chunky gold corners, oversized wheels and graphic black foam. Show a folded tripod leg and an amber lamp in the case. Let the lid and base dominate.
+Illustrate a compact queer nightclub cruising accessory counter with a rounded cobalt body, curved mint trim, a little bowl of club bracelets and one folded magenta handkerchief. Add a thick heart-shaped gold handle. Use a broad, low silhouette for a stationary generator.
 Use an orthographic front-right three-quarter view from slightly above. Center the complete silhouette at about 80% of a 1024×1024 true-alpha PNG. Make it readable at 48 px. Exclude photorealism, product photography, lens blur, text, logos, floors and cast shadows.
 ```
 
@@ -313,4 +313,4 @@ Create an original 300–450 ms game sound for finding a clue in Werk It! Start 
 
 1. Itens e geradores. Confirme transparência real, nenhuma borda cortada, eixo consistente, interior opaco e silhueta reconhecível a 48 e 64 px. Exporte PNG RGBA 256×256 e uma cópia WebP com alfa. Registre o PNG aprovado em `seasonArt` de [season-one.mjs](../src/core/season-one.mjs) para trocar o marcador no jogo.
 2. Cenários. Compare a planta C0 com o novo enquadramento. Depois de aprovar o WebP, troque o fundo temporário correspondente em [style.css](../episode-01/style.css). Preserve a posição e a leitura dos objetos de CSI Paetê.
-3. Teste na ordem que o jogador vê. Bar e Palco entram primeiro, depois Perucas e Tecnologia. Revise no navegador com mouse e toque e confirme recortes em 360 e 390 px.
+3. Teste na ordem que o jogador vê. Bar e Cruising entram primeiro, depois Perucas e Sex Toys. Revise no navegador com mouse e toque e confirme recortes em 360 e 390 px.
