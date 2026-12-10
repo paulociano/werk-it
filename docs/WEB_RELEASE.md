@@ -18,3 +18,7 @@ A cada revisão aprovada, atualizar o snapshot gh-pages com os arquivos permitid
 
 ## Snapshot E01 0.4
 Allowlist atual: index.html, .nojekyll, prototype/, episode-01/, src/core/, src/ui/, public/assets/ PNG, qa/batch-001/, qa/batch-002/, qa/smoke/, qa/save/ e release.json. Nenhum master publicado. QA save isolado em /qa/save/; ativação e build de Pages não inferidos da existência da branch.
+
+## Snapshot 0.11
+
+Inclua `public/assets/**/*.webp` no snapshot. A campanha usa esses arquivos para os fundos, as molduras e as versões compactas dos sprites. Preserve os PNGs de runtime para o fallback e as páginas de QA. A entrada continua em `index.html` e a campanha em `episode-01/`. O smoke legado cobre o laboratório de café. Para a campanha, valide a criação e importação dos saves pelo menu Bastidores, a sequência E03 → E04 e o final do E10.

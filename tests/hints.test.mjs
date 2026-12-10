@@ -27,8 +27,11 @@ while(steps++<300){
  check(JSON.stringify(route)===raw,'hint never mutates route state');
  if(tip.kind==='complete')break;
  check(!!tip.action,'action available: '+tip.kind);
+ if(tip.kind==='spawn'&&r.generators[tip.action.family].after){
+  check(tip.targets.some(target=>target.id==='generate-'+tip.action.family),'shelf generator target');
+ }
  route=act(route,tip.action);check(validState(route),'valid campaign after '+tip.kind);
 }
-check(route.completed.length===13&&route.unlockedScenes.length===8,'hint-guided entire campaign');
+check(route.completed.length===27&&route.unlockedScenes.length===22,'hint-guided entire campaign');
 check(JSON.stringify(decode(encode(route)))===JSON.stringify(route),'save roundtrip');
 console.log('PASS '+count+' hint checks; '+(steps-1)+' guided actions');

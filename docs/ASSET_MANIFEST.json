@@ -4384,6 +4384,534 @@
       "repositoryBinaryPresent": false,
       "finalHumanApproval": "pending",
       "exportStatus": "not_started"
+    },
+    {
+      "id": "item.drinks.01",
+      "promptId": "B012-01",
+      "masterPath": "art-source/masters/items/drinks/drinks_01_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.drinks.02",
+      "promptId": "B012-02",
+      "masterPath": "art-source/masters/items/drinks/drinks_02_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.drinks.03",
+      "promptId": "B012-03",
+      "masterPath": "art-source/masters/items/drinks/drinks_03_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.drinks.04",
+      "promptId": "B012-04",
+      "masterPath": "art-source/masters/items/drinks/drinks_04_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.drinks.05",
+      "promptId": "B012-05",
+      "masterPath": "art-source/masters/items/drinks/drinks_05_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.drinks.06",
+      "promptId": "B012-06",
+      "masterPath": "art-source/masters/items/drinks/drinks_06_master_v01.png",
+      "runtimePath": "public/assets/items/drinks/drinks_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "gen.drinks",
+      "promptId": "B012-07",
+      "masterPath": "art-source/masters/generators/gen_drinks_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_drinks.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.01",
+      "promptId": "B012-08",
+      "masterPath": "art-source/masters/items/wigs/wigs_01_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.02",
+      "promptId": "B012-09",
+      "masterPath": "art-source/masters/items/wigs/wigs_02_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.03",
+      "promptId": "B012-10",
+      "masterPath": "art-source/masters/items/wigs/wigs_03_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.04",
+      "promptId": "B012-11",
+      "masterPath": "art-source/masters/items/wigs/wigs_04_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.05",
+      "promptId": "B012-12",
+      "masterPath": "art-source/masters/items/wigs/wigs_05_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.wigs.06",
+      "promptId": "B012-13",
+      "masterPath": "art-source/masters/items/wigs/wigs_06_master_v01.png",
+      "runtimePath": "public/assets/items/wigs/wigs_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "gen.wigs",
+      "promptId": "B012-14",
+      "masterPath": "art-source/masters/generators/gen_wigs_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_wigs.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.01",
+      "promptId": "B012-15",
+      "masterPath": "art-source/masters/items/tech/tech_01_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.02",
+      "promptId": "B012-16",
+      "masterPath": "art-source/masters/items/tech/tech_02_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.03",
+      "promptId": "B012-17",
+      "masterPath": "art-source/masters/items/tech/tech_03_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.04",
+      "promptId": "B012-18",
+      "masterPath": "art-source/masters/items/tech/tech_04_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.05",
+      "promptId": "B012-19",
+      "masterPath": "art-source/masters/items/tech/tech_05_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.tech.06",
+      "promptId": "B012-20",
+      "masterPath": "art-source/masters/items/tech/tech_06_master_v01.png",
+      "runtimePath": "public/assets/items/tech/tech_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "gen.tech",
+      "promptId": "B012-21",
+      "masterPath": "art-source/masters/generators/gen_tech_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_tech.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.01",
+      "promptId": "B012-22",
+      "masterPath": "art-source/masters/items/stage/stage_01_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_01.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.02",
+      "promptId": "B012-23",
+      "masterPath": "art-source/masters/items/stage/stage_02_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_02.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.03",
+      "promptId": "B012-24",
+      "masterPath": "art-source/masters/items/stage/stage_03_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_03.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.04",
+      "promptId": "B012-25",
+      "masterPath": "art-source/masters/items/stage/stage_04_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_04.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.05",
+      "promptId": "B012-26",
+      "masterPath": "art-source/masters/items/stage/stage_05_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_05.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "item.stage.06",
+      "promptId": "B012-27",
+      "masterPath": "art-source/masters/items/stage/stage_06_master_v01.png",
+      "runtimePath": "public/assets/items/stage/stage_06.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "gen.stage",
+      "promptId": "B012-28",
+      "masterPath": "art-source/masters/generators/gen_stage_master_v01.png",
+      "runtimePath": "public/assets/generators/gen_stage.png",
+      "targetDimensions": [
+        1024,
+        1024
+      ],
+      "runtimeDimensions": [
+        256,
+        256
+      ],
+      "alphaRequired": true,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "env.cafe_jasmim_wide",
+      "promptId": "B012-29",
+      "masterPath": "art-source/masters/environments/cafe_jasmim_wide_master_v01.png",
+      "runtimePath": "public/assets/environments/cafe_jasmim_wide.webp",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "env.club_bar_c1_wide",
+      "promptId": "B012-30",
+      "masterPath": "art-source/masters/environments/club_bar_c1_wide_master_v01.png",
+      "runtimePath": "public/assets/environments/club_bar_c1_wide.webp",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "env.club_dressing_search_wide",
+      "promptId": "B012-31",
+      "masterPath": "art-source/masters/environments/club_dressing_search_wide_master_v01.png",
+      "runtimePath": "public/assets/environments/club_dressing_search_wide.webp",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "repositoryBinaryPresent": false
+    },
+    {
+      "id": "env.club_stage_c3_wide",
+      "promptId": "B012-32",
+      "masterPath": "art-source/masters/environments/club_stage_c3_wide_master_v01.png",
+      "runtimePath": "public/assets/environments/club_stage_c3_wide.webp",
+      "targetDimensions": [
+        1536,
+        1024
+      ],
+      "alphaRequired": false,
+      "status": "planned",
+      "repositoryBinaryPresent": false
     }
   ],
   "lastUploadAudit": {
@@ -4555,5 +5083,11 @@
     "report": "docs/BATCH_010_QA.json",
     "humanApproval": "pending",
     "browserQA": "pending"
+  },
+  "batch012": {
+    "prompts": "prompts/BATCH_012.md",
+    "scope": "4 new merge chains and generators, 4 campaign environments, optional original audio",
+    "plannedVisualAssets": 32,
+    "artisticApproval": "pending"
   }
 }

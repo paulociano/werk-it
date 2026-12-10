@@ -1,3 +1,4 @@
+import {loadRuntimeImage} from './runtime-image.mjs';
 import {readProfile,writeProfile,updateProfile,defaults,looks,backdrops} from '../core/avatar-profile.mjs';
 import {expressionLabels,closetExpressionOptions,closetPreviewCandidates} from './closet-expressions.mjs';
 export function installCloset({asset,storage,doc=document}){
@@ -20,8 +21,13 @@ export function installCloset({asset,storage,doc=document}){
    let i=0;
    const active=()=>by('closetPortrait')===img;
    img.onload=()=>{if(active()){img.hidden=false;by('closetFallback').hidden=true;}};
-   img.onerror=()=>{if(!active())return;if(++i<paths.length)img.src=asset+paths[i];else{img.hidden=true;by('closetFallback').hidden=false;}};
-   if(paths.length)img.src=asset+paths[0];
+   const onload=img.onload;
+   const onfailure=()=>{
+    if(!active())return;
+    if(++i<paths.length)loadRuntimeImage(img,asset+paths[i],{onload,onfailure});
+    else{img.hidden=true;by('closetFallback').hidden=false;}
+   };
+   if(paths.length)loadRuntimeImage(img,asset+paths[0],{onload,onfailure});
   }
   for(const el of dialog.querySelectorAll('[data-look]'))el.setAttribute('aria-pressed',String(el.dataset.look===draft.look));
   for(const el of dialog.querySelectorAll('[data-backdrop]'))el.setAttribute('aria-pressed',String(el.dataset.backdrop===draft.backdrop));

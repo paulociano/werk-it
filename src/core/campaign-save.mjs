@@ -2,9 +2,11 @@ import {rules as r} from './campaign.mjs';
 import {decode as decodeLegacy} from './save.mjs';
 import {activateGenerators} from './e02-content.mjs';
 import {validBateu,reward} from './bateu.mjs';
-export const VERSION=4;
+import {validActivities} from './activities.mjs';
+export const VERSION=5;
+const contentVersion='campaign-0.11';
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
-const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&a.every((v,i)=>v===b[i]);
+const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).every((v,i)=>v===a[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validState(s){
  if(!s||!int(s.revision)||!int(s.nextId,1)||!int(s.energy,0,100)||!int(s.free,0,2)||!int(s.coins)||!int(s.xp)||!int(s.stars))return false;
@@ -18,12 +20,38 @@ export function validState(s){
  if(!s.inventory.every(item))return false;
  for(const d of defs){if(s.discovered.includes(d.id)&&((d.family==='beauty'&&!s.unlockedScenes.includes('s01e01.s05'))||(d.family==='fashion'&&!s.unlockedScenes.includes('s01e02.fashion'))))return false;}
  for(const c of r.scenes){const opened=s.unlockedScenes.includes(c.id),i=r.orders.findIndex(o=>o.id===c.after);if(opened&&s.completed.length<=i||!opened&&s.completed.length>i+1)return false;}
- if(!validBateu(s))return false;
+ for(const [family,g] of Object.entries(r.generators)){
+  if(g.after&&!s.unlockedScenes.includes(g.after)&&r.catalog[family].some(d=>s.discovered.includes(d.id)))return false;
+ }
+ if(!validBateu(s)||!validActivities(s))return false;
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
  return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');return {saveVersion:VERSION,catalogVersion:'campaign-0.8',contentVersion:'campaign-0.10',state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
-export function decode(v){if(v?.saveVersion===1){const old=decodeLegacy(v);if(!old)return null;const next=activateGenerators(old);return validState(next)?next:null;}if((v?.saveVersion===2&&v.catalogVersion==='campaign-0.6'&&v.contentVersion==='campaign-0.6'&&v.state?.bateu===undefined)||(v?.saveVersion===3&&v.catalogVersion==='campaign-0.8'&&v.contentVersion==='campaign-0.8'))return validState(v.state)&&v.state.completed.length<=10&&v.state.unlockedScenes.length<=6?encode(v.state).state:null;return v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.8'&&v.contentVersion==='campaign-0.10'&&validState(v.state)?encode(v.state).state:null;}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');return {saveVersion:VERSION,catalogVersion:'campaign-0.11',contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function decode(v){
+ if(v?.saveVersion===1){
+  const old=decodeLegacy(v);
+  if(!old)return null;
+  const next=activateGenerators(old);
+  return validState(next)?next:null;
+ }
+ if(v?.saveVersion===VERSION&&v.catalogVersion==='campaign-0.11'&&v.contentVersion===contentVersion){
+  return validState(v.state)?encode(v.state).state:null;
+ }
+ const version={
+  2:{catalog:'campaign-0.6',content:'campaign-0.6',orders:10,scenes:6},
+  3:{catalog:'campaign-0.8',content:'campaign-0.8',orders:10,scenes:6},
+  4:{catalog:'campaign-0.8',content:'campaign-0.10',orders:13,scenes:8}
+ };
+ const legacy=int(v?.saveVersion)&&Object.hasOwn(version,v.saveVersion)?version[v.saveVersion]:null;
+ const state=v?.state;
+ if(legacy&&v.catalogVersion===legacy.catalog&&v.contentVersion===legacy.content
+    &&state?.activities===undefined&&(v.saveVersion!==2||state?.bateu===undefined)
+    &&validState(state)&&state.completed.length<=legacy.orders&&state.unlockedScenes.length<=legacy.scenes){
+  return encode(state).state;
+ }
+ return null;
+}
 export function inspect(record){
  if(record==null)return {status:'new',state:r.initial()};
  if(record.current?.saveVersion>VERSION||record.backup?.saveVersion>VERSION)return {status:'future',state:null};

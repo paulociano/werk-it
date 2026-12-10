@@ -1,0 +1,81 @@
+const families = {
+ coffee:{name:'Café', code:'C'}, cleaning:{name:'Limpeza', code:'L'},
+ beauty:{name:'Beleza', code:'B'}, fashion:{name:'Moda', code:'M'},
+ drinks:{name:'Bar', code:'BAR'}, wigs:{name:'Perucas', code:'PER'},
+ tech:{name:'Tecnologia', code:'TEC'}, stage:{name:'Palco', code:'PAL'}
+};
+
+export const familyName = family => families[family].name;
+export const familyCode = family => families[family].code;
+
+function contents(value, index, zone, rules, visual) {
+ let label = (zone === 'board' ? 'Célula ' : 'Bolsa ') + (index + 1) + ': ';
+ if (!value) return {className:'empty', label:label + 'vazia', children:[]};
+ if (value.kind === 'locked') return {className:'locked', label:label + 'reservada', children:['×']};
+ if (value.kind === 'generator') {
+  const generator = rules.generators[value.family];
+  return {className:'generator', label:label + generator.name + ', gerar', children:[visual(generator)]};
+ }
+ const def = rules.def(value);
+ const badge = document.createElement('small');
+ badge.textContent = familyCode(value.family) + ' · ' + value.level;
+ return {className:'draggable-item', label:label + def.name + ', nível ' + value.level, children:[visual(def), badge]};
+}
+
+export function createBoardView(zone, size, rules, visual, choose) {
+ const name = zone.id;
+ const keys = Array(size);
+ const buttons = Array.from({length:size}, (_, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.tabIndex = index === 0 ? 0 : -1;
+  button.dataset.idx = index;
+  button.onclick = () => choose(index);
+  return button;
+ });
+ zone.append(...buttons);
+
+ let tabStop = buttons[0];
+ zone.addEventListener('focusin', event => {
+  if (!buttons.includes(event.target) || event.target === tabStop) return;
+  tabStop.tabIndex = -1;
+  tabStop = event.target;
+  tabStop.tabIndex = 0;
+ });
+ zone.addEventListener('keydown', event => {
+  const index = buttons.indexOf(event.target);
+  if (index === -1) return;
+  const columns = name === 'board' ? 7 : getComputedStyle(zone).gridTemplateColumns.split(' ').length;
+  const first = index - index % columns;
+  const last = Math.min(first + columns - 1, size - 1);
+  const next = {
+   ArrowLeft:Math.max(first, index - 1), ArrowRight:Math.min(last, index + 1),
+   ArrowUp:index - columns, ArrowDown:index + columns, Home:first, End:last
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  buttons[next]?.focus();
+ });
+
+ return {
+  render(values, selected, blocked) {
+   const selectedIndex = selected?.zone === name ? selected.i : -1;
+   for (const [index, button] of buttons.entries()) {
+    const value = values[index];
+    const key = value ? [value.kind, value.id, value.family, value.level].join('/') : '';
+    if (keys[index] !== key) {
+     const data = contents(value, index, name, rules, visual);
+     button.className = 'cell ' + data.className;
+     button.replaceChildren(...data.children);
+     button.setAttribute('aria-label', data.label);
+     button.title = data.label;
+     keys[index] = key;
+    }
+    button.disabled = blocked;
+    const pressed = index === selectedIndex;
+    button.classList.toggle('selected', pressed);
+    if (button.getAttribute('aria-pressed') !== String(pressed))button.setAttribute('aria-pressed', String(pressed));
+   }
+  }
+ };
+}

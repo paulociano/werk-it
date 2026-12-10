@@ -1,50 +1,608 @@
-import {audioPrefs,setAudio,unlockAudio,playCue} from '../src/ui/game-audio.mjs';
+import {audioPrefs, setAudio, unlockAudio, playCue} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
-import {milestones,newMilestone,latestMilestone} from '../src/ui/achievements.mjs';
-import {effectFor,playEffect,animateLine} from '../src/ui/game-fx.mjs';
+import {milestones, newMilestone, latestMilestone} from '../src/ui/achievements.mjs';
+import {effectFor, playEffect, animateLine} from '../src/ui/game-fx.mjs';
 import {installDrag} from '../src/ui/drag.mjs';
+import {createBoardView, familyCode, familyName} from '../src/ui/board-view.mjs';
+import {installActivities} from '../src/ui/activities-view.mjs';
+import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
+import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
 import {nextHint} from '../src/core/hints.mjs';
+import {activities} from '../src/core/activities.mjs';
 import {installCloset} from '../src/ui/closet.mjs';
 import {daviPortraitCandidates} from '../src/core/avatar-profile.mjs';
-import {openStore,inspect,encode,decode} from '../src/core/campaign-save.mjs';
-import {apartment,apartmentAssets,availableArt,dialogue,portraitCandidates} from '../src/ui/e01-story.mjs';
-const by=id=>document.getElementById(id),asset='../public/assets/';let state=r.initial(),selected=null,shown=null,store=null,record=null,busy=true,blocked=true,recovery=null,readReady=false;
-const profileStorage={getItem:k=>globalThis.localStorage.getItem(k),setItem:(k,v)=>globalThis.localStorage.setItem(k,v)};
-const closet=installCloset({asset,storage:profileStorage});
-let currentApartment=null,dialogueLines=[],lineIndex=0,dialogueOrigin=null;
-let feedbackTimer=null,pendingAchievement=null,achievementOrigin=null,hintsEnabled=false;
-function renderHint(){
- for(const el of document.querySelectorAll('.hint-target'))el.classList.remove('hint-target');
- const toggle=by('toggleHint'),copy=by('hintCopy');toggle.disabled=busy||blocked;toggle.setAttribute('aria-pressed',String(hintsEnabled));
- copy.hidden=!hintsEnabled||busy||blocked;if(copy.hidden){copy.textContent='';return;}
- const h=nextHint(state,r);copy.textContent=h.message;
- for(const t of h.targets){const el=t.zone==='control'?by(t.id):by(t.zone)?.children[t.index];el?.classList.add('hint-target');}
+import {openStore, inspect, encode, decode} from '../src/core/campaign-save.mjs';
+import {apartment, apartmentAssets, availableArt, dialogue, portraitCandidates} from '../src/ui/e01-story.mjs';
+
+const by = id => document.getElementById(id);
+const asset = '../public/assets/';
+const stage = document.querySelector('.stage');
+const tray = document.querySelector('.order-tray');
+const board = createBoardView(by('board'), 63, r, visual, chooseBoard);
+const bag = createBoardView(by('inventory'), 8, r, visual, chooseBag);
+const closet = installCloset({asset, storage:{
+ getItem:key => localStorage.getItem(key),
+ setItem:(key,value) => localStorage.setItem(key,value)
+}});
+const orderTitles = [
+ 'A caixa da desgraça', 'Café, pelo amor', 'Operação passa pano', 'Cafeína e decisões ruins',
+ 'Receber visita sem vergonha', 'Boca de fofoca', 'Costura de emergência', 'Maquiagem e café',
+ 'Figurino sem manchas', 'A grande montação'
+];
+const shelf = new Map(Object.entries(seasonGenerators).map(([family,generator]) => {
+ const button = document.createElement('button');
+ button.id = 'generate-' + family;
+ button.type = 'button';
+ button.className = 'shelf-generator';
+ button.hidden = true;
+ button.title = generator.name;
+ button.setAttribute('aria-label', generator.name + ', gerar');
+ button.dataset.family = family;
+ const name = document.createElement('span');
+ name.textContent = generator.familyName;
+ if (seasonArt.has(generator.sprite)) button.append(visual(generator));
+ button.append(name);
+ button.onclick = () => apply({type:'spawn',family});
+ by('generatorShelf').append(button);
+ return [family,button];
+}));
+const episodeForScene = scene => Number(scene.id.slice(4,6));
+const episodeRanges = episodes.map(episode => {
+ const lastScene = r.scenes.find(scene => scene.id === episode.until);
+ return r.orders.findIndex(order => order.id === lastScene.after) + 1;
+});
+
+let state = r.initial();
+let selected = null;
+let store = null;
+let record = null;
+let recovery = null;
+let busy = true;
+let blocked = true;
+let readReady = false;
+let hintsPreference = null;
+let highlighted = [];
+let renderedApartment = null;
+let renderedStory = '';
+let renderedDiscoveries = '';
+let renderedOrder = null;
+let dialogueLines = [];
+let lineIndex = 0;
+let shown = null;
+let dialogueOrigin = null;
+let pendingAchievement = null;
+let achievementOrigin = null;
+let feedbackTimer = null;
+
+function text(id, value) {
+ const el = by(id);
+ const next = String(value);
+ if (el.textContent !== next) el.textContent = next;
 }
 
-function showAchievement(id,{celebrate=false,origin=document.activeElement}={}){const data=Object.hasOwn(milestones,id)?milestones[id]:null;if(!data||!state.unlockedScenes.includes(id)||document.querySelector('dialog[open]'))return false;achievementOrigin=origin;by('achievementTitle').textContent=data.title;by('achievementDetail').textContent=data.detail;by('achievementProgress').textContent='EPISÓDIO '+String(data.chapter).padStart(2,'0')+' CONCLUÍDO';by('achievementDialog').showModal();by('closeAchievement').focus();if(celebrate)playCue('reward');return true;}
+function visual(def) {
+ const preview = () => {
+  const span = document.createElement('span');
+  span.className = 'item-preview';
+  span.dataset.family = def.family ?? '';
+  span.dataset.level = def.level ?? '';
+  span.textContent = def.level && def.preview ? familyCode(def.family) : def.name;
+  span.setAttribute('aria-hidden','true');
+  return span;
+ };
+ if ((def.preview && !seasonArt.has(def.sprite)) || def.placeholder) return preview();
+ const img = document.createElement('img');
+ img.alt = '';
+ img.draggable = false;
+ img.loading = 'lazy';
+ img.decoding = 'async';
+ loadRuntimeImage(img, asset + def.sprite, {onfailure:() => img.replaceWith(preview())});
+ return img;
+}
 
-function announceFeedback(message,{show=false,persistent=false}={}){const el=by('feedback');clearTimeout(feedbackTimer);el.textContent=message;el.classList.toggle('toast-visible',show);el.classList.toggle('blocked-warning',persistent);if(show&&!persistent)feedbackTimer=setTimeout(()=>el.classList.remove('toast-visible'),3800);}
+function renderHint() {
+ for (const el of highlighted) el.classList.remove('hint-target');
+ const enabled = hintsPreference ?? !state.unlockedScenes.includes('s01e01.s03');
+ const toggle = by('toggleHint');
+ toggle.disabled = blocked;
+ toggle.setAttribute('aria-pressed', String(enabled));
+ by('hintCopy').hidden = !enabled || blocked;
+ if (!enabled || blocked) {
+  text('hintCopy','');
+  highlighted = [];
+  return;
+ }
+ const hint = nextHint(state,r);
+ text('hintCopy',hint.message);
+ highlighted = hint.targets.map(target => target.zone === 'control' ? by(target.id) : by(target.zone)?.children[target.index]).filter(Boolean);
+ for (const el of highlighted) el.classList.add('hint-target');
+}
 
-function renderApartment(){const a=apartment(state);by('apartmentTitle').textContent=a.title;by('apartmentDescription').textContent=a.description;by('apartmentNext').textContent=a.invited?'Próximo destino: Último Salto · Episódio 02 disponível.':a.id==='A1'?'Próximo objetivo: receber o convite para a boate.':'Objetivo: desbloquear a primeira faxina.';by('apartmentSteps').replaceChildren(...a.steps.map(step=>{const li=document.createElement('li');li.textContent=(step.done?'✓ ':'○ ')+step.title;li.classList.toggle('done',step.done);return li;}));if(currentApartment===a.id)return;currentApartment=a.id;const img=by('apartmentImage');img.dataset.state=a.id;img.hidden=false;by('apartmentArtStatus').textContent=a.id==='A0'?'Cenário A0 aprovado.':'Prévia A1 · carregando arte.';img.onerror=()=>{if(img.dataset.state!==a.id)return;if(a.id==='A1'&&!img.src.endsWith(apartmentAssets.A0)){by('apartmentArtStatus').textContent='Reforma concluída · arte A1 pendente. Referência visual A0.';img.src=asset+apartmentAssets.A0;}else{img.hidden=true;by('apartmentArtStatus').textContent='Imagem indisponível. Progresso preservado.';}};img.onload=()=>{if(a.id==='A1'&&img.src.endsWith(apartmentAssets.A1))by('apartmentArtStatus').textContent='Cenário A1 · revisão visual pendente.';};img.alt=a.id==='A0'?'Apartamento de Davi durante a mudança':'Apartamento de Davi, referência visual da reforma';if(availableArt.has(apartmentAssets[a.id]))img.src=asset+apartmentAssets[a.id];else{by('apartmentArtStatus').textContent='Reforma concluída · arte A1 pendente. Referência visual A0.';img.alt='Referência A0; imagem da reforma ainda pendente';img.src=asset+apartmentAssets.A0;}}
-function renderLine(){const line=dialogueLines[lineIndex];if(!line)return;by('sceneSpeaker').textContent=line.speaker;by('sceneText').textContent=line.text;by('sceneCounter').textContent=(lineIndex+1)+' / '+dialogueLines.length;const fallback=by('portraitFallback');fallback.textContent=line.speaker.slice(0,1);fallback.hidden=false;const previous=by('scenePortrait'),p=previous.cloneNode(false);p.removeAttribute('src');p.hidden=true;p.dataset.line=line.id;previous.replaceWith(p);const wrap=p.parentElement;const profile=closet.profile();if(line.speaker==='Davi')wrap.dataset.backdrop=profile.backdrop;else delete wrap.dataset.backdrop;const candidates=line.speaker==='Davi'?daviPortraitCandidates(profile,line,availableArt):portraitCandidates(line);function tryPortrait(index){if(!p.isConnected)return;if(index>=candidates.length){p.hidden=true;fallback.hidden=false;return;}p.onload=()=>{if(p.isConnected){p.hidden=false;fallback.hidden=true;}};p.onerror=()=>{if(p.isConnected)tryPortrait(index+1);};p.src=asset+candidates[index];}tryPortrait(0);by('previousLine').disabled=lineIndex===0;by('closeScene').textContent=lineIndex===dialogueLines.length-1?'Fim do babado':'Conta mais';animateLine();}
-const glyphs=['▰','▱','◉','▣','◆','✦'];
-function visual(d){const e=document.createElement(d.placeholder?'span':'img');if(d.placeholder){e.className='placeholder';e.textContent=d.level?({beauty:'B',fashion:'M'}[d.family]??'L')+d.level+' '+glyphs[d.level-1]:(d.name??'Gerador');e.title='Arte provisória';}else{e.src=asset+d.sprite;e.alt='';e.draggable=false;e.loading='lazy';e.decoding='async';e.onerror=()=>{const f=document.createElement('span');f.className='placeholder';f.textContent=d.name;e.replaceWith(f);};}return e;}
-async function persist(next){if(!store||busy||!readReady)return false;const focused=document.activeElement,zone=focused?.parentElement?.id,idx=focused?.dataset?.idx;busy=true;render();try{record=await store.write(record,next);state=next;selected=null;blocked=false;recovery=null;by('saveStatus').textContent='Partida salva neste navegador.';return true;}catch(e){blocked=true;by('saveStatus').textContent='Gravação falhou: '+e.message+' Recarregue antes de continuar.';return false;}finally{busy=false;render();if(['board','inventory'].includes(zone)&&idx!==undefined&&!blocked)by(zone).children[Number(idx)]?.focus({preventScroll:true});}}
-async function apply(a){if(busy||blocked)return false;const before=state,x=r.transition(state,a);if(!x.ok){announceFeedback(x.message,{show:true});playCue('invalid');render();return false;}if(!await persist(x.state))return false;const variants={spawn:{cleaning:['Mais uma esponja! A dignidade vem depois.','Faxina: o cardio de quem não tem personal.','A caixa pariu!'],coffee:['Café saindo. Agora pode falar comigo.','Mais cafeína, menos terapia.','O babado pede um expresso.'],beauty:['Um retoque e ninguém sabe o que aconteceu.','A necessaire nunca decepciona.','O glamour é um direito.'],fashion:['Paetê não se economiza!','Saiu tecido. Saiu juízo? Não.','A montação vem aí.']},deliver:['ENTREGOU TUDO!','Serviu, brilhou e ainda faturou.','Pedido quitado. O boleto que lute.']};const options=a.type==='spawn'?variants.spawn[a.family]:variants[a.type];announceFeedback(options?options[state.revision%options.length]:x.message,{show:!['spawn','move','scene'].includes(a.type)});playEffect(effectFor(before,state,a));const milestone=newMilestone(before,state,a);if(milestone)pendingAchievement=milestone;return true;}
-function choose(i){if(busy||blocked)return;let v=state.board[i];if(v?.kind==='generator'){selected=null;apply({type:'spawn',family:v.family});return;}if(v?.kind==='locked'){announceFeedback('Gerador de outro capítulo.',{show:true});return;}if(selected?.zone==='inventory'){apply({type:'retrieve',slot:selected.i,to:i});return;}if(selected?.zone==='board'){if(selected.i===i){selected=null;render();}else apply({type:'move',from:selected.i,to:i});return;}if(v?.kind==='item'){selected={zone:'board',i};announceFeedback(r.def(v).name+' · '+r.def(v).description,{show:true});render();}}
-function cell(v,i,zone){const b=document.createElement('button');b.type='button';b.disabled=busy||blocked;b.className='cell';b.dataset.idx=i;const chosen=selected?.zone===zone&&selected.i===i;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));let name=zone==='board'?'Célula ':'Bolsa ';name+=i+1;if(!v){b.classList.add('empty');name+=': vazia';}else if(v.kind==='generator'){const g=r.generators[v.family];b.classList.add('generator');b.append(visual(g));name+=': '+g.name+', gerar';}else if(v.kind==='locked'){b.classList.add('locked');b.textContent='×';name+=': reservado';}else{b.classList.add('draggable-item');const d=r.def(v);b.append(visual(d));const badge=document.createElement('small');badge.textContent=({coffee:'C',cleaning:'L',beauty:'B',fashion:'M'}[v.family])+' · '+v.level;b.append(badge);name+=': '+d.name+', nível '+v.level;}b.setAttribute('aria-label',name);b.title=name;b.onclick=()=>{if(zone==='board')choose(i);else if(v?.kind==='item'){selected=chosen?null:{zone,i};render();}};return b;}
-function render(){renderApartment();const active=document.activeElement,p=active?.parentElement?.id,i=active?.dataset?.idx;for(const k of ['energy','coins','stars','xp'])by(k).textContent=state[k];by('board').replaceChildren(...state.board.map((v,i)=>cell(v,i,'board')));by('inventory').replaceChildren(...state.inventory.map((v,i)=>cell(v,i,'inventory')));if(['board','inventory'].includes(p)&&i!==undefined)by(p).children[Number(i)]?.focus({preventScroll:true});const scene=r.pendingScene(state),order=r.nextOrder(state);by('progress').textContent=state.completed.length+'/'+r.orders.length+' pedidos · '+state.unlockedScenes.length+'/'+r.scenes.length+' cenas';const e02=state.unlockedScenes.includes('s01e01.s05');const e03=state.unlockedScenes.includes('s01e02.final');by('chapterTitle').textContent=e03?'A santa do camarim':e02?'Último Salto':'A mudança foi um erro';by('chapterLabel').textContent=e03?'EPISÓDIO 03 · CSI PAETÊ':e02?'EPISÓDIO 02 · A NOITE É NOSSA':'EPISÓDIO 01 · MUDANÇA';const stage=document.querySelector('.stage');stage.classList.toggle('club',e02);stage.dataset.location=e02?(state.unlockedScenes.includes('s01e02.caio')?'club-dressing':state.unlockedScenes.includes('s01e02.fashion')?'club-stage':'club-entry'):'apartment';by('openPhone').disabled=blocked||busy||!state.unlockedScenes.includes('s01e02.caio');by('openPhone').title=state.unlockedScenes.includes('s01e02.caio')?'Abrir Bateu!':'Libera após conhecer Caio';if(blocked&&!busy){announceFeedback('Partida bloqueada. Abra Bastidores para verificar o save.',{show:true,persistent:true});}else if(!blocked&&by('feedback').classList.contains('blocked-warning')){announceFeedback('');}by('clubStatus').hidden=!e02;by('clubStatus').textContent=state.unlockedScenes.includes('s01e03.final')?'Mistério resolvido. Bruno reapareceu!':state.unlockedScenes.includes('s01e03.clue')?'Pista encontrada: confira a entrega.':e03?'O figurino sumiu! Investigue com Bia.':state.unlockedScenes.includes('s01e02.fashion')?'Camarim aberto: beleza e moda disponíveis.':'Chegada à boate: necessaire de beleza liberada.';by('orderTitle').textContent=scene?scene.title:order?(order.title??['A caixa da desgraça','Café, pelo amor','Operação passa pano','Cafeína e decisões ruins','Receber visita sem vergonha','Boca de fofoca','Costura de emergência','Maquiagem e café','Figurino sem manchas','A grande montação'][state.completed.length]):'Capítulo concluído!';const orderList=by('orderVisual'),orderKey=order?.id||'',oldScroll=orderList.dataset.orderId===orderKey?orderList.scrollTop:0,count=order?.requirements.length||0;orderList.dataset.orderId=orderKey;orderList.replaceChildren();orderList.classList.toggle('multi-item',count>1);orderList.tabIndex=count>1?0:-1;orderList.parentElement.hidden=count===0;by('orderScrollHint').hidden=count<=1;by('orderScrollHint').textContent=count+' itens · role para ver todos';if(order)for(const q of order.requirements){const d=r.catalog[q.family][q.level-1],box=document.createElement('div');box.className='req';box.setAttribute('role','listitem');const ready=[...state.board,...state.inventory].some(v=>v?.kind==='item'&&v.family===q.family&&v.level===q.level);box.classList.toggle('req-ready',ready);box.setAttribute('aria-label',d.name+(ready?' disponível':' faltando'));box.append(visual(d));const t=document.createElement('span');t.textContent=d.name;box.append(t);orderList.append(box);}orderList.scrollTop=oldScroll;by('orderDetail').textContent=scene?'★ '+scene.cost+' para abrir a cena':order?'+'+order.stars+' estrela(s) · +'+order.coins+' moedas · +'+order.xp+' XP':'O figurino foi encontrado. Bruno entrou em contato. Reveja histórias ou continue descobrindo itens.';const finalAchievement=!scene&&!order&&latestMilestone(state);by('deliver').textContent=scene?'Ver o babado':order?'Entregar!':finalAchievement?'Ver conquista':'Concluído';by('deliver').disabled=scene?state.stars<scene.cost:order?!r.matches(state,order):!finalAchievement;document.querySelector('.order-tray').classList.toggle('ready',!!(scene||order)&&!by('deliver').disabled&&!blocked&&!busy);by('store').disabled=selected?.zone!=='board';by('discard').disabled=selected?.zone!=='board';by('rest').disabled=state.energy!==0;by('discoveries').replaceChildren(...Object.values(r.catalog).flat().map(d=>{const e=document.createElement('div');e.className='discovery';if(state.discovered.includes(d.id)){e.append(visual(d));const t=document.createElement('span');t.textContent=d.name;e.append(t);}else{e.classList.add('unknown');e.textContent=({coffee:'Café',cleaning:'Limpeza',beauty:'Beleza',fashion:'Moda'}[d.family])+' L'+d.level+' · ?';}return e;}));for(const id of ['deliver','store','discard','rest'])by(id).disabled=by(id).disabled||busy||blocked;by('reset').disabled=busy||!readReady;by('exportSave').disabled=busy||!readReady;by('importSave').disabled=busy||!readReady;by('restoreSave').hidden=!recovery;by('restoreSave').disabled=busy;by('story').replaceChildren();for(const c of r.scenes.filter(c=>state.unlockedScenes.includes(c.id))){const p=document.createElement('button');p.textContent=c.title+' · Rever';p.disabled=busy;p.onclick=()=>{by('storyDialog').close();show(c);};by('story').append(p);}renderHint();}
-function show(c){if(by('sceneDialog').open)return;shown=c.id;dialogueOrigin=document.activeElement;dialogueLines=dialogue(c);lineIndex=0;by('sceneTitle').textContent=c.title;renderLine();by('sceneDialog').showModal();by('closeScene').focus();}
-by('deliver').onclick=async()=>{const c=r.pendingScene(state);if(c){if(await apply({type:'scene',id:c.id}))show(c);}else{const order=r.nextOrder(state);if(order)await apply({type:'deliver',id:order.id});else showAchievement(latestMilestone(state));}};by('closeScene').onclick=()=>{if(lineIndex<dialogueLines.length-1){lineIndex++;renderLine();}else by('sceneDialog').close();};by('previousLine').onclick=()=>{if(lineIndex>0){lineIndex--;renderLine();}};by('skipScene').onclick=()=>by('sceneDialog').close();by('sceneDialog').addEventListener('close',()=>{const id=pendingAchievement;pendingAchievement=null;if(id===shown&&showAchievement(id,{celebrate:true,origin:dialogueOrigin}))return;if(dialogueOrigin?.isConnected&&!dialogueOrigin.disabled)dialogueOrigin.focus();else if(!by('deliver').disabled)by('deliver').focus();else by('openMenu').focus();});by('closeAchievement').onclick=()=>by('achievementDialog').close();by('achievementDialog').addEventListener('close',()=>{const origin=achievementOrigin;achievementOrigin=null;if(origin?.isConnected&&!origin.disabled)origin.focus();else if(!by('deliver').disabled)by('deliver').focus();else by('openMenu').focus();});by('toggleHint').onclick=()=>{hintsEnabled=!hintsEnabled;if(hintsEnabled)selected=null;render();};by('store').onclick=()=>selected?.zone==='board'&&apply({type:'store',from:selected.i});by('discard').onclick=()=>{if(selected?.zone==='board'&&confirm('Descartar este item?'))apply({type:'discard',from:selected.i,confirmed:true});};by('rest').onclick=()=>apply({type:'rest'});by('reset').onclick=async()=>{if(confirm('Reiniciar toda a campanha? Exporte seu save antes se quiser preservar o progresso.')){if(await persist(r.initial()))announceFeedback('Mudança reiniciada.',{show:true});}};document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){selected=null;render();}if(e.target.parentElement?.id!=='board')return;const i=Number(e.target.dataset.idx),delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(delta===undefined)return;e.preventDefault();if((delta===-1&&i%7===0)||(delta===1&&i%7===6))return;by('board').children[i+delta]?.focus();});render();
-by('exportSave').onclick=()=>{const data=blocked&&record?record:encode(state);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='werk-it-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-by('importSave').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f||busy)return;try{if(f.size>1000000)throw Error('Arquivo muito grande.');const raw=JSON.parse(await f.text());const next=decode(raw);if(!next)throw Error('Save inválido ou versão incompatível.');if(confirm('Substituir a partida atual pelo save importado?'))await persist(next);}catch(err){by('saveStatus').textContent=err.message;}};
-by('restoreSave').onclick=async()=>{if(recovery&&confirm('Restaurar a última revisão válida?'))await persist(recovery);};
-async function boot(){const loading=by('bootLoading');loading.hidden=false;try{store=await openStore();record=await store.read();readReady=true;const x=inspect(record);if(x.status==='new'||x.status==='ok'){state=x.state;blocked=false;by('saveStatus').textContent=x.status==='new'?'Nova partida · salvamento automático ativo.':'Partida restaurada.';}else{recovery=x.status==='recover'?x.state:null;by('saveStatus').textContent=x.status==='future'?'Save de versão futura. Exporte antes de substituir.':recovery?'Save danificado. Restaure a última revisão válida ou exporte o original.':'Save danificado. Exporte antes de reiniciar.';}}catch(e){by('saveStatus').textContent='Não foi possível abrir o save: '+e.message;}finally{try{busy=false;render();}finally{loading.hidden=true;}}}
-for(const [button,dialogId] of Object.entries({openMenu:'menuDialog',openHome:'homeDialog',openHome2:'homeDialog'})){by(button).onclick=()=>by(dialogId).showModal();}
-for(const [button,dialogId] of Object.entries({openStory:'storyDialog',openCollection:'collectionDialog'})){by(button).onclick=()=>{by('menuDialog').close();by(dialogId).showModal();};by(dialogId).addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))by('openMenu').focus({preventScroll:true});});}
-for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>by(button.dataset.close).close();
-const prefs=audioPrefs();by('sfxToggle').checked=prefs.enabled;by('sfxVolume').value=String(Math.round(prefs.volume*100));function updateAudio(){setAudio(by('sfxToggle').checked,Number(by('sfxVolume').value)/100);unlockAudio();}by('sfxToggle').onchange=updateAudio;by('sfxVolume').oninput=updateAudio;by('testSound').onclick=async()=>{await unlockAudio();playCue('merge');};document.addEventListener('pointerdown',unlockAudio,{passive:true});document.addEventListener('keydown',unlockAudio);installPhone({getState:()=>state,commit:apply});
+function announceFeedback(message, {show=false, persistent=false} = {}) {
+ const el = by('feedback');
+ clearTimeout(feedbackTimer);
+ text('feedback',message);
+ el.classList.toggle('toast-visible',show);
+ el.classList.toggle('blocked-warning',persistent);
+ if (show && !persistent) feedbackTimer = setTimeout(() => el.classList.remove('toast-visible'),3800);
+}
+
+function renderApartment() {
+ const data = apartment(state);
+ const key = data.steps.map(step => step.done).join('/');
+ if (renderedApartment === key) return;
+ renderedApartment = key;
+ text('apartmentTitle',data.title);
+ text('apartmentDescription',data.description);
+ text('apartmentNext', data.invited ? 'Você já pode visitar o Último Salto.' :
+  data.id === 'A1' ? 'Próximo objetivo: receber o convite para a boate.' : 'Objetivo: desbloquear a primeira faxina.');
+ by('apartmentSteps').replaceChildren(...data.steps.map(step => {
+  const li = document.createElement('li');
+  li.textContent = (step.done ? '✓ ' : '○ ') + step.title;
+  li.classList.toggle('done',step.done);
+  return li;
+ }));
+ const img = by('apartmentImage');
+ if (img.dataset.state === data.id) return;
+ img.dataset.state = data.id;
+ img.hidden = false;
+ img.alt = data.id === 'A0' ? 'Apartamento de Davi durante a mudança' : 'Apartamento de Davi arrumado';
+ loadRuntimeImage(img, asset + apartmentAssets[data.id], {onfailure:() => {
+  if (data.id === 'A1') {
+   img.alt = 'Apartamento de Davi durante a mudança';
+   loadRuntimeImage(img, asset + apartmentAssets.A0, {onfailure:() => {img.hidden = true;}});
+  } else img.hidden = true;
+ }});
+}
+
+function renderStage() {
+ const active = episodes.findIndex(e => !state.unlockedScenes.includes(e.until));
+ const finished = active === -1;
+ const index = finished ? episodes.length - 1 : active;
+ const episode = episodes[index];
+ const number = String(episode.number).padStart(2,'0');
+ const previousEnd = episodeRanges[index - 1] ?? 0;
+ const count = Math.min(state.completed.length, episodeRanges[index]) - previousEnd;
+ text('chapterLabel',finished ? 'TEMPORADA 01 CONCLUÍDA' : 'EPISÓDIO ' + number + ' / 10');
+ text('chapterTitle',episode.title);
+ text('progress',finished ? 'Todos os ' + r.orders.length + ' pedidos entregues' :
+  count + '/' + (episodeRanges[index] - previousEnd) + ' pedidos do episódio');
+ by('clubStatus').hidden = false;
+ text('clubStatus', finished ? 'O Último Salto reabriu.' : episode.objective);
+ stage.classList.toggle('club',episode.number > 1);
+ stage.dataset.location = episode.number === 2
+  ? (state.unlockedScenes.includes('s01e02.caio') ? 'club-dressing' :
+   state.unlockedScenes.includes('s01e02.fashion') ? 'club-stage' : 'club-entry')
+  : episode.location;
+}
+
+function renderOrder() {
+ const scene = r.pendingScene(state);
+ const order = r.nextOrder(state);
+ const list = by('orderVisual');
+ const deliver = by('deliver');
+ const achievement = !scene && !order && latestMilestone(state);
+ text('orderTitle', scene?.title ?? (order ? order.title ?? orderTitles[state.completed.length] : 'A casa está aberta!'));
+ if (order !== renderedOrder) {
+  renderedOrder = order;
+  const rows = (order?.requirements ?? []).map(requirement => {
+   const def = r.catalog[requirement.family][requirement.level - 1];
+   const row = document.createElement('div');
+   row.className = 'req';
+   row.setAttribute('role','listitem');
+   const label = document.createElement('span');
+   label.className = 'req-name';
+   label.textContent = def.name;
+   row.append(visual(def),label);
+   return row;
+  });
+  list.replaceChildren(...rows);
+  list.parentElement.hidden = !order;
+ }
+ if (order) {
+  const items = [...state.board,...state.inventory];
+  order.requirements.forEach((requirement,index) => {
+   const match = items.findIndex(item => item?.kind === 'item' && item.family === requirement.family && item.level === requirement.level);
+   const ready = match !== -1;
+   if (ready) items[match] = null;
+   const row = list.children[index];
+   row.classList.toggle('req-ready',ready);
+   row.setAttribute('aria-label',row.querySelector('.req-name').textContent + (ready ? ' disponível' : ' faltando'));
+  });
+ }
+ let detail = 'Reveja cenas, jogue atividades ou continue descobrindo itens.';
+ if (scene) detail = scene.cost + (scene.cost === 1 ? ' estrela para abrir a cena' : ' estrelas para abrir a cena');
+ if (order) detail = '+' + order.stars + ' ★ · +' + order.coins + ' moedas · +' + order.xp + ' XP';
+ text('orderDetail',detail);
+ text('deliver', scene ? 'Ver o babado' : order ? 'Entregar!' : achievement ? 'Ver conquista' : 'Concluído');
+ deliver.disabled = blocked || (scene ? state.stars < scene.cost : order ? !r.matches(state,order) : !achievement);
+ deliver.setAttribute('aria-disabled',String(deliver.disabled || busy));
+ tray.classList.toggle('ready',Boolean(scene || order) && !deliver.disabled);
+}
+
+function renderCollection() {
+ const key = state.discovered.join('/');
+ if (key === renderedDiscoveries) return;
+ renderedDiscoveries = key;
+ by('discoveries').replaceChildren(...Object.values(r.catalog).flat().map(def => {
+  const entry = document.createElement('div');
+  entry.className = 'discovery';
+  if (state.discovered.includes(def.id)) {
+   const label = document.createElement('span');
+   label.textContent = def.name;
+   entry.append(visual(def),label);
+  } else {
+   entry.classList.add('unknown');
+   entry.textContent = familyName(def.family) + ' L' + def.level + ' · ?';
+  }
+  return entry;
+ }));
+}
+
+function renderStory() {
+ const key = state.unlockedScenes.join('/');
+ if (key === renderedStory) return;
+ renderedStory = key;
+ by('story').replaceChildren(...episodes.flatMap(episode => {
+  const scenes = r.scenes.filter(scene => episodeForScene(scene) === episode.number && state.unlockedScenes.includes(scene.id));
+  if (!scenes.length) return [];
+  const section = document.createElement('section');
+  const heading = document.createElement('h3');
+  heading.textContent = episode.number + '. ' + episode.title;
+  section.append(heading);
+  for (const scene of scenes) {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.textContent = scene.title + ' · Rever';
+   button.onclick = () => {
+    by('storyDialog').close();
+    showScene(scene,by('openMenu'));
+   };
+   section.append(button);
+  }
+  return [section];
+ }));
+ if (!by('story').children.length) {
+  const p = document.createElement('p');
+  p.textContent = 'Entregue o primeiro pedido para abrir a história.';
+  by('story').append(p);
+ }
+}
+
+function renderSelection() {
+ board.render(state.board,selected,blocked);
+ bag.render(state.inventory,selected,blocked);
+ by('store').disabled = blocked || selected?.zone !== 'board' || !state.inventory.includes(null);
+ by('discard').disabled = blocked || selected?.zone !== 'board';
+}
+
+function render() {
+ renderApartment();
+ renderStage();
+ renderSelection();
+ for (const resource of ['energy','coins','stars','xp']) text(resource,state[resource]);
+ let shelfOpen = false;
+ for (const [family,button] of shelf) {
+  const available = r.generatorAvailable(state,family);
+  button.hidden = !available;
+  button.disabled = blocked;
+  shelfOpen ||= available;
+ }
+ by('generatorShelf').hidden = !shelfOpen;
+ const hasPhone = state.unlockedScenes.includes('s01e02.caio');
+ by('openPhone').disabled = blocked || !hasPhone;
+ by('openPhone').title = hasPhone ? 'Abrir Bateu!' : 'Libera após conhecer Caio';
+ by('rest').disabled = blocked || state.energy !== 0;
+ by('reset').disabled = busy || !readReady;
+ by('exportSave').disabled = busy || !readReady;
+ by('importSave').disabled = busy || !readReady;
+ by('restoreSave').hidden = !recovery;
+ by('restoreSave').disabled = busy;
+ if (blocked && !busy) {
+  announceFeedback('Partida bloqueada. Abra Bastidores para verificar o save.',{show:true,persistent:true});
+ } else if (!blocked && by('feedback').classList.contains('blocked-warning')) {
+  announceFeedback('');
+ }
+ renderOrder();
+ renderHint();
+}
+
+function select(next) {
+ selected = next;
+ renderSelection();
+}
+
+function chooseBoard(index) {
+ if (busy || blocked) return;
+ const cell = state.board[index];
+ if (cell?.kind === 'generator') {
+  apply({type:'spawn',family:cell.family});
+ } else if (cell?.kind === 'locked') {
+  announceFeedback('Gerador de outro capítulo.',{show:true});
+ } else if (selected?.zone === 'inventory') {
+  apply({type:'retrieve',slot:selected.i,to:index});
+ } else if (selected?.zone === 'board') {
+  if (selected.i === index) select(null);
+  else apply({type:'move',from:selected.i,to:index});
+ } else if (cell?.kind === 'item') {
+  select({zone:'board',i:index});
+  const def = r.def(cell);
+  announceFeedback(def.name + ' · ' + def.description,{show:true});
+ }
+}
+
+function chooseBag(index) {
+ if (busy || blocked) return;
+ const item = state.inventory[index];
+ if (item?.kind === 'item') select(selected?.zone === 'inventory' && selected.i === index ? null : {zone:'inventory',i:index});
+ else if (selected?.zone === 'board') apply({type:'store',from:selected.i,slot:index});
+}
+
+async function persist(next) {
+ if (!store || busy || !readReady) return false;
+ busy = true;
+ by('deliver').setAttribute('aria-disabled','true');
+ by('board').setAttribute('aria-busy','true');
+ try {
+  record = await store.write(record,next);
+  state = next;
+  selected = null;
+  blocked = false;
+  recovery = null;
+  text('saveStatus','Partida salva neste navegador.');
+  return true;
+ } catch (error) {
+  blocked = true;
+  text('saveStatus','Gravação falhou: ' + error.message + ' Recarregue antes de continuar.');
+  return false;
+ } finally {
+  busy = false;
+  by('board').removeAttribute('aria-busy');
+  render();
+ }
+}
+
+async function apply(action) {
+ if (busy || blocked) return false;
+ const before = state;
+ const result = r.transition(before,action);
+ if (!result.ok) {
+  announceFeedback(result.message,{show:true});
+  playCue('invalid');
+  return false;
+ }
+ if (!await persist(result.state)) return false;
+ const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
+ const message = action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
+  action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
+ announceFeedback(message,{show:!['spawn','move','scene','activity'].includes(action.type)});
+ playEffect(effectFor(before,state,action));
+ const milestone = newMilestone(before,state,action);
+ if (milestone) pendingAchievement = milestone;
+ return true;
+}
+
+function renderLine() {
+ const line = dialogueLines[lineIndex];
+ text('sceneSpeaker',line.speaker);
+ text('sceneText',line.text);
+ text('sceneCounter',(lineIndex + 1) + ' / ' + dialogueLines.length);
+ const fallback = by('portraitFallback');
+ fallback.textContent = line.speaker.slice(0,1);
+ fallback.hidden = false;
+ const previous = by('scenePortrait');
+ const img = previous.cloneNode(false);
+ img.removeAttribute('src');
+ img.hidden = true;
+ img.decoding = 'async';
+ previous.replaceWith(img);
+ const profile = closet.profile();
+ if (line.speaker === 'Davi') img.parentElement.dataset.backdrop = profile.backdrop;
+ else delete img.parentElement.dataset.backdrop;
+ const candidates = line.speaker === 'Davi' ? daviPortraitCandidates(profile,line,availableArt) : portraitCandidates(line);
+ function tryPortrait(index) {
+  if (!img.isConnected || index >= candidates.length) return;
+  loadRuntimeImage(img,asset + candidates[index],{
+   onload:() => {
+    if (!img.isConnected) return;
+    img.hidden = false;
+    fallback.hidden = true;
+   },
+   onfailure:() => tryPortrait(index + 1)
+  });
+ }
+ tryPortrait(0);
+ by('previousLine').disabled = lineIndex === 0;
+ const lastLine = lineIndex === dialogueLines.length - 1;
+ text('closeScene',lastLine ? 'Fim do babado' : 'Conta mais');
+ const activity = lastLine && activities.find(activity => activity.gate === shown);
+ by('openSceneActivity').hidden = !activity;
+ text('openSceneActivity',activity ? 'Jogar ' + activity.title : '');
+ animateLine();
+}
+
+function showScene(scene, origin = by('deliver')) {
+ if (by('sceneDialog').open) return;
+ shown = scene.id;
+ dialogueOrigin = origin;
+ dialogueLines = dialogue(scene);
+ lineIndex = 0;
+ text('sceneTitle',scene.title);
+ renderLine();
+ by('sceneDialog').showModal();
+ by('closeScene').focus();
+}
+
+function showAchievement(id,{celebrate=false,origin=document.activeElement}={}) {
+ const data = Object.hasOwn(milestones,id) ? milestones[id] : null;
+ if (!data || !state.unlockedScenes.includes(id) || document.querySelector('dialog[open]')) return false;
+ achievementOrigin = origin;
+ text('achievementTitle',data.title);
+ text('achievementDetail',data.detail);
+ text('achievementProgress',data.chapter === 10 ? 'TEMPORADA 01 CONCLUÍDA' :
+  'EPISÓDIO ' + String(data.chapter).padStart(2,'0') + ' CONCLUÍDO');
+ by('achievementDialog').showModal();
+ by('closeAchievement').focus();
+ if (celebrate) playCue('reward');
+ return true;
+}
+
+function returnFocus(origin) {
+ const target = origin?.isConnected && !origin.disabled ? origin :
+  by('deliver').disabled ? by('openMenu') : by('deliver');
+ target.focus({preventScroll:true});
+}
+
+by('deliver').onclick = async () => {
+ if (busy || blocked) return;
+ const scene = r.pendingScene(state);
+ if (scene) {
+  if (await apply({type:'scene',id:scene.id})) showScene(scene);
+ } else {
+  const order = r.nextOrder(state);
+  if (order) await apply({type:'deliver',id:order.id});
+  else showAchievement(latestMilestone(state));
+ }
+};
+by('closeScene').onclick = () => {
+ if (lineIndex < dialogueLines.length - 1) {
+  lineIndex++;
+  renderLine();
+ } else by('sceneDialog').close();
+};
+by('previousLine').onclick = () => {
+ if (lineIndex <= 0) return;
+ lineIndex--;
+ renderLine();
+ if (lineIndex === 0) by('closeScene').focus();
+};
+by('skipScene').onclick = () => by('sceneDialog').close();
+by('openSceneActivity').onclick = () => {
+ const activity = activities.find(activity => activity.gate === shown);
+ if (!activity) return;
+ by('sceneDialog').close();
+ activityView.open(activity.id);
+};
+by('sceneDialog').addEventListener('close',() => {
+ const id = pendingAchievement;
+ pendingAchievement = null;
+ if (id === shown && showAchievement(id,{celebrate:true,origin:dialogueOrigin})) return;
+ if (!document.querySelector('dialog[open]')) returnFocus(dialogueOrigin);
+});
+by('closeAchievement').onclick = () => by('achievementDialog').close();
+by('achievementDialog').addEventListener('close',() => returnFocus(achievementOrigin));
+
+by('toggleHint').onclick = () => {
+ hintsPreference = by('toggleHint').getAttribute('aria-pressed') !== 'true';
+ if (hintsPreference) select(null);
+ renderHint();
+};
+by('store').onclick = () => {
+ if (selected?.zone === 'board') apply({type:'store',from:selected.i});
+};
+by('discard').onclick = () => {
+ if (!busy && selected?.zone === 'board' && confirm('Descartar este item?')) {
+  apply({type:'discard',from:selected.i,confirmed:true});
+ }
+};
+by('rest').onclick = () => apply({type:'rest'});
+document.addEventListener('keydown',event => {
+ if (event.key === 'Escape' && selected && !document.querySelector('dialog[open]')) select(null);
+});
+
+by('reset').onclick = async () => {
+ if (!busy && confirm('Reiniciar toda a campanha? Exporte seu save antes se quiser preservar o progresso.')) {
+  if (await persist(r.initial())) announceFeedback('Mudança reiniciada.',{show:true});
+ }
+};
+by('exportSave').onclick = () => {
+ if (busy) return;
+ const data = blocked && record ? record : encode(state);
+ const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = 'werk-it-save.json';
+ link.click();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+by('importSave').onchange = async event => {
+ const file = event.target.files?.[0];
+ event.target.value = '';
+ if (!file || busy) return;
+ try {
+  if (file.size > 1000000) throw Error('Arquivo muito grande.');
+  const next = decode(JSON.parse(await file.text()));
+  if (!next) throw Error('Save inválido ou versão incompatível.');
+  if (confirm('Substituir a partida atual pelo save importado?')) await persist(next);
+ } catch (error) {
+  text('saveStatus',error.message);
+ }
+};
+by('restoreSave').onclick = async () => {
+ if (!busy && recovery && confirm('Restaurar a última revisão válida?')) await persist(recovery);
+};
+
+async function boot() {
+ const loading = by('bootLoading');
+ loading.hidden = false;
+ try {
+  store = await openStore();
+  record = await store.read();
+  readReady = true;
+  const loaded = inspect(record);
+  if (loaded.status === 'new' || loaded.status === 'ok') {
+   state = loaded.state;
+   blocked = false;
+   text('saveStatus',loaded.status === 'new' ? 'Nova partida · salvamento automático ativo.' : 'Partida restaurada.');
+  } else {
+   recovery = loaded.status === 'recover' ? loaded.state : null;
+   text('saveStatus',loaded.status === 'future' ? 'Save de versão futura. Exporte antes de substituir.' :
+    recovery ? 'Save danificado. Restaure a última revisão válida ou exporte o original.' : 'Save danificado. Exporte antes de reiniciar.');
+  }
+ } catch (error) {
+  text('saveStatus','Não foi possível abrir o save: ' + error.message);
+ } finally {
+  busy = false;
+  try {render();}
+  finally {loading.hidden = true;}
+ }
+}
+
+for (const [button,dialog] of Object.entries({openMenu:'menuDialog',openHome:'homeDialog',openHome2:'homeDialog'})) {
+ by(button).onclick = () => {if (!busy) by(dialog).showModal();};
+}
+for (const [button,dialog,prepare] of [['openStory','storyDialog',renderStory],['openCollection','collectionDialog',renderCollection]]) {
+ by(button).onclick = () => {
+  prepare();
+  by('menuDialog').close();
+  by(dialog).showModal();
+ };
+ by(dialog).addEventListener('close',() => {
+  if (!document.querySelector('dialog[open]')) by('openMenu').focus({preventScroll:true});
+ });
+}
+for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => by(button.dataset.close).close();
+
+const prefs = audioPrefs();
+by('sfxToggle').checked = prefs.enabled;
+by('sfxVolume').value = String(Math.round(prefs.volume * 100));
+function updateAudio() {
+ setAudio(by('sfxToggle').checked,Number(by('sfxVolume').value) / 100);
+ unlockAudio();
+}
+by('sfxToggle').onchange = updateAudio;
+by('sfxVolume').oninput = updateAudio;
+by('testSound').onclick = async () => {
+ await unlockAudio();
+ playCue('merge');
+};
+document.addEventListener('pointerdown',unlockAudio,{passive:true});
+document.addEventListener('keydown',unlockAudio);
+installPhone({getState:() => state, commit:apply});
+const activityView = installActivities({getState:() => state, commit:apply, renderProp:(family,level) => visual(r.catalog[family][level - 1])});
+installDrag({getState:() => state, commit:apply, onCancel:() => {
+ announceFeedback('Solte em uma célula vazia, item igual ou espaço livre na bolsa.',{show:true});
+}});
+
 boot();
-
-installDrag({getState:()=>state,commit:apply,onCancel:()=>{announceFeedback('Solte em uma célula vazia, item igual ou espaço livre na bolsa.',{show:true});}});

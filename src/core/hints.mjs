@@ -32,7 +32,10 @@ export function nextHint(s,r){
   if(fromBag)return hint('retrieve','Retire o item destacado da bolsa para combinar no tabuleiro.',[inv(fromBag.i),b(empty)],{type:'retrieve',slot:fromBag.i,to:empty});
   if(!s.energy&&!s.free)return hint('rest','Energia zerada? Cochilo de diva: descanse para recuperar 20.',[button('rest')],{type:'rest'});
   const g=r.generators[q.family];
-  if(g&&s.board[g.cell]?.kind==='generator')return hint('spawn','Use o gerador destacado para produzir itens de '+name+'.',[b(g.cell)],{type:'spawn',family:q.family});
+  if(r.generatorAvailable(s,q.family)){
+   const target=g.after?button('generate-'+q.family):b(g.cell);
+   return hint('spawn','Use o gerador destacado para produzir itens de '+name+'.',[target],{type:'spawn',family:q.family});
+  }
   return hint('blocked','O gerador necessário ainda não está disponível.');
  }
  // Full board: protect items already reserved for delivery.
