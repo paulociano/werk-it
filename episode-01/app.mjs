@@ -21,10 +21,15 @@ const stage = document.querySelector('.stage');
 const tray = document.querySelector('.order-tray');
 const board = createBoardView(by('board'), 63, r, visual, chooseBoard);
 const bag = createBoardView(by('inventory'), 8, r, visual, chooseBag);
-const closet = installCloset({asset, storage:{
- getItem:key => localStorage.getItem(key),
- setItem:(key,value) => localStorage.setItem(key,value)
-}});
+const closet = installCloset({
+ asset,
+ storage:{
+  getItem:key => localStorage.getItem(key),
+  setItem:(key,value) => localStorage.setItem(key,value)
+ },
+ getShop:() => ({owned:state.ownedBackdrops ?? [],coins:state.coins,available:readReady && !busy && !blocked}),
+ purchase:id => apply({type:'buyBackdrop',id})
+});
 const orderTitles = [
  'A caixa da desgraça', 'Café, pelo amor', 'Operação passa pano', 'Cafeína e decisões ruins',
  'Receber visita sem vergonha', 'Boca de fofoca', 'Costura de emergência', 'Maquiagem e café',
@@ -377,8 +382,9 @@ async function apply(action) {
  const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
  const message = action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
   action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
- announceFeedback(message,{show:!['spawn','move','scene','activity'].includes(action.type)});
- playEffect(effectFor(before,state,action));
+ announceFeedback(message,{show:!['spawn','move','scene','activity','buyBackdrop'].includes(action.type)});
+ if (action.type === 'buyBackdrop') playCue('reward');
+ else playEffect(effectFor(before,state,action));
  const milestone = newMilestone(before,state,action);
  if (milestone) pendingAchievement = milestone;
  return true;

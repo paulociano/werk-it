@@ -2,6 +2,8 @@
 
 **Junte tudo. Menos o juízo.**
 
+[Jogar no GitHub Pages](https://paulociano.github.io/werk-it/)
+
 Jogo narrativo Merge-2 sobre a rotina de um homem gay adulto, com humor escrachado, cultura drag, amizades, romances, aplicativos fictícios de encontros e minigames integrados à história.
 
 ## Direção aprovada — 08/12/2026
@@ -19,10 +21,10 @@ Jogo narrativo Merge-2 sobre a rotina de um homem gay adulto, com humor escracha
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md): regras, economia experimental, pedidos, dados, arquitetura candidata, testes e gates.
 - [Alternativas históricas](docs/CONCEPT_OPTIONS.md): propostas originais, substituídas pelo conceito oficial.
 
-## Estado atual
+## Estado inicial
 Pré-produção. Conceito aprovado em sua direção; Story Bible e GDD v0.1 registrados, aguardam refinamento de arte, playtest e validação técnica. Não há código, assets finais, build ou publicação ativa. Nome e marcas fictícias ainda não verificados comercialmente.
 
-## Próximos marcos
+## Marcos previstos na pré-produção
 1. Character Bible, World Bible, Art Bible, wireframes e contratos de asset.
 2. Grounding de versões e protótipo merge com placeholders e testes.
 3. Vertical slice completo, com arte aprovada, dois capítulos e minigame.
@@ -96,11 +98,13 @@ Davi casual v04 normalizado e integrado como preview; três looks com seis expre
 ## 0.10 — Episódio 03 e BATCH 011
 [Contrato e QA](docs/E03_010.md). Três novos pedidos, duas cenas, Bia e Bruno em diálogo, nova conquista e migração v1–v3 para v4. Retratos de runtime são previews normalizados; revisão humana e playtest em navegador pendentes. Objetos escondidos permanece no roadmap.
 
-## 0.12 — Primeira temporada jogável
+## 0.13 — Primeira temporada jogável
 
-Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v6 e as atividades podem ser rejogadas.
+Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v7 e as atividades podem ser rejogadas.
 
-O save local importa versões 1–5. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
+O save local importa versões 1–6. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
+
+**Closet do Davi** · Use as moedas da campanha para comprar fundos opcionais. Veja cada fundo na prévia, compre com o saldo do jogo e salve o visual para usá-lo nos diálogos. O save da campanha conserva os fundos comprados ao exportar e importar.
 
 **Arte e áudio da temporada** · Os 28 sprites e os quatro cenários do [BATCH 012](prompts/BATCH_012.md) estão integrados. O [manifesto](docs/ASSET_MANIFEST.json) registra os masters e exports. Duas trilhas acompanham os locais da campanha. A vinheta toca na reabertura e o efeito de pista é usado no CSI Paetê. O menu Bastidores permite ajustar música e efeitos separadamente.
 

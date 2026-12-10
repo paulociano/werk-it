@@ -42,6 +42,11 @@ export function campaign(coffee,extension=null){
   if(!claimed)return fail("Atividade indisponível ou já concluída.");
   n=claimed;message="Atividade concluída.";break;
  }
+ case "buyBackdrop":{
+  const purchase=extension?.buyBackdrop?.(n,a.id);
+  if(!purchase?.state)return fail(purchase?.message??"Compra indisponível.");
+  n=purchase.state;message=purchase.message;break;
+ }
  default:return fail("Ação desconhecida.");}
  return {ok:true,state:extension?extension.activate(n):n,message};
  }

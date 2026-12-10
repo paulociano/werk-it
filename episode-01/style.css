@@ -180,9 +180,9 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 #openCloset{grid-column:1/-1}.closet-dialog{max-height:90dvh;overflow-y:auto;box-sizing:border-box}.closet-dialog h3{margin:12px 0 6px;color:#3b2049;font-size:15px}
 .closet-preview{position:relative;display:grid;place-items:center;width:min(100%,240px);aspect-ratio:1;margin:10px auto;border-radius:20px;overflow:hidden;border:2px solid #b98576}
 .closet-preview img{position:absolute;width:100%;height:100%;object-fit:contain}.closet-preview [hidden]{display:none!important}#closetFallback{font-size:64px;font-weight:900;color:#fff2e4}
-.closet-preview[data-backdrop=coral],.portrait-wrap[data-backdrop=coral]{background:radial-gradient(circle at 50% 28%,#f5b29f,#a74860)}
-.closet-preview[data-backdrop=jade],.portrait-wrap[data-backdrop=jade]{background:radial-gradient(circle at 50% 28%,#77c5bc,#176c74)}
-.closet-preview[data-backdrop=violet],.portrait-wrap[data-backdrop=violet]{background:radial-gradient(circle at 50% 28%,#c2a0e4,#583779)}
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=coral]{background:radial-gradient(circle at 50% 28%,#f5b29f,#a74860)}
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=jade]{background:radial-gradient(circle at 50% 28%,#77c5bc,#176c74)}
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=violet]{background:radial-gradient(circle at 50% 28%,#c2a0e4,#583779)}
 .closet-looks,.closet-backdrops,.closet-actions{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.closet-dialog button{min-height:44px;white-space:normal}.closet-looks button{display:grid;gap:3px;text-align:left}.closet-looks small{font-size:11px;line-height:1.3}.closet-dialog button[aria-pressed=true]{outline:2px solid #176c74;outline-offset:-3px;font-weight:900}.closet-dialog button:disabled{opacity:.55}.closet-note,#closetStatus{font-size:12px;line-height:1.45}.closet-note{color:#583779}
 
 /* Temporada 1 */
@@ -363,4 +363,66 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 }
 .stage.club[data-location="reopening"]:after {
  background-image: linear-gradient(135deg,transparent 45%,#f5c45b3b),url('../public/assets/environments/club_stage_c3_wide.webp');
+}
+
+/* Fundos do closet, com a mesma cor na prévia e nos diálogos. */
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=neon-pista] {
+ background: radial-gradient(ellipse at 77% 20%,#b95af0,transparent 51%),
+  radial-gradient(ellipse at 25% 67%,#1fcaeb,transparent 55%),#342756;
+}
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=rosa-after] {
+ background: radial-gradient(ellipse at 73% 18%,#ffb0aa,transparent 55%),
+  radial-gradient(ellipse at 26% 53%,#e165b5,transparent 62%),#5b2758;
+}
+:is(.closet-preview,.portrait-wrap,.backdrop-swatch)[data-backdrop=ouro-estreia] {
+ background: radial-gradient(ellipse at 54% 18%,#ffdf85,transparent 55%),
+  radial-gradient(ellipse at 25% 70%,#dc8443,transparent 58%),#493040;
+}
+.closet-backdrop-heading {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ gap: 10px;
+}
+.closet-coins {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ font-size: 13px;
+ margin: 0;
+}
+.closet-coins img { width: 18px; height: 18px; object-fit: contain; }
+.closet-looks,.closet-backdrops {
+ grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#closetDialog :is(.closet-looks,.closet-backdrops) button {
+ display: grid;
+ align-content: start;
+ justify-items: stretch;
+ padding: 7px;
+ border: 1px solid #c98484;
+ border-radius: 8px;
+ background: #fffaf4;
+ font-size: 11px;
+ gap: 5px;
+}
+#closetDialog :is(.closet-looks,.closet-backdrops) button[aria-pressed=true] {
+ background: #e5f0eb;
+}
+#closetDialog .closet-looks button {
+ text-align: left;
+}
+.backdrop-swatch {
+ display: block;
+ border-radius: 4px;
+ height: 20px;
+}
+.closet-backdrops small { color: #64324d; font-size: 10px; }
+#closetPurchaseNote:empty { display: none; }
+#closetStatus { min-height: 1.2em; }
+@media (max-width:480px) {
+ .closet-preview { width: min(100%,160px); }
+ #closetDialog .closet-looks small { font-size: 10px; }
+ .closet-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ #closetDialog .closet-actions button { min-height: 50px; padding: 9px 5px; font-size: 11px; }
 }

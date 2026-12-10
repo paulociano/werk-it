@@ -1,16 +1,14 @@
 import {expressionPath} from '../ui/e01-story.mjs';
-// Cosmetic profile is intentionally independent of campaign progression and save v3.
+import {backdrops} from './backdrops.mjs';
+export {backdrops};
+
+// The local profile stores the selected look. The campaign save stores purchases.
 export const PROFILE_KEY='werk-it.avatar.v1';
 export const PROFILE_VERSION=1;
 export const looks=Object.freeze({
  'preset-a':Object.freeze({label:'Mudança, meu amor',description:'Camiseta coral · cabelo ondulado',portrait:'characters/davi_portrait_neutral_1024.png',available:true}),
  'work':Object.freeze({label:'Freela e boleto',description:'Camisa verde-petróleo · camiseta creme',portrait:'characters/davi_work_portrait.png',available:true}),
  'party':Object.freeze({label:'A noite é nossa',description:'Camisa de cetim violeta',portrait:'characters/davi_party_portrait.png',available:true})
-});
-export const backdrops=Object.freeze({
- coral:Object.freeze({label:'Coral pop'}),
- jade:Object.freeze({label:'Verde-petróleo'}),
- violet:Object.freeze({label:'Roxo camarim'})
 });
 export const defaults=Object.freeze({version:PROFILE_VERSION,look:'preset-a',backdrop:'coral'});
 const validLook=id=>typeof id==='string'&&Object.hasOwn(looks,id)&&looks[id].available;

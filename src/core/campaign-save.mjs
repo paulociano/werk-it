@@ -3,8 +3,10 @@ import {decode as decodeLegacy} from './save.mjs';
 import {activateGenerators} from './e02-content.mjs';
 import {validBateu,reward} from './bateu.mjs';
 import {validActivities} from './activities.mjs';
-export const VERSION=6;
-const contentVersion='campaign-0.12';
+import {backdropSpending} from './backdrops.mjs';
+export const VERSION=7;
+const catalogVersion='campaign-0.12';
+const contentVersion='campaign-0.13';
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).every((v,i)=>v===a[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -23,11 +25,12 @@ export function validState(s){
  for(const [family,g] of Object.entries(r.generators)){
   if(g.after&&!s.unlockedScenes.includes(g.after)&&r.catalog[family].some(d=>s.discovered.includes(d.id)))return false;
  }
- if(!validBateu(s)||!validActivities(s))return false;
+ const spent=backdropSpending(s.ownedBackdrops);
+ if(spent===null||!validBateu(s)||!validActivities(s))return false;
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
- return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
+ return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');return {saveVersion:VERSION,catalogVersion:contentVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
 const v5Families = {tech:'toys', stage:'cruising'};
 
 function migrateV5(state){
@@ -53,7 +56,11 @@ export function decode(v){
   const next=activateGenerators(old);
   return validState(next)?next:null;
  }
- if(v?.saveVersion===VERSION&&v.catalogVersion===contentVersion&&v.contentVersion===contentVersion){
+ if(v?.saveVersion===VERSION&&v.catalogVersion===catalogVersion&&v.contentVersion===contentVersion){
+  return validState(v.state)?encode(v.state).state:null;
+ }
+ if(v?.state?.ownedBackdrops!==undefined)return null;
+ if(v?.saveVersion===6&&v.catalogVersion===catalogVersion&&v.contentVersion==='campaign-0.12'){
   return validState(v.state)?encode(v.state).state:null;
  }
  if(v?.saveVersion===5&&v.catalogVersion==='campaign-0.11'&&v.contentVersion==='campaign-0.11'){
