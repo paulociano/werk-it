@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1dc31968735cfdb76196b41dbb2e92cb1764cd87",
+  "checkedAt": "2026-12-11",
+  "scope": "B013–020; first pixel audit B013–014",
+  "note": "Receipt does not equal approval. PNG RGB header is not full decode. Alpha margin pass is not artistic review. No runtime exports created.",
+  "assets": [
+    {
+      "id": "B013-01",
+      "masterPath": "art-source/masters/environments/season01_journey_map_master_v01.png",
+      "actualPath": "art-source/masters/environments/season01_journey_map_master_v01.png",
+      "sha": "7df1887cc2f8c68c9eb38c2a3f88cddfe46b2b6b",
+      "bytes": 3358489,
+      "receipt": "present",
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
+    },
+    {
+      "id": "B013-02",
+      "masterPath": "art-source/masters/environments/activity_date_table_master_v01.png",
+      "actualPath": "art-source/masters/environments/activity_date_table_master_v01.png",
+      "sha": "e741686356dbc2436c0dc6145c55a0a02548580b",
+      "bytes": 2323627,
+      "receipt": "present",
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
+    },
+    {
+      "id": "B013-03",
+      "masterPath": "art-source/masters/environments/activity_bar_counter_master_v01.png",
+      "actualPath": "art-source/masters/environments/activity_bar_counter_master_v01.png",
+      "sha": "957f0921ca62e8b3c3a75babe1584a8a570cd999",
+      "bytes": 2373966,
+      "receipt": "present",
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
+    },
+    {
+      "id": "B013-04",
+      "masterPath": "art-source/masters/environments/activity_show_console_master_v01.png",
+      "actualPath": "art-source/masters/environments/activity_show_console_master_v01.png",
+      "sha": "fc130d600b4c19a89fc0efd381c65aa30d3cb4c8",
+      "bytes": 2419362,
+      "receipt": "present",
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
+    },
+    {
+      "id": "B013-05",
+      "masterPath": "art-source/masters/environments/club_stage_c2_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/club_stage_c2_wide_master_v01.png",
+      "sha": "b8a1731aca7e103977d2306e468c45238faafbe9",
+      "bytes": 2583617,
+      "receipt": "present",
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
+    },
+    {
+      "id": "B013-06",
+      "masterPath": "art-source/masters/characters/bia_expressions_master_v01.png",
+      "actualPath": "art-source/masters/characters/bia_expressions_master_v01.png",
+      "sha": "6bbecacb15bc9327cd5ee0eefd7bdca81b38401a",
+      "bytes": 2297041,
+      "receipt": "present",
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "unsafeAlphaPixelsPerCell": [
+        20262,
+        20308,
+        20463,
+        22510,
+        21565,
+        23120
+      ]
+    },
+    {
+      "id": "B013-07",
+      "masterPath": "art-source/masters/characters/bruno_expressions_master_v01.png",
+      "actualPath": "art-source/masters/characters/bruno_expressions_master_v01.png",
+      "sha": "b9c1688129d8ebf9ceb7bb259204d8af70ca9702",
+      "bytes": 2066740,
+      "receipt": "present",
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "unsafeAlphaPixelsPerCell": [
+        23361,
+        23373,
+        23836,
+        23555,
+        23429,
+        23690
+      ]
+    },
+    {
+      "id": "B014-01",
+      "masterPath": "art-source/masters/ui/skins/fx_merge_pop_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/fx_merge_pop_master_v01.png",
+      "sha": "0995cd7c14c673abe687b83be0b8c5948d306252",
+      "bytes": 309756,
+      "receipt": "present",
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "unsafeAlphaPixelsPerCell": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "Margin is clear; at least one cell failed nonzero/opaque-pixel criterion. Investigate before export."
+    },
+    {
+      "id": "B014-02",
+      "masterPath": "art-source/masters/ui/skins/fx_merge_max_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/fx_merge_max_master_v01.png",
+      "sha": "f82853a7773a111f9aaed448684068fd6a83dd26",
+      "bytes": 1657445,
+      "receipt": "present",
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "unsafeAlphaPixelsPerCell": [
+        1130,
+        3370,
+        9824,
+        5952,
+        1131,
+        759
+      ]
+    },
+    {
+      "id": "B014-03",
+      "masterPath": "art-source/masters/ui/skins/fx_reward_coins_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/fx_reward_coins_master_v01.png",
+      "sha": "fa7b180721508200a9645166e68de02430c0a895",
+      "bytes": 1668920,
+      "receipt": "present",
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "unsafeAlphaPixelsPerCell": [
+        4447,
+        7480,
+        12879,
+        3234,
+        3481,
+        2770
+      ]
+    },
+    {
+      "id": "B014-04",
+      "masterPath": "art-source/masters/ui/skins/fx_spawn_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/fx_spawn_master_v01.png",
+      "sha": "10d9e83cebe13c920a0905d1812d33e4e0c0a84a",
+      "bytes": 183592,
+      "receipt": "present",
+      "technical": "alpha_margin_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 3078,
+          "opaque": 50,
+          "padding": [
+            186,
+            284,
+            161,
+            152
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 12340,
+          "opaque": 204,
+          "padding": [
+            103,
+            156,
+            136,
+            150
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 22267,
+          "opaque": 332,
+          "padding": [
+            52,
+            111,
+            88,
+            123
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 10389,
+          "opaque": 156,
+          "padding": [
+            117,
+            132,
+            102,
+            152
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 4106,
+          "opaque": 22,
+          "padding": [
+            132,
+            155,
+            150,
+            165
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 1661,
+          "opaque": 1,
+          "padding": [
+            165,
+            186,
+            209,
+            217
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        }
+      ]
+    },
+    {
+      "id": "B015-01",
+      "masterPath": "art-source/masters/characters/davi_gym_portrait_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_gym_portrait_master_v01.png",
+      "sha": "8ba6be592c66de4981bd90800f85394dfa7eda0f",
+      "bytes": 920593,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B015-02",
+      "masterPath": "art-source/masters/characters/davi_brunch_portrait_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_brunch_portrait_master_v01.png",
+      "sha": "2fa3856a9d35e4b04a94d5f2ef92685ca70a889b",
+      "bytes": 1752605,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B015-03",
+      "masterPath": "art-source/masters/characters/davi_gala_portrait_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_gala_portrait_master_v01.png",
+      "sha": "f616984d57690c23435f9bf37a5a6d5f83657e5c",
+      "bytes": 1647962,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B015-04",
+      "masterPath": "art-source/masters/characters/davi_gym_expressions_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_gym_expressions_master_v01.png",
+      "sha": "9e7c1f73308f784c9baf3c7da46e0dd4c699de87",
+      "bytes": 1079341,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B015-05",
+      "masterPath": "art-source/masters/characters/davi_brunch_expressions_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_brunch_expressions_master_v01.png",
+      "sha": "b567e46dd44750ec3fa72120dd9bd9351d9db112",
+      "bytes": 1193573,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B015-06",
+      "masterPath": "art-source/masters/characters/davi_gala_expressions_master_v01.png",
+      "actualPath": "art-source/masters/characters/davi_gala_expressions_master_v01.png",
+      "sha": "fa9d72ccc78ac87fc5568bb0d98a3a996f8b1a99",
+      "bytes": 1045191,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-01",
+      "masterPath": "art-source/masters/characters/bateu_caio_profile_master_v01.png",
+      "actualPath": "art-source/masters/characters/bateu_caio_profile_master_v01.png",
+      "sha": "849337aea33bef4d8048b8a5b6a0901a845e058c",
+      "bytes": 2806111,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-02",
+      "masterPath": "art-source/masters/characters/bateu_nando_profile_master_v01.png",
+      "actualPath": "art-source/masters/characters/bateu_nando_profile_master_v01.png",
+      "sha": "cb63cc3f32b41b2d828a0cfc64303b82133cc46a",
+      "bytes": 2453431,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-03",
+      "masterPath": "art-source/masters/characters/bateu_igor_profile_master_v01.png",
+      "actualPath": "art-source/masters/characters/bateu_igor_profile_master_v01.png",
+      "sha": "2d2212e24ef7ee2493579eac9bdc732aa6601bc5",
+      "bytes": 2355656,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-04",
+      "masterPath": "art-source/masters/ui/skins/bateu_match_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/bateu_match_master_v01.png",
+      "sha": "796d5748d71885759f5d00638491fac6d44c37f3",
+      "bytes": 1318698,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-05",
+      "masterPath": "art-source/masters/ui/skins/bateu_reactions_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/bateu_reactions_master_v01.png",
+      "sha": "0daf633c213cc69cefb0cb57e2064238023b52c2",
+      "bytes": 2140534,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B016-06",
+      "masterPath": "art-source/masters/ui/skins/bateu_empty_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/bateu_empty_master_v01.png",
+      "sha": "9e4362980138bd8301ea9d1f31c133a663249da4",
+      "bytes": 1416538,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B017-01",
+      "masterPath": "art-source/masters/ui/skins/achievement_season01_a_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/achievement_season01_a_master_v01.png",
+      "sha": "42d4829093fa311bb3fe056b78a39a7bec92df9a",
+      "bytes": 2168620,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B017-02",
+      "masterPath": "art-source/masters/ui/skins/achievement_season01_b_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/achievement_season01_b_master_v01.png",
+      "sha": "f9746b7d93a34956a4ad2e2dd2a11b302b634db6",
+      "bytes": 2281026,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B018-01",
+      "masterPath": "art-source/masters/environments/club_dressing_c1_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/club_dressing_c1_wide_master_v01.png",
+      "sha": "4dd7743ed12b1c6a58c728f3521b54292d1dc590",
+      "bytes": 2697004,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B018-02",
+      "masterPath": "art-source/masters/environments/club_entry_c2_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/club_entry_c2_wide_master_v01.png",
+      "sha": "e45fcbe8fbbac8553d528342a8084ebe6bb650e3",
+      "bytes": 3080093,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B018-03",
+      "masterPath": "art-source/masters/environments/apartment_a3_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/apartment_a3_wide_master_v01.png",
+      "sha": "585b20fbac372669fc87e39510ec78e1eb81c1ba",
+      "bytes": 2419818,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B018-04",
+      "masterPath": "art-source/masters/ui/skins/postseason_orders_master_v01.png",
+      "actualPath": "art-source/masters/ui/skins/postseason_orders_master_v01.png",
+      "sha": "373a1060bc614c25ead9befd59f1cf9b0ac48b38",
+      "bytes": 2398665,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-01",
+      "masterPath": "art-source/masters/characters/venus_drag_master_v01.png",
+      "actualPath": "art-source/masters/characters/venus_drag_master_v01.png",
+      "sha": "dee767dca5e355e0501bf69da52a7b836ea9b4d4",
+      "bytes": 2194043,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-02",
+      "masterPath": "art-source/masters/characters/nando_master_v01.png",
+      "actualPath": "art-source/masters/characters/nando_master_v01.png",
+      "sha": "44847ad00769ab1a84babaffb9f97f717afeb39e",
+      "bytes": 2226118,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-03",
+      "masterPath": "art-source/masters/characters/lucia_master_v01.png",
+      "actualPath": "art-source/masters/characters/lucia_master_v01.png",
+      "sha": "9a945225c6e94eabd91aef8872cd8b3fb098dc5f",
+      "bytes": 2288947,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-04",
+      "masterPath": "art-source/masters/characters/jade_master_v01.png",
+      "actualPath": "art-source/masters/characters/jade_master_v01.png",
+      "sha": "d26024b14313b3ee323e47d43b3746de9a9c4c6e",
+      "bytes": 1956956,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-05",
+      "masterPath": "art-source/masters/characters/miguel_master_v01.png",
+      "actualPath": "art-source/masters/characters/miguel_master_v01.png",
+      "sha": "0a63bbd50fd57468ea8a92bb856b2a95ee3c4ed3",
+      "bytes": 2092888,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-06",
+      "masterPath": "art-source/masters/characters/toni_master_v01.png",
+      "actualPath": "art-source/masters/characters/toni_master_v01.png",
+      "sha": "26149dc054f32f299ee375c4e29f51c6f1cda380",
+      "bytes": 1943160,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-07",
+      "masterPath": "art-source/masters/characters/igor_master_v01.png",
+      "actualPath": "art-source/masters/characters/igor_master_v01.png",
+      "sha": "deefc0d9a04032e919c8cf4bb6cbddb69b24915c",
+      "bytes": 2004747,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-08",
+      "masterPath": "art-source/masters/characters/caio_master_v01.png",
+      "actualPath": "art-source/masters/characters/caio_master_v01.png",
+      "sha": "0bc6d5bb6d5dc53567032fb80b46edd27353399e",
+      "bytes": 2043145,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-09",
+      "masterPath": "art-source/masters/characters/cesar_master_v01.png",
+      "actualPath": "art-source/masters/characters/cesar_master_v01.png",
+      "sha": "4737b8a2d4879eb7dd8542eb49d3b377ee6d48be",
+      "bytes": 1858182,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B019-10",
+      "masterPath": "art-source/masters/characters/alex_master_v01.png",
+      "actualPath": "art-source/masters/characters/alex_master_v01.png",
+      "sha": "d0a9135fd8764092486d7afd5b52380335046d08",
+      "bytes": 1944291,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-01",
+      "masterPath": "art-source/masters/environments/orla_festival_f0_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/orla_festival_f0_wide_master_v01.png",
+      "sha": "cf8b94d81f80212f39a983502b5b3d508c91ab61",
+      "bytes": 3349756,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-02",
+      "masterPath": "art-source/masters/environments/orla_festival_f1_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/orla_festival_f1_wide_master_v01.png",
+      "sha": "4e7def00a7139ad7efb84ef443cf173a2a73d208",
+      "bytes": 3288565,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-03",
+      "masterPath": "art-source/masters/environments/orla_festival_f2_rain_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/orla_festival_f2_rain_wide_master_v01.png",
+      "sha": "c5fa99c68d3c9dc90d221a8c2fd2daa767a7449f",
+      "bytes": 3408290,
+      "receipt": "renamed_same_blob",
+      "technical": "not_assessed",
+      "artistic": "not_assessed",
+      "originalReceivedPath": "art-source/masters/environments/orla_festival_f2_rain_wide.png"
+    },
+    {
+      "id": "B020-04",
+      "masterPath": "art-source/masters/environments/atelier_jade_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/atelier_jade_wide_master_v01.png",
+      "sha": "456bb18f82edd586efdedacc8c8e766503025740",
+      "bytes": 2789757,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-05",
+      "masterPath": "art-source/masters/environments/theater_centro_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/theater_centro_wide_master_v01.png",
+      "sha": "896a8a63e7e3efbef77962948c50c07f2675dd87",
+      "bytes": 2353727,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-06",
+      "masterPath": "art-source/masters/environments/rooftop_mirante_wide_master_v01.png",
+      "actualPath": "art-source/masters/environments/rooftop_mirante_wide_master_v01.png",
+      "sha": "38bca65e5cc7095fe56e0ab154f2f1e68f85d81a",
+      "bytes": 3060454,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    },
+    {
+      "id": "B020-07",
+      "masterPath": "art-source/masters/environments/season02_journey_map_master_v01.png",
+      "actualPath": "art-source/masters/environments/season02_journey_map_master_v01.png",
+      "sha": "c18e156a9bb6acf0b6c0dfd203f8a7ff8a252e6d",
+      "bytes": 3655389,
+      "receipt": "present",
+      "technical": "not_assessed",
+      "artistic": "not_assessed"
+    }
+  ]
+}
