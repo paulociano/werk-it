@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceCommit": "1dc31968735cfdb76196b41dbb2e92cb1764cd87",
   "checkedAt": "2026-12-11",
-  "scope": "B013–020 intake; B013–019 first technical gates",
+  "scope": "B013–020 intake and first technical gates for all 46 masters",
   "note": "Receipt does not equal approval. PNG RGB header is not full decode. Alpha margin pass is not artistic review. No runtime exports created.",
   "assets": [
     {
@@ -1355,8 +1355,14 @@
       "sha": "cf8b94d81f80212f39a983502b5b3d508c91ab61",
       "bytes": 3349756,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-02",
@@ -1365,8 +1371,14 @@
       "sha": "4e7def00a7139ad7efb84ef443cf173a2a73d208",
       "bytes": 3288565,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-03",
@@ -1375,9 +1387,15 @@
       "sha": "c5fa99c68d3c9dc90d221a8c2fd2daa767a7449f",
       "bytes": 3408290,
       "receipt": "renamed_same_blob",
-      "technical": "not_assessed",
+      "technical": "contract_mismatch",
       "artistic": "not_assessed",
-      "originalReceivedPath": "art-source/masters/environments/orla_festival_f2_rain_wide.png"
+      "originalReceivedPath": "art-source/masters/environments/orla_festival_f2_rain_wide.png",
+      "png": {
+        "w": 1535,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-04",
@@ -1386,8 +1404,14 @@
       "sha": "456bb18f82edd586efdedacc8c8e766503025740",
       "bytes": 2789757,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-05",
@@ -1396,8 +1420,14 @@
       "sha": "896a8a63e7e3efbef77962948c50c07f2675dd87",
       "bytes": 2353727,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-06",
@@ -1406,8 +1436,14 @@
       "sha": "38bca65e5cc7095fe56e0ab154f2f1e68f85d81a",
       "bytes": 3060454,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-07",
@@ -1416,8 +1452,74 @@
       "sha": "c18e156a9bb6acf0b6c0dfd203f8a7ff8a252e6d",
       "bytes": 3655389,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     }
-  ]
+  ],
+  "summary": {
+    "total": 46,
+    "bytes": 98876429,
+    "byTechnical": {
+      "rgb_header_pass": 23,
+      "alpha_margin_fail": 8,
+      "alpha_margin_pass": 6,
+      "contract_mismatch": 9
+    },
+    "byBatch": [
+      {
+        "batch": 13,
+        "total": 7,
+        "headerOrAlphaPass": 5,
+        "flagged": 2
+      },
+      {
+        "batch": 14,
+        "total": 4,
+        "headerOrAlphaPass": 2,
+        "flagged": 2
+      },
+      {
+        "batch": 15,
+        "total": 6,
+        "headerOrAlphaPass": 4,
+        "flagged": 2
+      },
+      {
+        "batch": 16,
+        "total": 6,
+        "headerOrAlphaPass": 0,
+        "flagged": 6
+      },
+      {
+        "batch": 17,
+        "total": 2,
+        "headerOrAlphaPass": 0,
+        "flagged": 2
+      },
+      {
+        "batch": 18,
+        "total": 4,
+        "headerOrAlphaPass": 2,
+        "flagged": 2
+      },
+      {
+        "batch": 19,
+        "total": 10,
+        "headerOrAlphaPass": 10,
+        "flagged": 0
+      },
+      {
+        "batch": 20,
+        "total": 7,
+        "headerOrAlphaPass": 6,
+        "flagged": 1
+      }
+    ]
+  }
 }
