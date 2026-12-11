@@ -182,7 +182,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_013_014/bia_expressions_inset_preview_v01.png",
+        "sha": "13cb0fa5f09fc3d92862c05c0a995bc473f99bd0",
+        "bytes": 396833,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "6bbecacb15bc9327cd5ee0eefd7bdca81b38401a",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 21502,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21565,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21553,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21815,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21650,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21870,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B013-07",
@@ -281,7 +331,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_013_014/bruno_expressions_inset_preview_v01.png",
+        "sha": "c76b0ef27927d09129080b937d206df0ebcd3003",
+        "bytes": 328038,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "b9c1688129d8ebf9ceb7bb259204d8af70ca9702",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 19791,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19832,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19908,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19814,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19767,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19893,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B014-01",
@@ -479,7 +579,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_013_014/fx_merge_max_inset_preview_v01.png",
+        "sha": "a0fb03cbad717eb5fc0c390000777283edccda93",
+        "bytes": 209187,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "f82853a7773a111f9aaed448684068fd6a83dd26",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 6450,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 13642,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 18849,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 13496,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 5632,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 2508,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B014-03",
@@ -578,7 +728,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_013_014/fx_reward_coins_inset_preview_v01.png",
+        "sha": "e2442e4e82af2ce4905367c1d68a9e1cbad5f2e0",
+        "bytes": 209205,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "fa7b180721508200a9645166e68de02430c0a895",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 7867,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 12090,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 16763,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 11437,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 5690,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 3988,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B014-04",
