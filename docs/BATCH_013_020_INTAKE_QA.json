@@ -1353,7 +1353,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_016_018/bateu_reactions_inset_preview_v01.png",
+        "sha": "147c45e462345cf364ca4264926bd13ad0ac638e",
+        "bytes": 347236,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "0daf633c213cc69cefb0cb57e2064238023b52c2",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 15219,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 16077,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19594,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 17757,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 20991,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 18695,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B016-06",
@@ -1460,7 +1510,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_016_018/achievement_season01_a_inset_preview_v01.png",
+        "sha": "9e566686da9cda147657020887628b2f6836ffa6",
+        "bytes": 368521,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "42d4829093fa311bb3fe056b78a39a7bec92df9a",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 19331,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 15000,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19283,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19505,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 15528,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21056,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B017-02",
@@ -1551,7 +1651,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_016_018/achievement_season01_b_inset_preview_v01.png",
+        "sha": "d558ebaf0094a80491bd253c894045d262ca3c8c",
+        "bytes": 388099,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "f9746b7d93a34956a4ad2e2dd2a11b302b634db6",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 20261,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 19014,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 20026,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21200,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 20039,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21283,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B018-01",
@@ -1690,7 +1840,57 @@
           "borderVisible": 0
         }
       ],
-      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise",
+      "repairCandidate": {
+        "path": "art-source/qa/batch_016_018/postseason_orders_inset_preview_v01.png",
+        "sha": "bb2a5cc77826a214b57479bf1f34f836868e1cd3",
+        "bytes": 413441,
+        "dimensions": [
+          768,
+          512
+        ],
+        "cell": [
+          256,
+          256
+        ],
+        "scaleRelativeToCell": 0.8,
+        "sourceSha": "373a1060bc614c25ead9befd59f1cf9b0ac48b38",
+        "method": "Premultiplied-alpha area resample, whole cell, common center pivot, no threshold or source crop",
+        "frames": [
+          {
+            "nonzero": 19923,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 23689,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 22784,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 17000,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21473,
+            "opaque": 0,
+            "unsafe": 0
+          },
+          {
+            "nonzero": 21599,
+            "opaque": 0,
+            "unsafe": 0
+          }
+        ],
+        "status": "technical_preview_visual_review_pending",
+        "note": "Existing low-alpha seams may remain visible; compare before accepting. Not runtime export."
+      }
     },
     {
       "id": "B019-01",
@@ -2025,5 +2225,12 @@
         "flagged": 1
       }
     ]
+  },
+  "repairSummary": {
+    "count": 8,
+    "sourceBytes": 16678991,
+    "previewBytes": 2660560,
+    "visualReview": "pending",
+    "runtimeIntegration": "not_started"
   }
 }
