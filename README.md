@@ -119,3 +119,6 @@ O save local importa versões 1–6. Na migração do v5, itens de Tecnologia vi
 1. **Jornada da temporada.** Mostrar os capítulos, locais visitados, reformas e atividades em um painel de progresso.
 2. **Fluidez do merge.** Testar em celulares reais e medir o tempo entre tocar no gerador e ver o item. A partir das medições, reduzir toques repetidos e reprocessamento visual no tabuleiro e na bolsa.
 3. **Pós-final.** Experimentar pedidos opcionais do Último Salto, com objetivos curtos e motivos para continuar usando as famílias desbloqueadas. Ajustar energia, tempo entre cenas e preços do Closet com os resultados do playtest.
+
+## 0.16 — Jornada da Temporada (fundação)
+O atalho **Jornada** mostra a rota dos dez episódios, pedidos entregues, reformas e atividades opcionais, a partir do save existente. A conclusão depende da cena final do episódio, não apenas do último pedido. Sem mudanças de economia ou formato de save. Mapa ilustrado B013-01 ainda pendente de revisão/export; rota textual responsiva como fallback funcional. [Contrato e QA](docs/E016_JOURNEY.md).

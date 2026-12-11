@@ -5,6 +5,8 @@ import {effectFor, playEffect, animateLine} from '../src/ui/game-fx.mjs';
 import {installDrag} from '../src/ui/drag.mjs';
 import {createBoardView, familyCode, familyName} from '../src/ui/board-view.mjs';
 import {installActivities} from '../src/ui/activities-view.mjs';
+import {renderJourney} from '../src/ui/journey-view.mjs';
+import {gate as bateuGate} from '../src/core/bateu.mjs';
 import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
@@ -311,6 +313,7 @@ function render() {
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
  by('openPhone').title = hasPhone ? 'Abrir Bateu!' : 'Libera após conhecer Caio';
+ by('openJourney').disabled = blocked || busy;
  by('rest').disabled = blocked || state.energy !== 0;
  by('reset').disabled = busy || !readReady;
  by('exportSave').disabled = busy || !readReady;
@@ -666,6 +669,12 @@ for (const [button,dialog,prepare] of [['openStory','storyDialog',renderStory],[
   if (!document.querySelector('dialog[open]')) by('openMenu').focus({preventScroll:true});
  });
 }
+by('openJourney').onclick = () => {
+ if (busy || blocked) return;
+ renderJourney(by('journeyContent'),state,{episodes,orders:r.orders,scenes:r.scenes,activities,bateuGate});
+ by('journeyDialog').showModal();
+};
+by('journeyDialog').addEventListener('close',()=>by('openJourney').focus({preventScroll:true}));
 for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => by(button.dataset.close).close();
 
 const prefs = audioPrefs();

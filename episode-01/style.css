@@ -673,3 +673,25 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 @media (max-width:420px) {
  .scene-meta { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
 }
+
+/* Season journey: read-only route, independent of pending B013 artwork. */
+.game-shell .game-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:480px){.game-shell .game-dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.journey-dialog{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-height:85vh;max-height:85dvh;overflow:auto}
+.journey-summary{display:grid;gap:7px;padding:12px;border-radius:14px;background:#f9e5d3;color:#3b2049}
+.journey-summary progress{width:100%;height:14px;accent-color:#176c74}
+.journey-route{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.journey-stop{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:12px;padding:12px;border:1px solid #c9acb9;border-radius:14px;background:#fff7eb;color:#3b2049}
+.journey-marker{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#e4d4dd;font-weight:900;color:#3b2049}
+.journey-stop[data-status=complete] .journey-marker{background:#176c74;color:white}
+.journey-stop[data-status=current]{border:2px solid #176c74}
+.journey-stop[data-status=current] .journey-marker{background:#f5c45b}
+.journey-stop-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.journey-stop-copy span{font-size:.9em}
+.journey-stop-copy p{margin:3px 0 0}
+.journey-status{font-weight:800}
+.journey-details{display:grid;gap:8px;margin:12px 0}
+.journey-details section{padding:10px;border:1px solid #c9acb9;border-radius:12px;background:#fff7eb;color:#3b2049}
+.journey-details h3,.journey-details p{margin:0 0 6px}
+.journey-details ul{margin:0;padding-inline-start:20px}
+@media(min-width:620px){.journey-details{grid-template-columns:1fr 1fr}}
