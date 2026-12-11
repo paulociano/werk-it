@@ -107,7 +107,82 @@
         22510,
         21565,
         23120
-      ]
+      ],
+      "frames": [
+        {
+          "nonzero": 133502,
+          "opaque": 0,
+          "padding": [
+            80,
+            1,
+            20,
+            2
+          ],
+          "unsafe": 20262,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 133883,
+          "opaque": 0,
+          "padding": [
+            73,
+            0,
+            2,
+            4
+          ],
+          "unsafe": 20308,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 133708,
+          "opaque": 0,
+          "padding": [
+            5,
+            1,
+            16,
+            0
+          ],
+          "unsafe": 20463,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 136145,
+          "opaque": 0,
+          "padding": [
+            37,
+            5,
+            10,
+            0
+          ],
+          "unsafe": 22510,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 135120,
+          "opaque": 0,
+          "padding": [
+            69,
+            1,
+            0,
+            0
+          ],
+          "unsafe": 21565,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 136533,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            18,
+            0
+          ],
+          "unsafe": 23120,
+          "borderVisible": 0
+        }
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B013-07",
@@ -131,7 +206,82 @@
         23555,
         23429,
         23690
-      ]
+      ],
+      "frames": [
+        {
+          "nonzero": 123582,
+          "opaque": 0,
+          "padding": [
+            41,
+            3,
+            0,
+            0
+          ],
+          "unsafe": 23361,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 123793,
+          "opaque": 0,
+          "padding": [
+            1,
+            0,
+            2,
+            10
+          ],
+          "unsafe": 23373,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 123995,
+          "opaque": 0,
+          "padding": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 23836,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 123400,
+          "opaque": 0,
+          "padding": [
+            41,
+            0,
+            3,
+            0
+          ],
+          "unsafe": 23555,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 123147,
+          "opaque": 0,
+          "padding": [
+            33,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 23429,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 123646,
+          "opaque": 0,
+          "padding": [
+            31,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 23690,
+          "borderVisible": 0
+        }
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B014-01",
@@ -254,7 +404,82 @@
         5952,
         1131,
         759
-      ]
+      ],
+      "frames": [
+        {
+          "nonzero": 43104,
+          "opaque": 0,
+          "padding": [
+            25,
+            19,
+            0,
+            0
+          ],
+          "unsafe": 1130,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 87378,
+          "opaque": 0,
+          "padding": [
+            0,
+            7,
+            0,
+            0
+          ],
+          "unsafe": 3370,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 119044,
+          "opaque": 0,
+          "padding": [
+            0,
+            21,
+            6,
+            0
+          ],
+          "unsafe": 9824,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86154,
+          "opaque": 0,
+          "padding": [
+            9,
+            0,
+            0,
+            18
+          ],
+          "unsafe": 5952,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 37057,
+          "opaque": 0,
+          "padding": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "unsafe": 1131,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 18725,
+          "opaque": 0,
+          "padding": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "unsafe": 759,
+          "borderVisible": 0
+        }
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B014-03",
@@ -278,7 +503,82 @@
         3234,
         3481,
         2770
-      ]
+      ],
+      "frames": [
+        {
+          "nonzero": 51914,
+          "opaque": 0,
+          "padding": [
+            0,
+            9,
+            0,
+            0
+          ],
+          "unsafe": 4447,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 79221,
+          "opaque": 0,
+          "padding": [
+            0,
+            13,
+            0,
+            0
+          ],
+          "unsafe": 7480,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 107817,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 12879,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 74464,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 3234,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 39919,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 3481,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 27666,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            18,
+            16
+          ],
+          "unsafe": 2770,
+          "borderVisible": 0
+        }
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B014-04",
@@ -852,7 +1152,8 @@
           "unsafe": 3501,
           "borderVisible": 0
         }
-      ]
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B016-06",
@@ -958,7 +1259,8 @@
           "unsafe": 3324,
           "borderVisible": 0
         }
-      ]
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B017-02",
@@ -1048,7 +1350,8 @@
           "unsafe": 4706,
           "borderVisible": 0
         }
-      ]
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B018-01",
@@ -1186,7 +1489,8 @@
           "unsafe": 2830,
           "borderVisible": 0
         }
-      ]
+      ],
+      "repairAssessment": "low_alpha_touches_cell_edge_review_noise"
     },
     {
       "id": "B019-01",
