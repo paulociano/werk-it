@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceCommit": "1dc31968735cfdb76196b41dbb2e92cb1764cd87",
   "checkedAt": "2026-12-11",
-  "scope": "B013–020 intake; B013–017 first technical gates",
+  "scope": "B013–020 intake; B013–019 first technical gates",
   "note": "Receipt does not equal approval. PNG RGB header is not full decode. Alpha margin pass is not artistic review. No runtime exports created.",
   "assets": [
     {
@@ -1057,8 +1057,14 @@
       "sha": "4dd7743ed12b1c6a58c728f3521b54292d1dc590",
       "bytes": 2697004,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B018-02",
@@ -1067,8 +1073,14 @@
       "sha": "e45fcbe8fbbac8553d528342a8084ebe6bb650e3",
       "bytes": 3080093,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B018-03",
@@ -1077,8 +1089,14 @@
       "sha": "585b20fbac372669fc87e39510ec78e1eb81c1ba",
       "bytes": 2419818,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1535,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B018-04",
@@ -1087,8 +1105,88 @@
       "sha": "373a1060bc614c25ead9befd59f1cf9b0ac48b38",
       "bytes": 2398665,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 123905,
+          "opaque": 0,
+          "padding": [
+            32,
+            22,
+            4,
+            0
+          ],
+          "unsafe": 3649,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 147709,
+          "opaque": 0,
+          "padding": [
+            17,
+            11,
+            12,
+            8
+          ],
+          "unsafe": 9373,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 142265,
+          "opaque": 0,
+          "padding": [
+            15,
+            15,
+            30,
+            0
+          ],
+          "unsafe": 8814,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 105572,
+          "opaque": 0,
+          "padding": [
+            57,
+            0,
+            0,
+            10
+          ],
+          "unsafe": 2426,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 133816,
+          "opaque": 0,
+          "padding": [
+            1,
+            1,
+            2,
+            24
+          ],
+          "unsafe": 4025,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 134610,
+          "opaque": 0,
+          "padding": [
+            9,
+            0,
+            26,
+            60
+          ],
+          "unsafe": 2830,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B019-01",
@@ -1097,8 +1195,14 @@
       "sha": "dee767dca5e355e0501bf69da52a7b836ea9b4d4",
       "bytes": 2194043,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-02",
@@ -1107,8 +1211,14 @@
       "sha": "44847ad00769ab1a84babaffb9f97f717afeb39e",
       "bytes": 2226118,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-03",
@@ -1117,8 +1227,14 @@
       "sha": "9a945225c6e94eabd91aef8872cd8b3fb098dc5f",
       "bytes": 2288947,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-04",
@@ -1127,8 +1243,14 @@
       "sha": "d26024b14313b3ee323e47d43b3746de9a9c4c6e",
       "bytes": 1956956,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-05",
@@ -1137,8 +1259,14 @@
       "sha": "0a63bbd50fd57468ea8a92bb856b2a95ee3c4ed3",
       "bytes": 2092888,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-06",
@@ -1147,8 +1275,14 @@
       "sha": "26149dc054f32f299ee375c4e29f51c6f1cda380",
       "bytes": 1943160,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-07",
@@ -1157,8 +1291,14 @@
       "sha": "deefc0d9a04032e919c8cf4bb6cbddb69b24915c",
       "bytes": 2004747,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-08",
@@ -1167,8 +1307,14 @@
       "sha": "0bc6d5bb6d5dc53567032fb80b46edd27353399e",
       "bytes": 2043145,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-09",
@@ -1177,8 +1323,14 @@
       "sha": "4737b8a2d4879eb7dd8542eb49d3b377ee6d48be",
       "bytes": 1858182,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B019-10",
@@ -1187,8 +1339,14 @@
       "sha": "d0a9135fd8764092486d7afd5b52380335046d08",
       "bytes": 1944291,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "rgb_header_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B020-01",
