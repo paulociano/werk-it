@@ -122,3 +122,6 @@ O save local importa versões 1–6. Na migração do v5, itens de Tecnologia vi
 
 ## 0.16 — Jornada da Temporada (fundação)
 O atalho **Jornada** mostra a rota dos dez episódios, pedidos entregues, reformas e atividades opcionais, a partir do save existente. A conclusão depende da cena final do episódio, não apenas do último pedido. Sem mudanças de economia ou formato de save. Mapa ilustrado B013-01 ainda pendente de revisão/export; rota textual responsiva como fallback funcional. [Contrato e QA](docs/E016_JOURNEY.md).
+
+## 0.17 — Prévia visual do BATCH 013
+Jornada ilustrada com dez marcadores interativos, três cenários de atividades carregados sob demanda. Quatro PNGs de runtime, cinco masters totalmente decodificados; palco C2 retido em QA e dois atlases ainda bloqueados. Nenhuma mudança de save ou regras. [Contrato e QA](docs/E017_BATCH_013.md). Aprovação humana, WebP, execução integral de testes e navegador pendentes.

@@ -695,3 +695,19 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 .journey-details h3,.journey-details p{margin:0 0 6px}
 .journey-details ul{margin:0;padding-inline-start:20px}
 @media(min-width:620px){.journey-details{grid-template-columns:1fr 1fr}}
+
+/* B013 artwork previews: no gameplay rules or save dependency. */
+.journey-map{margin:10px 0 14px}
+.journey-map[hidden],.activity-art[hidden]{display:none!important}
+.journey-map-picture{position:relative;aspect-ratio:3/2;isolation:isolate;border-radius:14px;overflow:hidden;background:#52314f}
+.journey-map-picture>img,.activity-art>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.journey-map figcaption{font-size:12px;line-height:1.35;margin:6px 0;color:inherit}
+.journey-dialog .journey-map-node:not(.primary):not(.cell){position:absolute;left:var(--node-x);top:var(--node-y);transform:translate(-50%,-50%);width:44px;height:44px;min-height:44px;min-width:44px;display:grid;place-items:center;background:#53334d;color:white;border:2px solid #fff1dc;border-radius:50%;padding:0;font-weight:900;font-size:15px;box-shadow:0 2px 5px #25132f99}
+.journey-dialog .journey-map-node[data-status=complete]{background:#176c74}
+.journey-dialog .journey-map-node[data-status=current]{background:#f5c45b;color:#3b2049;border-color:#3b2049}
+.journey-dialog .journey-map-node:not(.primary):not(.cell):active{transform:translate(-50%,-50%);filter:brightness(.94)}
+.journey-dialog .journey-map-node:focus-visible,.journey-stop:focus{outline:3px solid #176c74;outline-offset:2px}
+.journey-node-state{position:absolute;bottom:-2px;right:-3px;border-radius:50%;background:#fff2e4;color:#3b2049;font-size:12px;line-height:17px;width:17px;height:17px}
+.activity-art{margin:8px 0 12px;border-radius:14px;overflow:hidden}
+.activity-art>img{max-height:210px;object-fit:contain;background:#3b2049}
+@media(max-width:340px){.journey-map-picture{min-height:180px}.journey-map-picture>img{height:100%;object-fit:cover}.journey-dialog .journey-map-node:not(.primary):not(.cell){width:44px;height:44px}}

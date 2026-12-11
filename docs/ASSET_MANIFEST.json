@@ -5517,5 +5517,87 @@
     "exportedVisualAssets": 32,
     "exportedAudioAssets": 4,
     "visualReview": "Rendering and fit checked in a contact sheet. Runtime exports normalized without changing masters."
+  },
+  "batch013": {
+    "sourceCommit": "d9c0abf6aceadedeebb681007ea3ac3e0a666ce6",
+    "reviewStatus": "runtime_previews_human_approval_pending",
+    "notes": "Four PNG previews integrated on demand; C2 held in QA because decorative lighting appears premature; B013-06/07 held for alpha/identity review. WebP not generated. No promotion to final approved/exported status.",
+    "previews": [
+      {
+        "id": "B013-01",
+        "masterSha": "7df1887cc2f8c68c9eb38c2a3f88cddfe46b2b6b",
+        "sha": "cdf80f97dc8bbdd6655653c122d91c391b42e051",
+        "bytes": 1282802,
+        "masterPath": "art-source/masters/environments/season01_journey_map_master_v01.png",
+        "path": "public/assets/environments/season01_journey_map.png",
+        "dimensions": [
+          768,
+          512
+        ],
+        "technical": "full_decode_crc_adler_pixel_roundtrip_pass",
+        "artistic": "agent_thumbnail_review_human_pending",
+        "usage": "runtime_preview"
+      },
+      {
+        "id": "B013-02",
+        "masterSha": "e741686356dbc2436c0dc6145c55a0a02548580b",
+        "sha": "fa030aa44158715e7ad4d1dcb0108f2660e97f58",
+        "bytes": 962529,
+        "masterPath": "art-source/masters/environments/activity_date_table_master_v01.png",
+        "path": "public/assets/environments/activity_date_table.png",
+        "dimensions": [
+          768,
+          512
+        ],
+        "technical": "full_decode_crc_adler_pixel_roundtrip_pass",
+        "artistic": "agent_thumbnail_review_human_pending",
+        "usage": "runtime_preview"
+      },
+      {
+        "id": "B013-03",
+        "masterSha": "957f0921ca62e8b3c3a75babe1584a8a570cd999",
+        "sha": "d9a892a896c2ec9a509bafb14a2119697821e362",
+        "bytes": 1017676,
+        "masterPath": "art-source/masters/environments/activity_bar_counter_master_v01.png",
+        "path": "public/assets/environments/activity_bar_counter.png",
+        "dimensions": [
+          768,
+          512
+        ],
+        "technical": "full_decode_crc_adler_pixel_roundtrip_pass",
+        "artistic": "agent_thumbnail_review_human_pending",
+        "usage": "runtime_preview"
+      },
+      {
+        "id": "B013-04",
+        "masterSha": "fc130d600b4c19a89fc0efd381c65aa30d3cb4c8",
+        "sha": "83c40b9380ecf6a6487f2b7b9f95425db126557a",
+        "bytes": 1042496,
+        "masterPath": "art-source/masters/environments/activity_show_console_master_v01.png",
+        "path": "public/assets/environments/activity_show_console.png",
+        "dimensions": [
+          768,
+          512
+        ],
+        "technical": "full_decode_crc_adler_pixel_roundtrip_pass",
+        "artistic": "agent_thumbnail_review_human_pending",
+        "usage": "runtime_preview"
+      },
+      {
+        "id": "B013-05",
+        "masterSha": "b8a1731aca7e103977d2306e468c45238faafbe9",
+        "sha": "268a5594ff033eec1d15dba87dd9be9a04d8d353",
+        "bytes": 1080606,
+        "masterPath": "art-source/masters/environments/club_stage_c2_wide_master_v01.png",
+        "path": "art-source/qa/batch_013_014/club_stage_c2_preview_v01.png",
+        "dimensions": [
+          768,
+          512
+        ],
+        "technical": "full_decode_crc_adler_pixel_roundtrip_pass",
+        "artistic": "hold_rehearsal_continuity",
+        "usage": "qa_only"
+      }
+    ]
   }
 }

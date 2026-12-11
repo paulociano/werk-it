@@ -1,4 +1,5 @@
 import {journeyProgress} from '../core/journey.mjs';
+import {journeyArt,mapPositions,previewImage} from './batch013-art.mjs';
 
 const locations = {
  apartment:'Apartamento do Davi', 'club-stage':'Palco do Último Salto',
@@ -22,9 +23,12 @@ export function renderJourney(root,state,config) {
  meter.setAttribute('aria-label','Episódios concluídos');
  summary.append(meter);
  const route=element('ol',undefined,'journey-route');
+ const stops=new Map();
  for (const chapter of view.chapters) {
   const item=element('li',undefined,'journey-stop');
   item.dataset.status=chapter.status;
+  item.tabIndex=-1;
+  stops.set(chapter.number,item);
   if(chapter.status==='current') item.setAttribute('aria-current','step');
   const marker=element('span',String(chapter.number).padStart(2,'0'),'journey-marker');
   marker.setAttribute('aria-hidden','true');
@@ -49,5 +53,29 @@ export function renderJourney(root,state,config) {
  for (const activity of view.extras) activities.append(element('li',activity.title+' · '+statusLabel[activity.status]));
  extras.append(activities);
  details.append(milestones,extras);
- root.replaceChildren(summary,element('h3','Rota de Nova Aurora'),route,details);
+ const map=element('figure',undefined,'journey-map');
+ map.hidden=true;
+ const picture=element('div',undefined,'journey-map-picture');
+ const image=previewImage(journeyArt,{
+  onload:()=>{map.hidden=false;},
+  onfailure:()=>{map.hidden=true;}
+ });
+ picture.append(image);
+ for (const [index,chapter] of view.chapters.entries()) {
+  if(!mapPositions[index]) continue;
+  const [x,y]=mapPositions[index];
+  const button=element('button',String(chapter.number).padStart(2,'0'),'journey-map-node');
+  button.type='button';button.dataset.status=chapter.status;
+  button.style.setProperty('--node-x',x+'%');
+  button.style.setProperty('--node-y',y+'%');
+  button.setAttribute('aria-label','Episódio '+chapter.number+': '+chapter.title+' — '+statusLabel[chapter.status]+'. Ver detalhes.');
+  if(chapter.status==='current') button.setAttribute('aria-current','step');
+  const badge=element('span',chapter.status==='complete'?'✓':chapter.status==='current'?'•':'○','journey-node-state');
+  badge.setAttribute('aria-hidden','true');
+  button.append(badge);
+  button.onclick=()=>{const stop=stops.get(chapter.number);stop.focus({preventScroll:true});stop.scrollIntoView({block:'nearest',behavior:'instant'});};
+  picture.append(button);
+ }
+ map.append(picture,element('figcaption','Rota ilustrativa · ✓ concluído · • em andamento · ○ bloqueado. Toque em um número para ver o episódio.'));
+ root.replaceChildren(summary,element('h3','Rota de Nova Aurora'),map,route,details);
 }

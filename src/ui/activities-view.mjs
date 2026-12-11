@@ -1,5 +1,6 @@
 import {activities, dateReplies, roundsById, searchGoals, searchProps} from '../core/activities.mjs';
 import {playCue} from './game-audio.mjs';
+import {activityArt,previewImage} from './batch013-art.mjs';
 
 export function installActivities({getState, commit, renderProp}) {
  const by = id => document.getElementById(id);
@@ -8,6 +9,7 @@ export function installActivities({getState, commit, renderProp}) {
  const status = by('activityStatus');
  const title = by('activitiesTitle');
  const back = by('backActivities');
+ const art=by('activityArt');
  let game = null;
 
  function action(text, callback) {
@@ -18,7 +20,17 @@ export function installActivities({getState, commit, renderProp}) {
   return button;
  }
 
+ function showArt(id) {
+  art.hidden=true;
+  art.replaceChildren();
+  const def=Object.hasOwn(activityArt,id)?activityArt[id]:null;
+  if(!def) return;
+  const img=previewImage(def,{onload:loaded=>{if(art.firstChild===loaded) art.hidden=false;},onfailure:failed=>{if(art.firstChild===failed) art.hidden=true;}});
+  art.append(img);
+ }
+
  function list(focus = false) {
+  showArt(null);
   game = null;
   back.hidden = true;
   title.textContent = 'Fora do tabuleiro';
@@ -44,6 +56,7 @@ export function installActivities({getState, commit, renderProp}) {
   game = {activity, step:0, saving:false};
   back.hidden = false;
   title.textContent = activity.title;
+  showArt(activity.id);
   status.textContent = '';
   if (activity.id === 'camarim') renderSearch();
   else if (activity.id === 'date') renderDate();
@@ -183,6 +196,7 @@ export function installActivities({getState, commit, renderProp}) {
  by('openActivities').onclick = () => open();
  back.onclick = () => list(true);
  dialog.addEventListener('close', () => {
+  showArt(null);
   game = null;
   by('openActivities').focus({preventScroll:true});
  });
