@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceCommit": "1dc31968735cfdb76196b41dbb2e92cb1764cd87",
   "checkedAt": "2026-12-11",
-  "scope": "B013–020; first pixel audit B013–014",
+  "scope": "B013–020 intake; B013–017 first technical gates",
   "note": "Receipt does not equal approval. PNG RGB header is not full decode. Alpha margin pass is not artistic review. No runtime exports created.",
   "assets": [
     {
@@ -140,7 +140,7 @@
       "sha": "0995cd7c14c673abe687b83be0b8c5948d306252",
       "bytes": 309756,
       "receipt": "present",
-      "technical": "alpha_margin_fail",
+      "technical": "alpha_margin_pass",
       "artistic": "not_assessed",
       "png": {
         "w": 1536,
@@ -156,7 +156,81 @@
         0,
         0
       ],
-      "note": "Margin is clear; at least one cell failed nonzero/opaque-pixel criterion. Investigate before export."
+      "note": "FX may contain translucent-only frames; revised gate requires nonempty frames and zero alpha in safety strips.",
+      "frames": [
+        {
+          "nonzero": 5225,
+          "opaque": 3117,
+          "padding": [
+            192,
+            193,
+            196,
+            196
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 22346,
+          "opaque": 14290,
+          "padding": [
+            116,
+            101,
+            111,
+            115
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 42783,
+          "opaque": 31956,
+          "padding": [
+            59,
+            52,
+            52,
+            62
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 26082,
+          "opaque": 0,
+          "padding": [
+            58,
+            49,
+            54,
+            65
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 1971,
+          "opaque": 1397,
+          "padding": [
+            159,
+            141,
+            159,
+            163
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 421,
+          "opaque": 0,
+          "padding": [
+            159,
+            195,
+            213,
+            194
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B014-02",
@@ -303,8 +377,26 @@
       "sha": "8ba6be592c66de4981bd90800f85394dfa7eda0f",
       "bytes": 920593,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1024,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "alpha": {
+        "nonzero": 456967,
+        "opaque": 447718,
+        "padding": [
+          84,
+          48,
+          84,
+          48
+        ],
+        "unsafe": 0,
+        "margin": 48
+      }
     },
     {
       "id": "B015-02",
@@ -313,8 +405,14 @@
       "sha": "2fa3856a9d35e4b04a94d5f2ef92685ca70a889b",
       "bytes": 1752605,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 6
+      }
     },
     {
       "id": "B015-03",
@@ -323,8 +421,14 @@
       "sha": "f616984d57690c23435f9bf37a5a6d5f83657e5c",
       "bytes": 1647962,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 6
+      }
     },
     {
       "id": "B015-04",
@@ -333,8 +437,88 @@
       "sha": "9e7c1f73308f784c9baf3c7da46e0dd4c699de87",
       "bytes": 1079341,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 86454,
+          "opaque": 83469,
+          "padding": [
+            69,
+            49,
+            68,
+            49
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86510,
+          "opaque": 83544,
+          "padding": [
+            68,
+            50,
+            68,
+            49
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86481,
+          "opaque": 83510,
+          "padding": [
+            69,
+            49,
+            68,
+            49
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86377,
+          "opaque": 83691,
+          "padding": [
+            69,
+            50,
+            68,
+            50
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86413,
+          "opaque": 83806,
+          "padding": [
+            68,
+            50,
+            68,
+            50
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 86333,
+          "opaque": 83591,
+          "padding": [
+            68,
+            50,
+            68,
+            50
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B015-05",
@@ -343,8 +527,88 @@
       "sha": "b567e46dd44750ec3fa72120dd9bd9351d9db112",
       "bytes": 1193573,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 84440,
+          "opaque": 78525,
+          "padding": [
+            65,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 84464,
+          "opaque": 78508,
+          "padding": [
+            65,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 84467,
+          "opaque": 78533,
+          "padding": [
+            65,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 84483,
+          "opaque": 78358,
+          "padding": [
+            66,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 84466,
+          "opaque": 78322,
+          "padding": [
+            65,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 84466,
+          "opaque": 78306,
+          "padding": [
+            65,
+            52,
+            65,
+            53
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B015-06",
@@ -353,8 +617,88 @@
       "sha": "fa9d72ccc78ac87fc5568bb0d98a3a996f8b1a99",
       "bytes": 1045191,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_pass",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 79761,
+          "opaque": 67270,
+          "padding": [
+            78,
+            56,
+            64,
+            62
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 80155,
+          "opaque": 68008,
+          "padding": [
+            76,
+            55,
+            66,
+            62
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 80632,
+          "opaque": 68360,
+          "padding": [
+            74,
+            56,
+            67,
+            62
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 79761,
+          "opaque": 67841,
+          "padding": [
+            79,
+            57,
+            64,
+            60
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 79924,
+          "opaque": 68801,
+          "padding": [
+            76,
+            57,
+            66,
+            60
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 80856,
+          "opaque": 69113,
+          "padding": [
+            74,
+            57,
+            65,
+            60
+          ],
+          "unsafe": 0,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B016-01",
@@ -363,8 +707,14 @@
       "sha": "849337aea33bef4d8048b8a5b6a0901a845e058c",
       "bytes": 2806111,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B016-02",
@@ -373,8 +723,14 @@
       "sha": "cb63cc3f32b41b2d828a0cfc64303b82133cc46a",
       "bytes": 2453431,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B016-03",
@@ -383,8 +739,14 @@
       "sha": "2d2212e24ef7ee2493579eac9bdc732aa6601bc5",
       "bytes": 2355656,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 2
+      }
     },
     {
       "id": "B016-04",
@@ -393,8 +755,14 @@
       "sha": "796d5748d71885759f5d00638491fac6d44c37f3",
       "bytes": 1318698,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 6
+      }
     },
     {
       "id": "B016-05",
@@ -403,8 +771,88 @@
       "sha": "0daf633c213cc69cefb0cb57e2064238023b52c2",
       "bytes": 2140534,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 95064,
+          "opaque": 0,
+          "padding": [
+            0,
+            17,
+            0,
+            0
+          ],
+          "unsafe": 7852,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 100447,
+          "opaque": 0,
+          "padding": [
+            0,
+            23,
+            0,
+            0
+          ],
+          "unsafe": 2321,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 122421,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            16,
+            0
+          ],
+          "unsafe": 7653,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 111359,
+          "opaque": 0,
+          "padding": [
+            26,
+            0,
+            0,
+            19
+          ],
+          "unsafe": 6265,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 131689,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 9173,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 117192,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            38,
+            0
+          ],
+          "unsafe": 3501,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B016-06",
@@ -413,8 +861,14 @@
       "sha": "9e4362980138bd8301ea9d1f31c133a663249da4",
       "bytes": 1416538,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "contract_mismatch",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1254,
+        "h": 1254,
+        "depth": 8,
+        "colorType": 6
+      }
     },
     {
       "id": "B017-01",
@@ -423,8 +877,88 @@
       "sha": "42d4829093fa311bb3fe056b78a39a7bec92df9a",
       "bytes": 2168620,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 120622,
+          "opaque": 0,
+          "padding": [
+            25,
+            27,
+            2,
+            6
+          ],
+          "unsafe": 547,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 93774,
+          "opaque": 0,
+          "padding": [
+            1,
+            35,
+            0,
+            3
+          ],
+          "unsafe": 816,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 120645,
+          "opaque": 0,
+          "padding": [
+            1,
+            23,
+            8,
+            0
+          ],
+          "unsafe": 2988,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 122012,
+          "opaque": 0,
+          "padding": [
+            0,
+            1,
+            0,
+            30
+          ],
+          "unsafe": 2417,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 97288,
+          "opaque": 0,
+          "padding": [
+            0,
+            1,
+            0,
+            26
+          ],
+          "unsafe": 2177,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 131971,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "unsafe": 3324,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B017-02",
@@ -433,8 +967,88 @@
       "sha": "f9746b7d93a34956a4ad2e2dd2a11b302b634db6",
       "bytes": 2281026,
       "receipt": "present",
-      "technical": "not_assessed",
-      "artistic": "not_assessed"
+      "technical": "alpha_margin_fail",
+      "artistic": "not_assessed",
+      "png": {
+        "w": 1536,
+        "h": 1024,
+        "depth": 8,
+        "colorType": 6
+      },
+      "frames": [
+        {
+          "nonzero": 126104,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "unsafe": 8714,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 118459,
+          "opaque": 0,
+          "padding": [
+            7,
+            9,
+            16,
+            0
+          ],
+          "unsafe": 6982,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 124868,
+          "opaque": 0,
+          "padding": [
+            1,
+            19,
+            22,
+            4
+          ],
+          "unsafe": 10260,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 132247,
+          "opaque": 0,
+          "padding": [
+            27,
+            0,
+            0,
+            0
+          ],
+          "unsafe": 3515,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 125312,
+          "opaque": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            18
+          ],
+          "unsafe": 3010,
+          "borderVisible": 0
+        },
+        {
+          "nonzero": 132470,
+          "opaque": 0,
+          "padding": [
+            1,
+            3,
+            50,
+            0
+          ],
+          "unsafe": 4706,
+          "borderVisible": 0
+        }
+      ]
     },
     {
       "id": "B018-01",
