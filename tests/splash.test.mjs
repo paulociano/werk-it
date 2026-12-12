@@ -21,7 +21,7 @@ function start({reduced=false,offline=false,stall=false}={}){
  return {entry,loader,timers};
 }
 test('landing page only links to the game and reveals Entrar after the wig cycle',async()=>{
- assert.deepEqual(html.match(/<a\s[^>]*>[^<]*<\/a>/g),['<a class="start" href="./episode-01/">Entrar</a>']);
+ assert.deepEqual(html.match(/<a\s[^>]*>[^<]*<\/a>/g),['<a class="start" href="./episode-01/?v=0.36">Entrar</a>']);
  assert.doesNotMatch(html,/location\.|Protótipo e testes|Combine dois itens/);
  assert.ok(existsSync(new URL('../public/assets/ui/wig-loader.svg',import.meta.url)));
  const {entry,loader,timers}=start();

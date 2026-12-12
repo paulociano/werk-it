@@ -1,3 +1,4 @@
+import {orderTargets} from '../src/ui/order-targets.mjs';
 import {mergePartners} from '../src/ui/quick-merge.mjs';
 import {installLife} from '../src/ui/life-view.mjs';
 import {readingTime,sceneClock} from '../src/ui/scene-timing.mjs';
@@ -10,7 +11,7 @@ import {tile,trophy,renderAlbum,renderCollections} from '../src/ui/collections.m
 import {milestones, newMilestone, latestMilestone} from '../src/ui/achievements.mjs';
 import {effectFor, playEffect, animateLine} from '../src/ui/game-fx.mjs';
 import {installDrag} from '../src/ui/drag.mjs';
-import {createBoardView, familyCode, familyName} from '../src/ui/board-view.mjs';
+import {createBoardView, familyCode, familyName} from '../src/ui/board-view.mjs?v=0.36';
 import {installActivities} from '../src/ui/activities-view.mjs';
 import {renderJourney} from '../src/ui/journey-view.mjs';
 import {gate as bateuGate} from '../src/core/bateu.mjs';
@@ -223,6 +224,27 @@ function renderStage() {
  setLocationMusic(stage.dataset.location);
 }
 
+let locatedCell,locateTimer;
+function clearLocated(){
+ clearTimeout(locateTimer);
+ locatedCell?.classList.remove('located');
+ locatedCell=null;
+}
+function locateOrderItem(target,def){
+ if(busy||blocked)return;
+ const cell=by(target.zone).children[target.index];
+ if(!cell)return;
+ clearLocated();
+ locatedCell=cell;
+ cell.classList.add('located');
+ cell.focus({preventScroll:true});
+ cell.scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ const where=target.zone==='inventory'?'na bolsa':'na mesa';
+ const message=target.ready?def.name+' está '+where+'.':def.name+' · Nível '+def.level+' · Use '+r.generators[def.family].name+'.';
+ announceFeedback(message,{show:true});
+ locateTimer=setTimeout(clearLocated,3400);
+}
+
 function renderOrder() {
  const scene = r.pendingScene(state);
  const order = r.currentRequest(state);
@@ -243,9 +265,9 @@ function renderOrder() {
   renderedOrder = order;
   const rows = (order?.requirements ?? []).map(requirement => {
    const def = r.catalog[requirement.family][requirement.level - 1];
-   const row = document.createElement('div');
+   const row = document.createElement('button');
    row.className = 'req';
-   row.setAttribute('role','listitem');
+   row.type='button';
    const label = document.createElement('span');
    label.className = 'req-name';
    label.textContent = def.name;
@@ -256,15 +278,18 @@ function renderOrder() {
   list.parentElement.hidden = !order;
  }
  if (order) {
-  const items = [...state.board,...state.inventory];
-  let readyCount=0;
-  order.requirements.forEach((requirement,index) => {
-   const match = items.findIndex(item => item?.kind === 'item' && item.family === requirement.family && item.level === requirement.level);
-   const ready = match !== -1;
-   if (ready) { items[match] = null; readyCount++; }
-   const row = list.children[index];
-   row.classList.toggle('req-ready',ready);
-   row.setAttribute('aria-label',row.querySelector('.req-name').textContent + (ready ? ' disponível' : ' faltando'));
+  const targets=orderTargets(state,order.requirements,r.generators);
+  const readyCount=targets.filter(t=>t.ready).length;
+  targets.forEach((target,index)=>{
+   const {family,level}=order.requirements[index];
+   const def=r.catalog[family][level-1];
+   const row=list.children[index];
+   const action=target.ready?'Localizar '+(target.zone==='board'?'na mesa':'na bolsa'):'Mostrar gerador';
+   row.classList.toggle('req-ready',target.ready);
+   row.disabled=blocked;
+   row.title=def.name+' · Nível '+level+' · '+action;
+   row.setAttribute('aria-label',row.title);
+   row.onclick=()=>locateOrderItem(target,def);
   });
   if (order.requirements.length>1) text('ticketLabel',by('ticketLabel').textContent+' · '+readyCount+'/'+order.requirements.length+' itens');
  }
@@ -455,6 +480,7 @@ async function persist(next,{replaceCampaign=false}={}) {
  try {
   if (replaceCampaign) next = recoverEnergy(next,Date.now());
   record = await store.write(record,next);
+  clearLocated();
   state = next;
   if (replaceCampaign) {sceneBookmark.clear();tracking=null;}
   selected = null;

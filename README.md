@@ -217,3 +217,9 @@ Selecione uma peça para destacar pares. **Combinar** usa o par mais próximo e 
 ## 0.35 — Abertura de camarim
 
 O manequim alterna três perucas enquanto os arquivos iniciais são pré-carregados. O botão **Entrar** aparece após o ciclo de 2,4 segundos, com limite de espera de 6 segundos. A preferência por movimento reduzido remove a animação e a espera mínima. O jogo só começa ao escolher **Entrar**.
+
+## 0.36 — Mesa ampliada
+
+A mesa mantém as 96 casas e ganha mais largura. Em telas acima de 700 px, os pedidos e a bolsa ficam na lateral. Em telas menores, o pedido aparece acima e a bolsa ocupa uma fileira abaixo da mesa.
+
+Toque na ilustração de um pedido para localizar a peça disponível na mesa ou na bolsa. Se a peça ainda faltar, o jogo destaca o gerador. Essa consulta não gasta energia nem altera a seleção.
