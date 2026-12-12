@@ -1,4 +1,4 @@
-import {stories} from '../core/life.mjs';
+import {stories,needsIntro} from '../core/life.mjs';
 import {seasonGenerators} from '../core/season-one.mjs';
 
 const families = {
@@ -9,12 +9,13 @@ const families = {
 export const familyName = family => families[family]?.name ?? stories[family]?.label ?? seasonGenerators[family].familyName;
 export const familyCode = family => families[family]?.code ?? stories[family]?.code ?? seasonGenerators[family].abbreviation;
 
-function contents(value, index, zone, rules, visual) {
+function contents(value, index, zone, rules, visual, intro) {
  let label = (zone === 'board' ? 'Célula ' : 'Bolsa ') + (index + 1) + ': ';
  if (!value) return {className:'empty', label:label + 'vazia', children:[]};
  if (value.kind === 'locked') return {className:'locked', label:label + 'reservada', children:['×']};
  if (value.kind === 'generator') {
   const generator = rules.generators[value.family];
+  if(intro)return {className:'generator has-scene',label:label+generator.name+', ver cena sem gastar energia',children:[visual(generator)]};
   return {className:'generator', label:label + generator.name + ', gerar', children:[visual(generator)]};
  }
  const def = rules.def(value);
@@ -76,13 +77,14 @@ export function createBoardView(zone, size, rules, visual, choose) {
 
  return {
   select,
-  render(values, selected, blocked) {
+  render(values, selected, blocked, state) {
    select(selected);
    for (const [index, button] of buttons.entries()) {
     const value = values[index];
-    const key = value ? [value.kind, value.id, value.family, value.level].join('/') : '';
+    const intro = value?.kind==='generator' && state && needsIntro(state,value.family);
+    const key = value ? [value.kind, value.id, value.family, value.level, intro].join('/') : '';
     if (keys[index] !== key) {
-     const data = contents(value, index, name, rules, visual);
+     const data = contents(value, index, name, rules, visual, intro);
      button.className = 'cell ' + data.className + (index === selectedIndex ? ' selected' : '');
      button.replaceChildren(...data.children);
      button.setAttribute('aria-label', data.label);

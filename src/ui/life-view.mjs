@@ -94,7 +94,7 @@ export function installLife({playLife,rules,getState,commit,visual,asset,profile
   const info=node(task,'div','');
   node(info,'strong',target.name+' · Nível '+target.level);
   node(info,'p',goalCopy(goal));
-  if(!available&&goal.remaining)node(info,'small',s.generator+' · Última coluna');
+  if(!available&&goal.remaining)node(info,'small',s.generator+(s.cell>=rules.boardSize-rules.columns?' · Última linha':' · Última coluna'));
   const meter=node(info,'progress','');
   meter.max=goal.total;
   meter.value=goal.total-goal.remaining;
@@ -138,7 +138,7 @@ export function installLife({playLife,rules,getState,commit,visual,asset,profile
   stop.disabled=blocked;
   const count=families.filter(ready).length;
   const request=lifeRequest(getState(),current);
-  const status=request?stories[current].label+' · '+(needsIntro(getState(),current)?'Ver cena':stories[current].items[request.step+1]):families.filter(done).length+'/4 histórias';
+  const status=request?stories[current].label+' · '+(needsIntro(getState(),current)?'Ver cena':stories[current].items[request.step+1]):families.filter(done).length+'/'+families.length+' histórias';
   open.textContent='Vida do Davi · '+(count?count+(count===1?' entrega pronta':' entregas prontas'):status);
   if(goal){
    open.replaceChildren(visual(goal.target));

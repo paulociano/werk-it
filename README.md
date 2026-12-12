@@ -193,3 +193,9 @@ Em **Vida do Davi**, escolha uma história liberada e toque em **Acompanhar no t
 Cada uma das 12 tarefas começa com uma cena. Toque no gerador ou abra a história em **Vida do Davi**. Assistir ou pular libera o acompanhamento da tarefa sem gastar energia. Fechar com Esc deixa a cena pendente. **Rever cena** não altera o progresso.
 
 As quatro histórias têm cenários próprios e usam os retratos e as reações da campanha. Partidas anteriores conservam as entregas e podem rever as cenas dos capítulos concluídos.
+
+## 0.32 — Academia e Parada
+
+Aula experimental abre ao concluir o episódio 4. Debaixo da bandeira abre ao concluir o episódio 6. A mala de treino e a maleta de adereços ocupam os cantos da nova linha do tabuleiro de 8 × 12. A migração para o formato 9 mantém as 88 casas anteriores nas mesmas posições.
+
+Os seis arcos de Vida do Davi somam 18 cenas. O símbolo ▶ indica uma cena pendente e volta a ser + quando o gerador está pronto para criar peças.

@@ -351,7 +351,7 @@ function syncEnergy(now = Date.now()) {
 function render() {
  renderApartment();
  renderStage();
- board.render(state.board,selected,blocked);
+ board.render(state.board,selected,blocked,state);
  bag.render(state.inventory,selected,blocked);
  const freeSlots = state.inventory.filter(value=>value===null).length;
  text('bagSpace',freeSlots ? freeSlots + (freeSlots===1 ? ' livre' : ' livres') : 'Cheia');

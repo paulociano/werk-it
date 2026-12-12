@@ -910,3 +910,12 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 #openLife.hint-target{outline-color:#fbd472!important}
 .life-task progress{display:block;width:100%;height:9px;accent-color:#126166;margin-top:6px}
 .life-task>div{flex:1;min-width:0}
+
+#board .cell.generator.has-scene::after {
+ content:'▶';
+ display:grid;
+ place-items:center;
+ background:#7b235f;
+ font-size:10px;
+ line-height:1;
+}
