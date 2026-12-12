@@ -1,3 +1,4 @@
+import {orderQueue} from './order-queue.mjs';
 import {rules as coffee} from './coffee.mjs';
 export function campaign(coffee,extension=null){
  const cleaningNames=["Esponja de Baixa Autoestima","Kit Passa Pano","Balde do Babado","Carrinho da Faxina Moral","Turbo Suga Drama","Central da Purificação"];
@@ -26,6 +27,7 @@ export function campaign(coffee,extension=null){
  const nextOrder=s=>pendingScene(s)?null:orders[s.completed.length];
  const currentRequest=s=>nextOrder(s) ?? extension?.festivalOrder?.(s.festival) ?? extension?.nextEncore?.(s);
  function matches(s,o){if(!o)return null;const slots=[...s.board.map((v,i)=>({v,i,zone:"board"})),...s.inventory.map((v,i)=>({v,i,zone:"inventory"}))];const used=[];for(const q of o.requirements){const x=slots.find(p=>item(p.v)&&p.v.family===q.family&&p.v.level===q.level&&!used.includes(p));if(!x)return null;used.push(x);}return used;}
+ const batch=extension?.episodes?orderQueue({orders,scenes,extension,generatorAvailable,matches,pendingScene}):null;
  function transition(s,a){const fail=message=>({ok:false,state:s,message});if(!a)return fail("Ação inválida.");let n={...s,board:s.board.slice(),inventory:s.inventory.slice(),completed:s.completed.slice(),discovered:s.discovered.slice(),unlockedScenes:s.unlockedScenes.slice(),revision:s.revision+1},message="";
  function make(family,level){const id=catalog[family][level-1].id;if(!n.discovered.includes(id)){n.discovered.push(id);if(level>1)n.xp++;}return {kind:"item",family,level,id:n.nextId++};}
  switch(a.type){
@@ -40,13 +42,30 @@ export function campaign(coffee,extension=null){
   message=a.active?"Festival da Orla":"De volta ao Último Salto.";
   break;
  }
- case "deliver":{const o=currentRequest(s);if(!o||o.id!==a.id)return fail("Pedido indisponível.");const slots=matches(s,o);if(!slots)return fail("Faltam itens.");for(const p of slots)n[p.zone][p.i]=null;n.coins+=o.coins;n.stars+=o.stars;n.xp+=o.xp;if(o.festival){
-  const count=s.festival.count+1;
-  n.festival={...s.festival,count,active:count<extension.festival.length};
+ case "deliver":{
+  const first=currentRequest(s);
+  if(!first||first.id!==a.id)return fail("Pedido indisponível.");
+  const ids=a.ids===undefined?[a.id]:a.ids;
+  if(!Array.isArray(ids)||!ids.length||(!batch&&ids.length>1))return fail("Lista de pedidos inválida.");
+  const entries=ids.length===1?[{order:first,slots:matches(s,first)}]:batch.queue(s);
+  if(ids.length>entries.length)return fail("Pedidos indisponíveis.");
+  for(let i=0;i<ids.length;i++){
+   const {order,slots}=entries[i];
+   if(order.id!==ids[i])return fail("Confira a ordem dos pedidos.");
+   if(!slots)return fail("Faltam itens para a entrega.");
+   for(const {zone,i} of slots)n[zone][i]=null;
+   n.coins+=order.coins;
+   n.stars+=order.stars;
+   n.xp+=order.xp;
+   if(order.festival){
+    const count=n.festival.count+1;
+    n.festival={...n.festival,count,active:count<extension.festival.length};
+   }else if(order.optional)n.encoreCount=(n.encoreCount??0)+1;
+   else n.completed.push(order.id);
+  }
+  message=ids.length>1?ids.length+" pedidos entregues!":"ENTREGOU TUDO! Pedido entregue.";
+  break;
  }
- else if(o.optional)n.encoreCount=(s.encoreCount??0)+1;
- else n.completed.push(o.id);
- message="ENTREGOU TUDO! Pedido entregue.";break;}
  case "scene":{const c=pendingScene(s);if(!c||c.id!==a.id||s.stars<c.cost)return fail("Cena indisponível.");n.stars-=c.cost;n.unlockedScenes.push(c.id);message=c.title;break;}
  case "bateu":{const claimed=extension?.claimBateu?.(n,a.route);if(!claimed)return fail("Bateu! indisponível ou recompensa já recebida.");n=claimed;message="Deu papo! +5 moedas.";break;}
  case "activity":{
@@ -62,6 +81,6 @@ export function campaign(coffee,extension=null){
  default:return fail("Ação desconhecida.");}
  return {ok:true,state:extension?extension.activate(n):n,message};
  }
- return {catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,currentRequest,matches,def,generatorAvailable};
+ return {...batch,catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,currentRequest,matches,def,generatorAvailable};
 }
 export const rules=campaign(coffee);

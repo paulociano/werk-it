@@ -3,7 +3,10 @@
 <body><section id="bootLoading" class="boot-loading" hidden role="status" aria-live="polite"><div class="boot-copy"><strong>Arrumando o camarim…</strong><p>Abrindo sua partida e conferindo o save.</p></div></section><main class="game-shell"><header class="game-top"><img class="game-logo" src="../public/assets/ui/werk-it-logo.webp" onerror="this.onerror=null;this.src='../public/assets/ui/werk-it-logo.svg'" alt="Werk It!"><div class="hud" aria-label="Recursos"><span><img class="resource-icon" src="../public/assets/ui/energy.png" onerror="this.onerror=null;this.src='../public/assets/ui/energy.svg'" alt=""><small>Energia</small><strong class="energy-meter"><b id="energy">100</b><span id="energyTimer" role="timer" aria-label="Próximo ponto de energia"></span></strong></span><span><img class="resource-icon" src="../public/assets/ui/star.png" onerror="this.onerror=null;this.src='../public/assets/ui/star.svg'" alt=""><small>Estrelas</small><b id="stars">0</b></span><span><img class="resource-icon" src="../public/assets/ui/coin.png" onerror="this.onerror=null;this.src='../public/assets/ui/coin.svg'" alt=""><small>Moedas</small><b id="coins">0</b></span><span><img class="resource-icon" src="../public/assets/ui/xp.png" onerror="this.onerror=null;this.src='../public/assets/ui/xp.svg'" alt=""><small>XP</small><b id="xp">0</b></span></div><button id="openMenu" class="menu-button" aria-label="Abrir menu">☰</button></header>
 <section class="stage" aria-labelledby="chapterTitle"><figure class="apartment-figure"><img id="apartmentImage" width="1536" height="1024" alt="Apartamento de Davi"><figcaption id="apartmentArtStatus" hidden></figcaption></figure><div class="stage-copy"><div id="chapterLabel" class="chapter-tag">E01</div><h1 id="chapterTitle">A mudança foi um erro</h1><p id="progress"></p><progress id="chapterMeter" aria-label="Progresso do capítulo"></progress><p id="clubStatus" hidden></p></div><button id="openHome" class="stage-button">Meu cantinho ›</button></section>
 <button id="openFestival" type="button" hidden></button>
-<div class="play-layout"><section class="order-tray" aria-labelledby="orderTitle"><div class="order-heading"><span id="ticketLabel" class="ticket-label">O BABADO DA VEZ</span><span id="bisArt" hidden aria-hidden="true"></span><h2 id="orderTitle"></h2><button type="button" id="reviewFinal" hidden>Ver conquista</button></div><div class="order-items"><div id="orderVisual" role="list" aria-label="Itens do pedido"></div></div><div class="order-action"><p id="orderDetail"></p><button class="primary" id="deliver" aria-describedby="orderDetail">Entregar</button></div><div id="sceneResume" class="scene-resume" hidden><p id="sceneResumeTitle"></p><button id="resumeScene" type="button" aria-describedby="sceneResumeTitle">Retomar cena</button></div></section>
+<div class="play-layout"><section class="order-tray" aria-labelledby="orderTitle"><div class="order-heading"><span id="ticketLabel" class="ticket-label">O BABADO DA VEZ</span><span id="bisArt" hidden aria-hidden="true"></span><h2 id="orderTitle"></h2><button type="button" id="reviewFinal" hidden>Ver conquista</button></div><div class="order-items"><div id="orderVisual" role="list" aria-label="Itens do pedido"></div></div><div class="order-action"><p id="orderDetail"></p><button class="primary" id="deliver" aria-describedby="orderDetail">Entregar</button></div><div id="orderQueue" hidden>
+ <details><summary></summary><ol></ol><p>Entregue na ordem da fila. Cada item do tabuleiro ou da bolsa vale uma vez.</p></details>
+ <button type="button" hidden></button>
+</div><div id="sceneResume" class="scene-resume" hidden><p id="sceneResumeTitle"></p><button id="resumeScene" type="button" aria-describedby="sceneResumeTitle">Retomar cena</button></div></section>
 <section class="board-stage" aria-label="Mesa de merge"><div id="generatorShelf" class="generator-shelf" role="group" aria-label="Geradores da bancada" hidden></div>
 <p id="boardKeys" class="visually-hidden">Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção.</p>
 <p id="hintCopy" class="game-hint" role="status" aria-live="polite" hidden></p><div id="board" aria-label="Tabuleiro de 7 colunas por 9 linhas" aria-describedby="boardKeys" role="group"></div><div class="actions" role="group" aria-label="Ações do tabuleiro"><button id="store" type="button">Guardar</button><button id="discard" type="button">Descartar</button><button id="rest" type="button">Descansar</button><button id="toggleHint" type="button" aria-pressed="false" aria-controls="hintCopy">Dica</button></div></section><section class="bag-tray"><h2>Bolsa do babado <small id="bagSpace">8 livres</small></h2><div id="inventory" aria-describedby="bagSpace boardKeys" role="group" aria-label="Inventário"></div></section></div>
@@ -43,10 +46,15 @@
       <button id="pauseScene" type="button" hidden>Pausar</button>
     </div>
   </header>
-  <div id="sceneVisual" class="scene-visual"></div>
+  <div class="scene-stage">
+    <div id="sceneVisual" class="scene-visual"></div>
+    <div id="sceneCast" aria-hidden="true">
+      <div data-side="left"><span></span></div>
+      <div data-side="right"><span></span></div>
+    </div>
+  </div>
   <div class="dialogue-card" id="sceneDialogue">
     <div class="portrait-wrap">
-      <img id="scenePortrait" alt="" hidden>
       <span id="portraitFallback" aria-hidden="true"></span>
     </div>
     <div class="speech" aria-live="polite" aria-atomic="true">
