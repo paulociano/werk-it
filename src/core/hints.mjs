@@ -26,7 +26,7 @@ export function nextHint(s,r,{includeEncore=false}={}){
  const useful=p=>p.v.family===q.family&&p.v.level<q.level&&!allocated.has(p.v.id);
  const merge=(a,c,why)=>hint('merge',why,[b(a.i),b(c.i)],{type:'move',from:a.i,to:c.i});
  const targetPair=pair(board,useful);
- if(targetPair)return merge(...targetPair,'Combine os dois itens destacados para chegar a '+name+'.');
+ if(targetPair)return merge(...targetPair,'Toque nos dois itens destacados, um de cada vez, ou arraste um sobre o outro.');
  if(empty!==-1){
   const fromBag=bag.filter(useful).sort((a,c)=>c.v.level-a.v.level||a.i-c.i).find(p=>board.some(x=>useful(x)&&x.v.level===p.v.level)||bag.some(x=>x.i!==p.i&&useful(x)&&x.v.level===p.v.level));
   if(fromBag)return hint('retrieve','Retire o item destacado da bolsa para combinar no tabuleiro.',[inv(fromBag.i),b(empty)],{type:'retrieve',slot:fromBag.i,to:empty});
@@ -34,7 +34,11 @@ export function nextHint(s,r,{includeEncore=false}={}){
   const g=r.generators[q.family];
   if(r.generatorAvailable(s,q.family)){
    const target=g.after?button('generate-'+q.family):b(g.cell);
-   return hint('spawn','Use o gerador destacado para produzir itens de '+name+'.',[target],{type:'spawn',family:q.family});
+   const base = r.catalog[q.family][0].name;
+   const again = all.some(p=>useful(p) && p.v.level===1);
+   const prompt = again ? 'Toque de novo no gerador para formar um par.' : 'Toque no gerador destacado para criar '+base+'.';
+   const cost = s.free ? (s.free===1 ? 'Último uso grátis.' : '2 usos grátis.') : 'Custa 1 de energia.';
+   return hint('spawn',prompt+' '+cost,[target],{type:'spawn',family:q.family});
   }
   return hint('blocked','O gerador necessário ainda não está disponível.');
  }

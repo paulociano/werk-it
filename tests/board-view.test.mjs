@@ -14,6 +14,7 @@ test('selection updates only affected slots across board and bag', t => {
   const button = {
    className:'', disabled:false,
    setAttribute(key,value) { touched.add(button); attrs.set(key,value); },
+   removeAttribute(key) { attrs.delete(key); },
    getAttribute(key) { return attrs.get(key); },
    replaceChildren() { touched.add(button); },
    classList:{toggle(key,on) {
@@ -44,6 +45,7 @@ test('selection updates only affected slots across board and bag', t => {
  }
  const board = setup('board',63);
  const bag = setup('inventory',8);
+ assert.equal(board.cells[1].getAttribute('aria-pressed'),undefined);
  function select(zone,count) {
   touched.clear();
   const selection = zone ? {zone,i:0} : null;

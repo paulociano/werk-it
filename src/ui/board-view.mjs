@@ -30,7 +30,6 @@ export function createBoardView(zone, size, rules, visual, choose) {
   button.type = 'button';
   button.tabIndex = index === 0 ? 0 : -1;
   button.dataset.idx = index;
-  button.setAttribute('aria-pressed', 'false');
   button.onclick = () => choose(index);
   return button;
  });
@@ -86,6 +85,8 @@ export function createBoardView(zone, size, rules, visual, choose) {
      button.className = 'cell ' + data.className + (index === selectedIndex ? ' selected' : '');
      button.replaceChildren(...data.children);
      button.setAttribute('aria-label', data.label);
+     if (value?.kind === 'item') button.setAttribute('aria-pressed',String(index === selectedIndex));
+     else button.removeAttribute('aria-pressed');
      button.title = data.label;
      keys[index] = key;
     }
