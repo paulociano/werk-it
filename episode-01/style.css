@@ -858,3 +858,42 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 }
 #phoneChat img.chat-reaction{width:52px;height:52px;object-fit:contain;vertical-align:middle;margin-left:4px}
 .city-album img.cast-view[hidden]{display:none}
+
+#orderQueue[hidden],#orderQueue button[hidden]{display:none}
+#orderQueue{grid-column:1/-1;min-width:0;border-top:1px dashed #b98576;color:#422342;font-size:13px}
+#orderQueue summary{padding:13px 2px;cursor:pointer;font-weight:800}
+#orderQueue ol{padding-left:22px;margin:0;max-height:180px;overflow:auto}
+#orderQueue li{margin-bottom:8px}
+#orderQueue li span{display:block;overflow-wrap:anywhere}
+#orderQueue button{width:100%;min-height:46px;padding:9px;border:0;border-radius:12px;background:#126166;color:white;font-weight:800;line-height:1.4;white-space:normal}
+
+.scene-stage{position:relative;min-height:0;isolation:isolate;overflow:hidden;border-radius:14px}
+.scene-stage .scene-visual,#sceneCast{position:absolute;inset:0}
+#sceneCast{pointer-events:none;overflow:hidden;background:linear-gradient(transparent 66%,#170e2080)}
+#sceneDialog[data-step="shot"] #sceneCast{visibility:hidden}
+#sceneCast [data-side]{
+ position:absolute;bottom:0;width:47%;height:92%;opacity:0;
+ transform-origin:bottom center;transform:translateX(var(--entry)) scale(.86);
+ filter:brightness(.75) saturate(.85);
+ transition:opacity 150ms ease,transform 220ms ease-out,filter 180ms ease;
+}
+#sceneCast [data-side=left]{left:1%;--entry:-12%}
+#sceneCast [data-side=right]{right:1%;--entry:12%}
+#sceneCast .present{opacity:1;transform:scale(.84)}
+#sceneCast .present.speaking{transform:scale(1);filter:none}
+#sceneCast img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 4px 10px #15091b80);animation:cast-expression 150ms ease-out;
+}
+#sceneCast span{
+ position:absolute;bottom:5%;left:50%;transform:translateX(-50%);border-radius:16px;
+ padding:4px 12px;background:#241427ef;color:white;font-weight:800;font-size:14px;
+}
+#sceneCast .speaking span{background:#ffd27b;color:#35202f}
+#sceneDialogue{grid-template-columns:44px minmax(0,1fr)}
+#sceneDialogue .portrait-wrap{font-size:22px;border-radius:50%}
+@keyframes cast-expression{from{opacity:.62;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ #sceneCast [data-side]{transition:none}
+ #sceneCast img{animation:none}
+}

@@ -1,3 +1,4 @@
+import {renderQueue} from '../src/ui/order-queue.mjs';
 import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
 import {tile,trophy,renderAlbum,renderCollections} from '../src/ui/collections.mjs';
@@ -19,9 +20,9 @@ import {selectionHint} from '../src/ui/selection-hint.mjs';
 import {nextHint} from '../src/core/hints.mjs';
 import {activities} from '../src/core/activities.mjs';
 import {installCloset} from '../src/ui/closet.mjs';
-import {daviPortraitCandidates} from '../src/core/avatar-profile.mjs';
+import {castFor,createCast} from '../src/ui/scene-cast.mjs';
 import {openStore, inspect, encode, decode} from '../src/core/campaign-save.mjs';
-import {apartment, apartmentAssets, availableArt, portraitCandidates} from '../src/ui/e01-story.mjs';
+import {apartment, apartmentAssets} from '../src/ui/e01-story.mjs';
 import {sceneSequence} from '../src/ui/scene-sequence.mjs';
 import {createSceneVisual} from '../src/ui/scene-visual.mjs';
 import {createSceneBookmark} from '../src/ui/scene-bookmark.mjs';
@@ -30,6 +31,7 @@ const by = id => document.getElementById(id);
 const asset = '../public/assets/';
 const stage = document.querySelector('.stage');
 const tray = document.querySelector('.order-tray');
+const sceneCast = createCast(by('sceneCast'),asset);
 const sceneVisual = createSceneVisual({frame:by('sceneVisual'),compare:by('compareScene'),asset});
 const sceneBookmark = createSceneBookmark({
  getItem:key => sessionStorage.getItem(key),
@@ -227,13 +229,17 @@ function renderStage() {
 function renderOrder() {
  const scene = r.pendingScene(state);
  const order = r.currentRequest(state);
- text('ticketLabel',order?.festival ? 'FESTIVAL · '+(state.festival.count+1)+' / '+festival.length : order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
+ const waiting=r.scenes.filter(c=>state.completed.includes(c.after)&&!state.unlockedScenes.includes(c.id)).length;
+ text('ticketLabel',waiting>1?waiting+' CENAS LIBERADAS':order?.festival ? 'FESTIVAL · '+(state.festival.count+1)+' / '+festival.length : order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
  by('reviewFinal').hidden = !order?.optional;
  const bis=by('bisArt');
  bis.hidden=!order?.optional;
  if (order?.optional) tile(bis,'postseason_orders',state.encoreCount??0);
  const list = by('orderVisual');
  const deliver = by('deliver');
+ renderQueue(by('orderQueue'),state,r,orderTitles,blocked||busy,async action=>{
+  if(await apply(action) && !by('festivalDialog').open)returnFocus(by('deliver'));
+ });
  const achievement = !scene && !order && latestMilestone(state);
  text('orderTitle', scene?.title ?? (order ? order.title ?? orderTitles[state.completed.length] : 'A casa está aberta!'));
  if (order !== renderedOrder) {
@@ -425,6 +431,7 @@ async function persist(next,{replaceCampaign=false}={}) {
  if (!store || busy || !readReady) return false;
  busy = true;
  by('deliver').setAttribute('aria-disabled','true');
+ by('orderQueue').querySelector('button').disabled=true;
  by('board').setAttribute('aria-busy','true');
  try {
   if (replaceCampaign) next = recoverEnergy(next,Date.now());
@@ -461,7 +468,10 @@ async function apply(action) {
  if (!await persist(recoverEnergy(result.state,now))) return false;
  const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
  const festivalDelivery = action.type==='deliver' && before.festival?.active;
- const message = festivalDelivery ? 'Festival · +'+(state.coins-before.coins)+' moedas' :
+ const batch=action.type==='deliver' && action.ids?.length>1;
+ const message = batch ? result.message+' +'+(state.coins-before.coins)+' moedas'+
+  (state.stars>before.stars?' · +'+(state.stars-before.stars)+' ★ · +'+(state.xp-before.xp)+' XP':'') :
+  festivalDelivery ? 'Festival · +'+(state.coins-before.coins)+' moedas' :
   action.type === 'deliver' && state.encoreCount ?
   'Bis entregue! ' + state.encoreCount + '/' + encore.length + ' · +' + (state.coins-before.coins) + ' moedas' :
   action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
@@ -471,7 +481,7 @@ async function apply(action) {
  else playEffect(effectFor(before,state,action));
  const milestone = newMilestone(before,state,action);
  if (milestone) pendingAchievement = milestone;
- if (festivalDelivery) showFestival(true);
+ if (festivalDelivery) showFestival(state.festival.count-before.festival.count);
  return true;
 }
 
@@ -480,29 +490,8 @@ function renderLine(line) {
  text('sceneText',line.text);
  const fallback = by('portraitFallback');
  fallback.textContent = line.speaker.slice(0,1);
- fallback.hidden = false;
- const previous = by('scenePortrait');
- const img = previous.cloneNode(false);
- img.removeAttribute('src');
- img.hidden = true;
- img.decoding = 'async';
- previous.replaceWith(img);
- const profile = closet.profile();
- if (line.speaker === 'Davi') img.parentElement.dataset.backdrop = profile.backdrop;
- else delete img.parentElement.dataset.backdrop;
- const candidates = line.speaker === 'Davi' ? daviPortraitCandidates(profile,line,availableArt) : portraitCandidates(line);
- function tryPortrait(index) {
-  if (!img.isConnected || index >= candidates.length) return;
-  loadRuntimeImage(img,asset + candidates[index],{
-   onload:() => {
-    if (!img.isConnected) return;
-    img.hidden = false;
-    fallback.hidden = true;
-   },
-   onfailure:() => tryPortrait(index + 1)
-  });
- }
- tryPortrait(0);
+ if (line.speaker === 'Davi') fallback.parentElement.dataset.backdrop = closet.profile().backdrop;
+ else delete fallback.parentElement.dataset.backdrop;
  animateLine();
 }
 
@@ -522,6 +511,7 @@ function renderSceneStep() {
  } else {
   renderLine(step.line);
  }
+ sceneCast.show(castFor(sceneSteps,sceneIndex),closet.profile());
  sceneVisual.show(step,next);
  setLocationMusic(step.place.music ?? 'club');
  if (step.cut?.to === 'reopening' && !reopeningCuePlayed) {
@@ -561,6 +551,7 @@ function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningP
  trackScene = track;
  pausedScene = false;
  by('pauseScene').hidden = !track;
+ sceneCast.reset();
  sceneVisual.reset();
  text('sceneTitle',scene.title);
  renderSceneStep();
@@ -659,6 +650,7 @@ by('sceneDialog').addEventListener('close',() => {
  pendingAchievement = null;
  if (trackScene && !pausedScene) sceneBookmark.clear();
  renderSceneResume();
+ sceneCast.reset();
  sceneVisual.reset();
  setLocationMusic(stage.dataset.location);
  if (!pausedScene && id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;

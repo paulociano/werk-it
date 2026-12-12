@@ -1,11 +1,11 @@
 import {festival,festivalOrder,switchFestival} from './festival.mjs';
-import {nextEncore} from './encore.mjs';
+import {encore,nextEncore} from './encore.mjs';
 import {rules as coffee} from './coffee.mjs';
 import {campaign} from './e01.mjs';
 import {extraCatalog,extraGenerators,extraOrders,extraScenes,activateGenerators} from './e02-content.mjs';
 import {e03Orders,e03Scenes} from './e03-content.mjs';
-import {seasonCatalog, seasonGenerators, seasonOrders, seasonScenes} from './season-one.mjs';
+import {episodes,seasonCatalog, seasonGenerators, seasonOrders, seasonScenes} from './season-one.mjs';
 import {claimActivity} from './activities.mjs';
 import {claimBateu} from './bateu.mjs';
 import {buyBackdrop} from './backdrops.mjs';
-export const rules=campaign(coffee,{festival,festivalOrder,switchFestival,nextEncore,catalog:{...extraCatalog,...seasonCatalog},generators:{...extraGenerators,...seasonGenerators},orders:[...extraOrders,...e03Orders,...seasonOrders],scenes:[...extraScenes,...e03Scenes,...seasonScenes],activate:activateGenerators,claimBateu,claimActivity,buyBackdrop});
+export const rules=campaign(coffee,{episodes,encore,festival,festivalOrder,switchFestival,nextEncore,catalog:{...extraCatalog,...seasonCatalog},generators:{...extraGenerators,...seasonGenerators},orders:[...extraOrders,...e03Orders,...seasonOrders],scenes:[...extraScenes,...e03Scenes,...seasonScenes],activate:activateGenerators,claimBateu,claimActivity,buyBackdrop});

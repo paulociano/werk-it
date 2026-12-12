@@ -165,3 +165,11 @@ O lote 023 traz os retratos de César e Alex e seis expressões de cada um, com 
 Os episódios 4 a 10 ganharam 20 falas e uma passagem do bar para o camarim depois do expediente. O elenco usa os retratos e expressões já disponíveis. Toda fala da primeira temporada tem uma expressão e um retrato neutro de reserva.
 
 As chaves das falas em `src/core/season-one.mjs` identificam os pontos de retomada. Preserve as chaves existentes ao editar o roteiro. Para inserir uma fala, use uma chave inédita na cena. Os cortes continuam vinculados à fala original mesmo quando a posição dela muda.
+
+## 0.28 — Entregas conjuntas e diálogos em cena
+
+Abra **Fila de pedidos** para ver os itens dos próximos pedidos. Quando dois ou mais pedidos consecutivos estiverem prontos, **Entregar juntos** mostra a quantidade e a recompensa total. **Entregar!** continua entregando só o primeiro. O jogo usa cada peça uma única vez, inclusive na bolsa, e grava o lote em uma única atualização.
+
+Na campanha, a fila respeita o episódio e os geradores liberados. As cenas continuam em ordem e cada uma mantém seu custo. No Festival da Orla, as entregas preservam a direção escolhida e exibem os desfechos do lote na sequência. Os pedidos do Bis formam uma fila separada.
+
+Em 70 falas da primeira temporada, um segundo personagem reage à conversa. Quem fala fica em destaque. Voltar ou retomar uma fala restaura a posição de cada personagem. A preferência do sistema por movimento reduzido desativa as transições.

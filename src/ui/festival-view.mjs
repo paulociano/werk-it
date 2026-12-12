@@ -34,9 +34,13 @@ export function renderFestival(container,f,commit,completed=false) {
   'Jade — Vira a capa, Davi. Tem o nome de cada costureira bordado no mapa.';
  const result=(entry,i)=>entry.outro+(i===festival.length-1?' '+ending:'');
  if (completed || !order) {
-  const previous=festival[count-1];
-  node('h3',previous.title+' · +'+previous.coins+' moedas');
-  dialogue(previous,'outro',result(previous,count-1));
+  const start=count-(Number(completed)||1);
+  for(let i=start;i<count;i++){
+   const entry=festival[i];
+   node('h3',entry.title+' · +'+entry.coins+' moedas');
+   if(i>start)dialogue(entry,'intro',entry.intro);
+   dialogue(entry,'outro',result(entry,i));
+  }
  }
  function button(label,active,partner){
   const control=node('button',label);

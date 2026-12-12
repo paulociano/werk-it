@@ -24,7 +24,10 @@ export function validState(s){
  for(let i=0;i<63;i++){const v=s.board[i],f=fixed[i];if(f){if(!v||v.kind!==f.kind||v.family!==f.family)return false;}else if(!item(v))return false;}
  if(!s.inventory.every(item))return false;
  for(const d of defs){if(s.discovered.includes(d.id)&&((d.family==='beauty'&&!s.unlockedScenes.includes('s01e01.s05'))||(d.family==='fashion'&&!s.unlockedScenes.includes('s01e02.fashion'))))return false;}
- for(const c of r.scenes){const opened=s.unlockedScenes.includes(c.id),i=r.orders.findIndex(o=>o.id===c.after);if(opened&&s.completed.length<=i||!opened&&s.completed.length>i+1)return false;}
+ // A single delivery may queue several scenes, but never unlock the next episode.
+ if(s.completed.length>r.episodeEnd(s))return false;
+ if(r.scenes.some(c=>s.unlockedScenes.includes(c.id)&&!s.completed.includes(c.after)))return false;
+ if(r.orders.slice(0,s.completed.length).some(o=>o.requirements.some(q=>!r.generatorAvailable(s,q.family))))return false;
  for(const [family,g] of Object.entries(r.generators)){
   if(g.after&&!s.unlockedScenes.includes(g.after)&&r.catalog[family].some(d=>s.discovered.includes(d.id)))return false;
  }
