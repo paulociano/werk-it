@@ -1,9 +1,65 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#3b2049"><link rel="icon" href="./public/assets/ui/star.png"><title>Werk It! | Junte tudo. Menos o juízo.</title><style>
-*{box-sizing:border-box}body{margin:0;color:#fff2e4;background:#3b2049;font:16px system-ui,sans-serif}main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#211429cc,transparent 37%,transparent 51%,#211429f2),url('./public/assets/ui/splash.webp') center/cover no-repeat}h1{margin:0;text-align:center}h1 img{display:block;width:min(62vw,320px);height:auto;margin:auto}h1 span{display:block;font-size:18px;margin-top:9px;text-shadow:0 2px 5px #211429}.actions{text-align:center;max-width:440px;background:#211429dd;border:1px solid #f5c45b;border-radius:22px;padding:16px 22px}.start{display:block;min-height:48px;background:#f5c45b;color:#3b2049;text-decoration:none;font-weight:900;font-size:21px;border-radius:14px;padding:13px 24px;box-shadow:0 4px #ad7b36}details{margin-top:12px}summary{cursor:pointer;padding:10px;font-size:14px}summary:focus-visible{outline:3px solid #f5c45b}.links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:16px}.links a{color:#fff2e4;font-size:13px}a:focus-visible{outline:3px solid #fff2e4;outline-offset:4px}@media(prefers-reduced-motion:no-preference){h1{animation:entrance .65s ease-out}.start{animation:entrance .4s ease-out}@keyframes entrance{from{opacity:0;transform:translateY(12px)}}}</style></head><body><main><h1><img src="./public/assets/ui/werk-it-logo.webp" alt="Werk It!" onerror="this.onerror=null;this.src='./public/assets/ui/werk-it-logo.svg'"><span>Junte tudo. Menos o juízo.</span></h1><section class="actions" aria-label="Começar"><a class="start" href="./episode-01/">Jogar agora</a><p>Combine dois itens iguais, entregue pedidos e reabra o Último Salto.</p><details><summary>Protótipo e testes</summary><div class="links"><a href="./prototype/">Laboratório de café</a><a href="./qa/smoke/">Teste de funcionamento</a></div></details></section></main><script>
-const start=document.querySelector('.start');
-const timer=setTimeout(()=>location.replace(start.href),1800);
-const cancel=()=>clearTimeout(timer);
-document.querySelector('details').addEventListener('toggle',cancel);
-document.addEventListener('keydown',cancel,{once:true});
-</script></body></html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#32132e">
+ <link rel="icon" href="./public/assets/ui/star.png">
+ <link rel="preload" as="image" href="./public/assets/ui/splash.webp">
+ <link rel="preload" as="image" href="./public/assets/ui/wig-loader.svg">
+ <title>Werk It! | Junte tudo. Menos o juízo.</title>
+ <style>
+  *{box-sizing:border-box}
+  body{margin:0;color:#fff2e4;background:#32132e;font:16px system-ui,sans-serif}
+  main{
+   min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+   align-items:center;justify-content:space-between;text-align:center;
+   padding:max(18px,env(safe-area-inset-top)) 16px max(7dvh,env(safe-area-inset-bottom),28px);
+   background:linear-gradient(#200d28aa,transparent 34%,transparent 62%,#210f2cd9),url('./public/assets/ui/splash.webp') center/cover no-repeat
+  }
+  h1{margin:0;text-shadow:0 2px 6px #200d28;font-size:clamp(16px,2.4vmin,20px)}
+  h1 img{display:block;width:min(72vw,49dvh,350px);margin:0 auto 8px}
+  .entry{display:grid;place-items:center;min-height:clamp(88px,18dvh,144px)}
+  .entry>*{grid-area:1/1}
+  .loader{width:clamp(88px,18dvh,144px);filter:drop-shadow(0 6px 12px #18091da8)}
+  .start{
+   display:block;width:min(78vw,340px);padding:14px 24px;
+   color:#381233;background:linear-gradient(#ffdc81,#f4b844);
+   border:2px solid #ffe6a4;border-radius:22px;font-size:clamp(21px,3vmin,26px);
+   line-height:1.15;font-weight:900;text-decoration:none;
+   box-shadow:0 5px #ab6026,0 10px 24px #1c0b28a6
+  }
+  .start:hover{filter:brightness(1.07)}
+  .start:active{transform:translateY(3px);box-shadow:0 2px #ab6026}
+  .start:focus-visible{outline:3px solid white;outline-offset:7px}
+  [hidden]{display:none!important}
+  @media(prefers-reduced-motion:no-preference){
+   h1,.start{animation:arrive .36s cubic-bezier(.15,.85,.34,1.35)}
+   @keyframes arrive{from{opacity:0;transform:translateY(10px) scale(.91)}}
+  }
+ </style>
+</head>
+<body>
+ <main>
+  <h1><img src="./public/assets/ui/werk-it-logo.webp" alt="Werk It!" onerror="this.onerror=null;this.src='./public/assets/ui/werk-it-logo.svg'">Junte tudo. Menos o juízo.</h1>
+  <div class="entry">
+   <img class="loader" hidden src="./public/assets/ui/wig-loader.svg" alt="Carregando o jogo">
+   <a class="start" href="./episode-01/">Entrar</a>
+  </div>
+ </main>
+ <script>
+  const enter=document.querySelector('.start');
+  const loader=document.querySelector('.loader');
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const reveal=()=>{loader.hidden=true;enter.hidden=false;};
+  enter.hidden=true;
+  loader.hidden=false;
+  // Warm the same-origin game files without executing the game or touching saves.
+  const fallback=setTimeout(reveal,6000);
+  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;
+  const files=['./episode-01/','./episode-01/style.css','./prototype/style.css','./episode-01/app.mjs','./public/assets/environments/apartment_a0_wide.webp'];
+  const warm=files.map(async url=>(await fetch(url)).arrayBuffer());
+  Promise.all([wait(delay),Promise.allSettled(warm)]).then(()=>{clearTimeout(fallback);reveal();});
+ </script>
+</body>
+</html>
