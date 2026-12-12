@@ -44,7 +44,7 @@
   <h1><img src="./public/assets/ui/werk-it-logo.webp" alt="Werk It!" onerror="this.onerror=null;this.src='./public/assets/ui/werk-it-logo.svg'">Junte tudo. Menos o juízo.</h1>
   <div class="entry">
    <img class="loader" hidden src="./public/assets/ui/wig-loader.svg" alt="Carregando o jogo">
-   <a class="start" href="./episode-01/">Entrar</a>
+   <a class="start" href="./episode-01/?v=0.36">Entrar</a>
   </div>
  </main>
  <script>
@@ -57,7 +57,7 @@
   // Warm the same-origin game files without executing the game or touching saves.
   const fallback=setTimeout(reveal,6000);
   const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;
-  const files=['./episode-01/','./episode-01/style.css','./prototype/style.css','./episode-01/app.mjs','./public/assets/environments/apartment_a0_wide.webp'];
+  const files=['./episode-01/?v=0.36','./episode-01/style.css?v=0.36','./prototype/style.css','./episode-01/app.mjs?v=0.36','./public/assets/environments/apartment_a0_wide.webp'];
   const warm=files.map(async url=>(await fetch(url)).arrayBuffer());
   Promise.all([wait(delay),Promise.allSettled(warm)]).then(()=>{clearTimeout(fallback);reveal();});
  </script>

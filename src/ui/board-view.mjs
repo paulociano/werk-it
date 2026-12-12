@@ -20,7 +20,7 @@ function contents(value, index, zone, rules, visual, intro) {
  }
  const def = rules.def(value);
  const badge = document.createElement('small');
- badge.textContent = familyCode(value.family) + ' · ' + value.level;
+ badge.textContent = String(value.level);
  return {className:'draggable-item', label:label + def.name + ', nível ' + value.level, children:[visual(def), badge]};
 }
 
