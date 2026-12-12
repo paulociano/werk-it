@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+ <title>Perucas de camarim</title>
+ <defs>
+  <linearGradient id="gold" x2=".8" y2="1">
+   <stop stop-color="#fff8dc"/><stop offset=".55" stop-color="#ffdb86"/><stop offset="1" stop-color="#d58738"/>
+  </linearGradient>
+  <linearGradient id="pink" x2=".25" y2="1">
+   <stop stop-color="#ff94c7"/><stop offset=".55" stop-color="#ff4291"/><stop offset="1" stop-color="#c91269"/>
+  </linearGradient>
+  <path id="shine" d="M0-10 Q1-1 8 0 Q1 1 0 10 Q-1 1-8 0 Q-1-1 0-10"/>
+ </defs>
+ <style>
+  .wig{opacity:0;transform-origin:80px 65px}
+  .bob{opacity:1}
+  @media(prefers-reduced-motion:no-preference){
+   .wig{animation:swap 2.4s infinite both}
+   .curls{animation-delay:-1.6s}
+   .updo{animation-delay:-.8s}
+   .stars{animation:twinkle .8s ease-in-out infinite alternate}
+   .ring{transform-origin:80px 80px;animation:turn 2.4s linear infinite}
+  }
+  @keyframes swap{
+   0%{opacity:0;transform:translateY(-7px) scale(.92)}
+   5%{opacity:1;transform:translateY(1px) scale(1.03)}
+   10%,29%{opacity:1;transform:none}
+   33.333%,100%{opacity:0;transform:translateY(-5px) scale(.94)}
+  }
+  @keyframes turn{to{transform:rotate(360deg)}}
+  @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+ </style>
+ <circle cx="80" cy="80" r="75" fill="#2b1033" fill-opacity=".94" stroke="#eac073" stroke-width="1.5"/>
+ <circle class="ring" cx="80" cy="80" r="75" stroke="#fff3cc" stroke-dasharray="90 146" stroke-width="4" stroke-linecap="round" fill="none"/>
+ <path fill="url(#gold)" d="M70 95H90V112Q90 118 106 122Q115 124 116 132Q80 141 44 132Q45 124 54 122Q70 118 70 112Z"/>
+ <path fill="#ac571f" d="M70 97H90V105L70 115Z"/>
+ <path fill="url(#gold)" d="M54 67Q54 39 80 39T106 67L103 86Q100 96 87 105Q80 110 73 105Q60 96 57 86Z"/>
+ <g fill="url(#pink)" stroke="#501034" stroke-width="1.5" stroke-linejoin="round">
+  <path class="wig bob" d="M59 101L34 94Q41 82 40 60Q39 28 79 27Q117 25 120 61Q120 83 126 94L101 101L104 66Q83 64 76 49Q74 58 56 68Z"/>
+  <path class="wig curls" d="M58 99Q37 110 35 93Q16 88 26 71Q14 57 32 49Q28 30 48 32Q53 16 69 25Q81 12 94 25Q111 16 117 35Q134 33 131 51Q148 59 135 75Q145 90 125 95Q119 111 102 99L104 68Q92 69 90 57Q78 67 70 57Q69 69 56 67Z"/>
+  <path class="wig updo" d="M56 84Q35 68 47 49Q39 31 61 30Q64 13 84 19Q108 10 109 35Q126 40 115 57Q121 73 104 83L102 65Q96 51 88 49Q73 66 56 64Z"/>
+ </g>
+ <g fill="#401332">
+  <path d="M62 74Q70 80 76 74Q72 83 62 74M98 74Q90 80 84 74Q88 83 98 74"/>
+  <path fill="#af194f" d="M73 93L78 91L80 92L82 91L87 93Q80 100 73 93"/>
+ </g>
+ <g fill="#fff2b5" class="stars">
+  <use href="#shine" x="39" y="46"/><use href="#shine" x="115" y="34"/><use href="#shine" x="124" y="108"/>
+ </g>
+</svg>

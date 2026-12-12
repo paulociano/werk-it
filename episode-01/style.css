@@ -145,7 +145,9 @@ button.stage-button{min-height:48px;padding:13px 19px;right:10px;bottom:10px}
 
 /* B007: decorative background and real save initialization status, no artificial delay. */
 body{background:#30203d url('../public/assets/ui/environment_background.webp') center/cover fixed no-repeat;}
-.boot-loading[hidden]{display:none}.boot-loading{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding:24px 16px max(36px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#211429 0%,#211429b0 32%,transparent 70%),#3b2049 url('../public/assets/ui/loading.webp') center/cover no-repeat;background-image:linear-gradient(0deg,#211429 0%,#211429b0 32%,transparent 70%),url('../public/assets/ui/loading.webp');color:#fff2e4}.boot-copy{text-align:center;background:#211429e8;border:1px solid #f5c45b;border-radius:18px;padding:18px;max-width:440px}.boot-copy strong{font-size:clamp(20px,5vw,30px)}.boot-copy p{margin:8px 0 0;font-size:14px;line-height:1.4}
+.boot-loading[hidden]{display:none}
+.boot-loading{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(7dvh,env(safe-area-inset-bottom),28px);background:linear-gradient(#200d28aa,transparent 34%,transparent 62%,#210f2cd9),#32132e url('../public/assets/ui/splash.webp') center/cover no-repeat}
+.boot-loading img{width:clamp(88px,18dvh,144px);height:auto}
 
 /* 0.9.1: open HUD and navigation; no decorative resource or dock backing. */
 .game-top .hud{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;gap:clamp(3px,1vw,12px);align-items:center;margin:0}

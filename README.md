@@ -208,8 +208,12 @@ A entrega aceita peças do tabuleiro e da bolsa. Só entram capítulos com cena 
 
 ## 0.34 — Mesa em cena
 
-A abertura entra no jogo após 1,8 segundo. Ao entregar pedidos, as cenas liberadas usam as estrelas previstas e seguem em sequência. A passagem entre episódios acontece sobre a mesa. A conclusão da temporada preserva a tela da conquista.
+Ao entregar pedidos, as cenas liberadas usam as estrelas previstas e seguem em sequência. A passagem entre episódios acontece sobre a mesa. A conclusão da temporada preserva a tela da conquista.
 
 Toque na fala para avançar. O controle **Auto** e o menu **Bastidores** permitem interromper ou reativar o avanço automático. A leitura para quando a aba fica oculta. As entregas de Vida do Davi reproduzem as conversas sobre a mesa e mantêm o histórico em cada história.
 
 Selecione uma peça para destacar pares. **Combinar** usa o par mais próximo e mantém o resultado na casa selecionada. Se houver outro par, o atalho fica disponível para a próxima combinação.
+
+## 0.35 — Abertura de camarim
+
+O manequim alterna três perucas enquanto os arquivos iniciais são pré-carregados. O botão **Entrar** aparece após o ciclo de 2,4 segundos, com limite de espera de 6 segundos. A preferência por movimento reduzido remove a animação e a espera mínima. O jogo só começa ao escolher **Entrar**.
