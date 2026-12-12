@@ -1,3 +1,4 @@
+import {festivalLines,portrait} from './festival-portraits.mjs';
 import {festival,partners} from '../core/festival.mjs';
 
 export function festivalArt(order) {
@@ -13,6 +14,15 @@ export function renderFestival(container,f,commit,completed=false) {
   parent.append(el);
   return el;
  };
+ function dialogue(entry,part,text,parent=container){
+  for(const {line,partner,expression} of festivalLines(text,entry.id,part)){
+   const row=node('p',line,parent);
+   if(partner){
+    row.className='director-line';
+    portrait(row,partner,expression);
+   }
+  }
+ }
  container.replaceChildren();
  const art=node('img','');
  art.src=completed ? festivalArt(festival[count-1]) : '../public/assets/festival/season02_journey_map.webp';
@@ -26,16 +36,17 @@ export function renderFestival(container,f,commit,completed=false) {
  if (completed || !order) {
   const previous=festival[count-1];
   node('h3',previous.title+' · +'+previous.coins+' moedas');
-  node('p',result(previous,count-1));
+  dialogue(previous,'outro',result(previous,count-1));
  }
  function button(label,active,partner){
   const control=node('button',label);
   control.type='button';
+  if(partner){control.className='director-choice';portrait(control,partner);}
   control.onclick=()=>commit({type:'festival',active,partner});
  }
  if (order) {
   node('h3',(count+1)+'. '+order.title);
-  node('p',order.intro);
+  dialogue(order,'intro',order.intro);
   if (!f) {
    node('p','Escolha a direção da temporada. Isso muda os pedidos dos episódios 2 e 10 e a cena final. A escolha fica salva.');
    button('Jade · figurino e costura',true,'jade');
@@ -51,7 +62,7 @@ export function renderFestival(container,f,commit,completed=false) {
   }
   const details=node('details','');
   node('summary','✓ '+(i+1)+'. '+entry.title,details);
-  node('p',entry.intro,details);
-  node('p',result(entry,i),details);
+  dialogue(entry,'intro',entry.intro,details);
+  dialogue(entry,'outro',result(entry,i),details);
  });
 }
