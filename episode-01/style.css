@@ -840,3 +840,13 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 #phoneFace{object-fit:cover;border-radius:50%}
 .phone-result{display:block;width:88px;height:88px;margin:auto;object-fit:contain}
 #phoneChat .art-tile{width:34px;margin-left:4px}
+
+#festivalContent .director-line, #festivalContent .director-choice {
+ display:flex; align-items:center; gap:10px; text-align:left;
+ padding:8px; border-radius:14px; overflow-wrap:anywhere;
+}
+#festivalContent .director-line { background:#f4dfd2; color:#3b2049; }
+#festivalContent img.director-face {
+ flex:none; width:clamp(58px,18vw,90px); height:auto; aspect-ratio:1;
+ object-fit:contain; margin:0; border-radius:0; animation:none;
+}

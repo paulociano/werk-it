@@ -150,3 +150,6 @@ Sete WebPs derivados dos masters do lote 020, carregados conforme o local. O map
 - A geração, a combinação, o nível máximo e as recompensas usam sequências de seis quadros. A preferência de movimento reduzido mantém os sinais de progresso sem as animações.
 
 [Inventário técnico](docs/runtime-previews.json) · [Escopo e verificação](docs/E023_PREVIEWS.md)
+
+## 0.24 — Jade e Vênus no Festival da Orla
+O lote 021 traz dois retratos de direção e dois atlas RGBA de seis expressões. Os originais em art-source/masters/characters usam 1254 × 1254 para os retratos e 1536 × 1024 para os atlas. A ordem é gargalhada, surpresa, deboche, preocupação, determinação e emoção. As 14 cópias WebP de 384 × 384 são carregadas sob demanda. O roteiro usa as expressões que correspondem às falas de cada personagem, com retorno ao retrato neutro em caso de falha. Sem mudanças nas recompensas, nos textos ou nos saves. Revisão artística pendente.
