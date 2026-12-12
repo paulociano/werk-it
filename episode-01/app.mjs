@@ -11,6 +11,8 @@ import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
 import {recoverEnergy, energyCountdown} from '../src/core/energy.mjs';
+import {festival,partners} from '../src/core/festival.mjs';
+import {festivalArt,renderFestival} from '../src/ui/festival-view.mjs';
 import {encore} from '../src/core/encore.mjs';
 import {selectionHint} from '../src/ui/selection-hint.mjs';
 import {nextHint} from '../src/core/hints.mjs';
@@ -201,13 +203,30 @@ function renderStage() {
   ? (state.unlockedScenes.includes('s01e02.caio') ? 'club-dressing' :
    state.unlockedScenes.includes('s01e02.fashion') ? 'club-stage' : 'club-entry')
   : episode.location;
+ const f=state.festival;
+ const current=f?.active ? festival[f.count] : null;
+ by('chapterMeter').max=current ? festival.length : episodeRanges[index]-previousEnd;
+ by('chapterMeter').value=current ? f.count : count;
+ by('openFestival').hidden=!finished;
+ by('openFestival').disabled=blocked;
+ if (finished) text('openFestival',!f?'Jogar temporada 02 · Festival da Orla':
+  f.count===festival.length?'Temporada 02 concluída · Rever festival':
+  (current?'Roteiro e pausa':'Retomar festival')+' · '+f.count+'/'+festival.length);
+ stage.classList.toggle('festival',Boolean(current));
+ if (current) {
+  text('chapterLabel','TEMPORADA 02 · EPISÓDIO '+(f.count+1)+' / '+festival.length);
+  text('chapterTitle',current.title);
+  text('progress','Festival da Orla · Direção com '+partners[f.partner]);
+  text('clubStatus',current.intro);
+  stage.style.setProperty('--festival-art','url("'+festivalArt(current)+'")');
+ } else stage.style.removeProperty('--festival-art');
  setLocationMusic(stage.dataset.location);
 }
 
 function renderOrder() {
  const scene = r.pendingScene(state);
  const order = r.currentRequest(state);
- text('ticketLabel',order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
+ text('ticketLabel',order?.festival ? 'FESTIVAL · '+(state.festival.count+1)+' / '+festival.length : order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
  by('reviewFinal').hidden = !order?.optional;
  const list = by('orderVisual');
  const deliver = by('deliver');
@@ -231,20 +250,23 @@ function renderOrder() {
  }
  if (order) {
   const items = [...state.board,...state.inventory];
+  let readyCount=0;
   order.requirements.forEach((requirement,index) => {
    const match = items.findIndex(item => item?.kind === 'item' && item.family === requirement.family && item.level === requirement.level);
    const ready = match !== -1;
-   if (ready) items[match] = null;
+   if (ready) { items[match] = null; readyCount++; }
    const row = list.children[index];
    row.classList.toggle('req-ready',ready);
    row.setAttribute('aria-label',row.querySelector('.req-name').textContent + (ready ? ' disponível' : ' faltando'));
   });
+  if (order.requirements.length>1) text('ticketLabel',by('ticketLabel').textContent+' · '+readyCount+'/'+order.requirements.length+' itens');
  }
  let detail = 'Reveja cenas, jogue atividades ou continue descobrindo itens.';
  if (scene) detail = scene.cost + (scene.cost === 1 ? ' estrela para abrir a cena' : ' estrelas para abrir a cena');
  if (order) detail = '+' + order.stars + ' ★ · +' + order.coins + ' moedas · +' + order.xp + ' XP';
  if (order?.optional) detail = 'Último Salto · +' + order.coins + ' moedas';
- if (state.encoreCount === encore.length) detail = 'Bis completo! A equipe do Último Salto agradece.';
+ if (order?.festival) detail = 'Festival da Orla · +' + order.coins + ' moedas';
+ if (!order && state.encoreCount === encore.length) detail = 'Bis completo! A equipe do Último Salto agradece.';
  text('orderDetail',detail);
  text('deliver', scene ? 'Ver o babado' : order ? 'Entregar!' : achievement ? 'Ver conquista' : 'Concluído');
  deliver.disabled = blocked || (scene ? state.stars < scene.cost : order ? !r.matches(state,order) : !achievement);
@@ -434,7 +456,9 @@ async function apply(action) {
  }
  if (!await persist(recoverEnergy(result.state,now))) return false;
  const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
- const message = action.type === 'deliver' && state.encoreCount ?
+ const festivalDelivery = action.type==='deliver' && before.festival?.active;
+ const message = festivalDelivery ? 'Festival · +'+(state.coins-before.coins)+' moedas' :
+  action.type === 'deliver' && state.encoreCount ?
   'Bis entregue! ' + state.encoreCount + '/' + encore.length + ' · +' + (state.coins-before.coins) + ' moedas' :
   action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
   action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
@@ -443,6 +467,7 @@ async function apply(action) {
  else playEffect(effectFor(before,state,action));
  const milestone = newMilestone(before,state,action);
  if (milestone) pendingAchievement = milestone;
+ if (festivalDelivery) showFestival(true);
  return true;
 }
 
@@ -558,6 +583,21 @@ function returnFocus(origin) {
   by('deliver').disabled ? by('openMenu') : by('deliver');
  target.focus({preventScroll:true});
 }
+
+function showFestival(completed=false) {
+ if (busy || blocked || !state.unlockedScenes.includes('s01e10.final')) return;
+ const dialog=by('festivalDialog');
+ renderFestival(by('festivalContent'),state.festival,async action=>{
+  if (busy) return;
+  if (await apply(action) || blocked) dialog.close();
+ },completed);
+ text('closeFestival',state.festival?.active?'Continuar no tabuleiro':'Voltar ao tabuleiro');
+ dialog.showModal();
+ dialog.scrollTop=0;
+ by('festivalTitle').focus({preventScroll:true});
+}
+by('openFestival').onclick=()=>showFestival();
+by('festivalDialog').addEventListener('close',()=>by('openFestival').focus({preventScroll:true}));
 
 by('reviewFinal').onclick = () => {
  if (!busy && !blocked) showAchievement(latestMilestone(state));
