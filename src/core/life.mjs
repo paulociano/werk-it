@@ -1,5 +1,5 @@
 // The eighth column is new, so no existing item is displaced by an unlock.
-export const columns=8, boardSize=columns*11;
+export const columns=8, boardSize=columns*12;
 export const stories={
  pet:{
   title:'A dona do apartamento',label:'Adoção',code:'PET',cell:39,generator:'Caixa de transporte',
@@ -39,6 +39,26 @@ export const stories={
    [['Lúcia','surprise','Filho, a Bia pediu minha receita de bolo. Eu mandei três áudios e ela respondeu com um pedido de localização.'], ['Davi','laugh','Mãe, traz você também. E a forma. A gente só tem uma frigideira.']],
    [['Nando','laugh','Trouxe as cadeiras. E um amigo. E o namorado do amigo. Vou buscar mais duas cadeiras.'], ['Davi','surprise','Nando, espera! Se vier mais alguém, traz a mesa também.']],
    [['Davi','laugh','Na hora do parabéns, minha mãe puxou a segunda voz e o Igor fez o remix. Fazia tempo que eu não queria que um domingo durasse mais.'], ['Lúcia','emotion','Leva um pedaço do bolo pra amanhã. Segunda-feira também merece um pouco dessa turma.']],
+  ]
+ },
+ gym:{
+  title:'Aula experimental',label:'Academia',code:'FIT',cell:88,generator:'Mala de treino',after:'s01e04.final',unlock:'Ao terminar o episódio 4',
+  items:['Munhequeira','Garrafinha','Halter lilás','Tênis de dança'],
+  intro:'Davi topou ir à academia com Nando. Agora os dois estão há dez minutos fingindo que sabem abrir o armário.',
+  chapters:[
+   [['Nando','laugh','Era só puxar. E essa garrafinha com a sua foto de sunga?'],['Davi','shade','Brinde do meu aniversário de trinta. Se eu perder, sabem exatamente de quem é.']],
+   [['Davi','surprise','Nando, o professor me chamou pelo nome. Como ele sabe?'],['Nando','shade','Vocês saíram três vezes. Ele tá de óculos hoje.']],
+   [['Davi','laugh','Dancei uma hora inteira. Errei tudo pra esquerda e ainda puxei metade da sala comigo.'],['Nando','emotion','Quinta eu passo na sua casa às seis. E já avisei o professor que a gente é um bloco independente.']]
+  ]
+ },
+ pride:{
+  title:'Debaixo da bandeira',label:'Parada',code:'LGB',cell:95,generator:'Maleta de adereços',after:'s01e06.final',unlock:'Ao terminar o episódio 6',
+  items:['Laço arco-íris','Óculos de coração','Leque da turma','Bandeira do orgulho'],
+  intro:'Na primeira Parada de Davi com a turma, todo mundo combinou de se encontrar ao lado do trio. Só esqueceram de dizer qual.',
+  chapters:[
+   [['Bia','laugh','Achei você! Reconheci os óculos de coração que você jurou que ia me devolver.'],['Davi','shade','Devolvo no fim do dia. Hoje eles são equipamento de localização.']],
+   [['Bia','surprise','O Nando ouviu o leque lá da outra calçada. Disse que reconheceu seu sotaque.'],['Davi','laugh','Eu abro em duas sílabas. DA-VI!']],
+   [['Davi','surprise','Mãe, na foto dá pra ver você segurando a bandeira. Posso postar?'],['Lúcia','emotion','Pode. E me marca, filho. Quero que as meninas do trabalho vejam como ficou bonita a barra que eu fiz.']]
   ]
  }
 };

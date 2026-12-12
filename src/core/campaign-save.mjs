@@ -7,9 +7,9 @@ import {activateGenerators} from './e02-content.mjs';
 import {validBateu,reward} from './bateu.mjs';
 import {validActivities} from './activities.mjs';
 import {backdropSpending} from './backdrops.mjs';
-export const VERSION=8;
+export const VERSION=9;
 const catalogVersion='campaign-0.12';
-const contentVersion='campaign-0.29';
+const contentVersion='campaign-0.32';
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).every((v,i)=>v===a[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -88,6 +88,17 @@ export function decode(v){
  }
  if(v?.saveVersion===VERSION&&v.catalogVersion===catalogVersion&&v.contentVersion===contentVersion){
   return validState(v.state)?encode(v.state).state:null;
+ }
+ if(v?.saveVersion===8&&v.catalogVersion===catalogVersion&&v.contentVersion==='campaign-0.29'){
+  const old=v.state;
+  if(!Array.isArray(old?.board)||old.board.length!==88||!Array.isArray(old.unlockedScenes))return null;
+  if(!Array.isArray(old.discovered)||old.discovered.some(id=>/^item\.(gym|pride)\./.test(id)))return null;
+  for(const family of ['gym','pride'])if(old.life?.[family]!==undefined||old.lifeIntros?.[family]!==undefined)return null;
+  // Only append the new row. Existing cells must still pass normal save validation.
+  const board=[...old.board,...Array(r.boardSize-old.board.length).fill(null)];
+  const fixed=installGenerators({...old,board}).board;
+  const next={...old,board:old.board.concat(fixed.slice(old.board.length))};
+  return validState(next)?encode(next).state:null;
  }
  if(!int(v?.saveVersion,2,7))return null;
  const expanded=expandBoard(v.state);

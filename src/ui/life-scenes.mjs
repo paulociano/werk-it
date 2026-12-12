@@ -61,9 +61,42 @@ const scripts={
    ['Lúcia','concern','Ano passado você pediu pra eu não cantar parabéns. E este ano?','sadness'],
    ['Davi','embarrassment','Ano passado eu tava com medo de cantar sozinho, mãe.','emotion'],
    ['Lúcia','emotion','Então pega o bolo. Hoje eu começo e você entra quando quiser.','laugh']]
+ ],
+ gym:[
+  ['Puxa ou empurra?','A chave gira. O armário continua fechado.',
+   ['Nando','shade','Você tá tentando abrir o armário ou ganhar tempo pra ir embora?','embarrassment'],
+   ['Davi','embarrassment','Da última vez tiraram uma foto minha treinando e mandaram no grupo pra rir.','concern'],
+   ['Nando','concern','Quer que eu fique aqui com você?','determination'],
+   ['Davi','determination','Quero. E puxa essa porta que a minha garrafinha tá lá dentro.','laugh']],
+  ['O homem de óculos','Um professor acena do outro lado do espelho.',
+   ['Davi','surprise','Ele tá olhando pra cá de novo. Tô fazendo errado?','shade'],
+   ['Nando','laugh','Você tá sentado, Davi.','embarrassment'],
+   ['Davi','determination','Vou pegar o halter lilás e perguntar se ele lembra de mim.','surprise']],
+  ['Dois pra lá','Começam os primeiros acordes de uma música que Davi conhece de cor.',
+   ['Nando','surprise','Ué, cadê a vergonha do professor?','laugh'],
+   ['Davi','laugh','Ele acabou de me perguntar se eu ainda sei a coreografia do nosso segundo encontro.','shade'],
+   ['Nando','determination','Calça o tênis. Eu preciso ver como foi esse encontro.','laugh']]
+ ],
+ pride:[
+  ['O ponto de encontro','A avenida ainda está vazia. Três trios aguardam a saída.',
+   ['Bia','skeptic','Você tá perto do trio com arco-íris? Excelente, eliminamos o caminhão de gelo.','laugh'],
+   ['Davi','embarrassment','Eu sempre via a Parada da janela do ônibus. Agora tô aqui e não acho ninguém.','concern'],
+   ['Bia','smile','Fica na sombra. Trouxe alguma coisa que eu reconheça de longe?','surprise'],
+   ['Davi','laugh','Um par de óculos que você tá procurando desde o carnaval.','skeptic']],
+  ['Sem sinal','O mapa do grupo congelou. O último pontinho de Nando está no meio da pista.',
+   ['Bia','determination','Se eu subir nesse banco, você me segura?','surprise'],
+   ['Davi','shade','Bia, esse banco é de papelão. É cenário do trio.','surprise'],
+   ['Bia','laugh','Então abre aquele leque. No clube eu escuto ele até da cozinha.','laugh']],
+  ['A costura','Uma mensagem de Lúcia chega com a foto de uma bainha recém-feita.',
+   ['Davi','surprise','Mãe? Você tá aqui? Você disse que ia ficar em casa costurando.','laugh'],
+   ['Lúcia','laugh','E fiquei. Até acabar a linha. Tô na esquina da farmácia.','surprise'],
+   ['Davi','embarrassment','Você veio mesmo. Eu nem sabia como te convidar.','emotion'],
+   ['Lúcia','emotion','Vem cá pegar a outra ponta da bandeira, filho. Sozinha eu não dou conta.','laugh']]
  ]
 };
 const places={
+ gym:['Academia do bairro','Halteres coloridos e uma mala de treino junto à janela.'],
+ pride:['Avenida da Parada','Um trio com arco-íris e bandeiras na avenida coberta de confetes.'],
  pet:['Feira de adoção','Gatinha laranja sobre uma ficha, ao lado da caixa de transporte.'],
  skincare:['Penteadeira de Davi','Espelho iluminado e potes de creme sobre uma bancada cheia de glitter.'],
  banho:['Banheiro de Davi','Roupão amarelo e ingressos ao lado da banheira azul.'],

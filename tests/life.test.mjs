@@ -44,20 +44,20 @@ test('old full 7x9 save retains every coordinate and bag item after expansion',(
  old.board=old.board.map(cell=>cell??{kind:'item',id:old.nextId++,family:'cleaning',level:1});
  const envelope={saveVersion:7,catalogVersion:'campaign-0.12',contentVersion:'campaign-0.13',state:old};
  const state=decode(envelope);
- assert.equal(state.board.length,88);
+ assert.equal(state.board.length,96);
  assert.deepEqual(legacyBoard(state),old);
  assert.equal(state.board[39].family,'pet');
  assert.equal(state.board[7].kind,'locked');
- assert.equal(encode(state).saveVersion,8);
+ assert.equal(encode(state).saveVersion,9);
  assert.deepEqual(inspect({current:{},backup:envelope}).state,state);
  assert.equal(decode({...envelope,state:{...old,board:old.board.slice(0,62)}}),null);
  assert.equal(decode({...envelope,state:{...old,life:{pet:3}}}),null);
 });
 test('all generators use distinct board cells, all story art exists',()=>{
  const cells=Object.values(r.generators).map(g=>g.cell);
- assert.equal(cells.length,12);
+ assert.equal(cells.length,14);
  assert.equal(new Set(cells).size,cells.length);
- assert.ok(cells.every(i=>Number.isInteger(i)&&i>=0&&i<88));
+ assert.ok(cells.every(i=>Number.isInteger(i)&&i>=0&&i<96));
  for(const [family,s] of Object.entries(stories)){
   for(const d of [r.generators[family],...r.catalog[family]])
    assert.ok(existsSync(new URL('../public/assets/'+d.sprite,import.meta.url)),d.sprite);
@@ -68,7 +68,7 @@ test('parallel chapter claims clean only the finished family and keep rewards ac
  const game=player(),families=Object.keys(stories);
  assert.equal(lifeRequest(game.state,'banho'),null);
  assert.ok(!r.transition(game.state,{type:'spawn',family:'banho'}).ok);
- while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ while(!game.state.unlockedScenes.includes('s01e06.final'))game.act(nextHint(game.state,r).action);
  const {completed,unlockedScenes,coins,stars}=game.state;
  for(let step=0;step<3;step++){
   for(const family of families){
@@ -106,7 +106,7 @@ test('parallel chapter claims clean only the finished family and keep rewards ac
  assert.ok(!validState({...game.state,life:{pet:4}}));
  assert.ok(!validState({...game.state,life:{...game.state.life,fake:1}}));
  while(!game.state.unlockedScenes.includes('s01e10.final'))game.act(nextHint(game.state,r).action);
- assert.equal(game.state.coins,682+4*lifeReward);
+ assert.equal(game.state.coins,682+6*lifeReward);
  game.reload();
 });
 test('level four is terminal, bottom right supports movement, drag, inventory and retrieval',()=>{
@@ -116,11 +116,11 @@ test('level four is terminal, bottom right supports movement, drag, inventory an
  assert.ok(!r.transition(s,{type:'move',from,to}).ok);
  const drag=i=>dropAction(s,{zone:'board',i:from,id:s.board[from].id,revision:s.revision},{zone:'board',i});
  assert.equal(drag(to),null);
- game.act(drag(87));
- game.act({type:'store',from:87});
- game.act({type:'retrieve',slot:0,to:87});
- assert.equal(game.state.board[87].level,4);
- assert.ok(!r.transition(game.state,{type:'move',from:87,to:88}).ok);
+ game.act(drag(94));
+ game.act({type:'store',from:94});
+ game.act({type:'retrieve',slot:0,to:94});
+ assert.equal(game.state.board[94].level,4);
+ assert.ok(!r.transition(game.state,{type:'move',from:94,to:96}).ok);
  game.reload();
 });
 
@@ -153,12 +153,12 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
   trackLife:family=>{tracking=family;update(false);},
   commit:action=>{game.act(action);if(!lifeRequest(game.state,tracking)||needsIntro(game.state,tracking))tracking=null;update(false);return true;},
   visual:()=>new Element(),asset:'',profile:()=>({look:'party'})});
- by('board').children=Array.from({length:88},()=>new Element());
+ by('board').children=Array.from({length:96},()=>new Element());
  update(false);
  assert.ok(by('homePet').hidden);
  by('openLife').onclick();
  const panel=by('lifePanel');
- assert.equal(by('lifeTabs').children.length,4);
+ assert.equal(by('lifeTabs').children.length,6);
  await panel.children.at(-1).onclick();
  assert.equal(focus,by('board').children[39]);
  assert.equal(tracking,'pet');
@@ -193,7 +193,7 @@ test('keyboard navigation follows eight columns and stops at the board edges',as
  globalThis.document={createElement:()=>({dataset:{},focus(){focus=this;}})};
  const zone={id:'board',append(...children){this.children=children;},addEventListener(name,fn){this[name]=fn;}};
  createBoardView(zone,r.boardSize,r,()=>{},()=>{});
- for(const [i,key,expected] of [[0,'ArrowDown',8],[7,'ArrowRight',7],[8,'ArrowLeft',8],[87,'ArrowUp',79],[85,'End',87],[87,'Home',80]]){
+ for(const [i,key,expected] of [[0,'ArrowDown',8],[7,'ArrowRight',7],[8,'ArrowLeft',8],[87,'ArrowUp',79],[85,'End',87],[87,'Home',80],[94,'End',95],[95,'ArrowDown',95]]){
   zone.keydown({target:zone.children[i],key,preventDefault(){}});
   assert.equal(focus,zone.children[expected]);
  }
@@ -230,7 +230,7 @@ test('tracking uses bag pairs, counts free taps and never splits higher levels',
 
 test('each story can be completed with hints while a campaign scene waits',()=>{
  const game=player();
- while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ while(!game.state.unlockedScenes.includes('s01e06.final'))game.act(nextHint(game.state,r).action);
  while(!r.pendingScene(game.state))game.act(nextHint(game.state,r).action);
  const scene=r.pendingScene(game.state);
  for(const tracking of Object.keys(stories)){
@@ -255,7 +255,7 @@ test('full board guidance preserves a deliverable item from another story',()=>{
  assert.equal(nextHint({...s,board},r).kind,'store');
 });
 
-test('twelve playable intros have a shot, a matching backdrop and directed portraits',()=>{
+test('eighteen playable intros have a shot, a matching backdrop and directed portraits',()=>{
  const seen=new Set();
  for(const family of Object.keys(stories)){
   for(let step=0;step<3;step++){
@@ -274,7 +274,7 @@ test('twelve playable intros have a shot, a matching backdrop and directed portr
    }
   }
  }
- assert.equal(seen.size,12);
+ assert.equal(seen.size,18);
 });
 
 test('scene progress is optional on old saves, gated and independent of currency and campaign',()=>{
@@ -288,7 +288,7 @@ test('scene progress is optional on old saves, gated and independent of currency
  game.reload();
  assert.equal(needsIntro(game.state,'pet'),true);
  assert.equal(r.transition(game.state,action).ok,false);
- while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ while(!game.state.unlockedScenes.includes('s01e06.final'))game.act(nextHint(game.state,r).action);
  for(const family of Object.keys(stories)){
   while(needsIntro(game.state,family)){
    const {step}=lifeRequest(game.state,family);
@@ -305,4 +305,46 @@ test('scene progress is optional on old saves, gated and independent of currency
   assert.equal(game.state.life[family],3);
   game.reload();
  }
+});
+
+test('v8 full boards retain every cell, bag and intro across both new gates',()=>{
+ const game=player();
+ game.act({type:'lifeIntro',family:'pet',step:0});
+ game.act({type:'store',from:game.make('cleaning',1)});
+ for(const gate of [null,'s01e04.final','s01e06.final']){
+  while(gate&&!game.state.unlockedScenes.includes(gate))game.act(nextHint(game.state,r).action);
+  const old=encode(game.state).state;
+  old.board=old.board.slice(0,88).map(v=>v??{kind:'item',id:old.nextId++,family:'cleaning',level:1});
+  const v8={saveVersion:8,catalogVersion:'campaign-0.12',contentVersion:'campaign-0.29',state:old};
+  const migrated=decode(v8);
+  assert.deepEqual(migrated,{...old,board:old.board.concat(game.state.board.slice(88))});
+  assert.equal(migrated.board[88].kind,gate?'generator':'locked');
+  assert.equal(migrated.board[95].kind,gate==='s01e06.final'?'generator':'locked');
+  assert.deepEqual(decode(encode(migrated)),migrated);
+  assert.equal(decode({...v8,state:{...old,board:old.board.slice(1)}}),null);
+  assert.equal(decode({...v8,state:{...old,lifeIntros:{gym:1}}}),null);
+ }
+});
+
+test('generator badges and accessible labels update when a scene is watched',async t=>{
+ const {createBoardView}=await import('../src/ui/board-view.mjs');
+ const old=globalThis.document;
+ t.after(()=>{globalThis.document=old;});
+ globalThis.document={createElement:()=>({dataset:{},setAttribute(k,v){this[k]=v;},removeAttribute(){},replaceChildren(){}})};
+ const zone={id:'board',append(...children){this.children=children;},addEventListener(){}};
+ const view=createBoardView(zone,r.boardSize,r,()=>{},()=>{});
+ const game=player();
+ const render=()=>view.render(game.state.board,null,false,game.state);
+ const button=zone.children[stories.pet.cell];
+ render();
+ assert.match(button.className,/has-scene/);
+ assert.match(button['aria-label'],/sem gastar energia/);
+ game.act({type:'lifeIntro',family:'pet',step:0});
+ render();
+ assert.doesNotMatch(button.className,/has-scene/);
+ assert.match(button['aria-label'],/gerar/);
+ game.make('pet',2);
+ game.act({type:'life',family:'pet',step:0});
+ render();
+ assert.match(button.className,/has-scene/);
 });

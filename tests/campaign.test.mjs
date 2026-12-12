@@ -34,6 +34,6 @@ const v5 = {
  })
 };
 check(JSON.stringify(decode(v5))===JSON.stringify(current),'v5 family migration preserves slots, IDs, levels, discoveries and progress');
-check(encode(decode(v5)).saveVersion===8,'migrated save exports as v8');
+check(encode(decode(v5)).saveVersion===9,'migrated save exports as v9');
 check(!decode({...v5,state:legacyBoard(current)}),'v5 rejects new-family payloads');
-check(!decode({...encode(current),state:v5.state}),'v8 rejects old-family payloads');
+check(!decode({...encode(current),state:v5.state}),'v9 rejects old-family payloads');
