@@ -7,7 +7,7 @@ export function campaign(coffee,extension=null){
  const generators={cleaning:{cell:0,name:"Caixa da Mudança do Caralho",sprite:"generators/gen_cleaning.png",placeholder:false},coffee:{cell:3,name:"Cafeteira de Segundas Intenções",sprite:"generators/gen_coffee.png",placeholder:false}};
  const req=(family,level)=>({family,level});
  const orders=[{id:"o01",requirements:[req("cleaning",2)],coins:10,xp:5,stars:1},{id:"o02",requirements:[req("coffee",2)],coins:10,xp:5,stars:1},{id:"o03",requirements:[req("cleaning",3)],coins:15,xp:8,stars:1},{id:"o04",requirements:[req("coffee",3)],coins:15,xp:8,stars:1},{id:"o05",requirements:[req("cleaning",2),req("coffee",2)],coins:20,xp:10,stars:2}];
- const scenes=[{id:"s01e01.s03",after:"o01",cost:1,title:"Uma visita inesperada",lines:["Dália: Davi, por que tem uma caixa escrito FRÁGIL em cima de outra escrito TRAUMAS?","Davi: A de baixo é do meu ex. A de cima é minha.","Dália: Perfeito. Vim buscar três cabides. E te trazer um problema que não cabe no elevador."]},{id:"s01e01.reforma",after:"o03",cost:2,title:"Uma faxina e meia dignidade",lines:["Davi: Menina, tinha piso embaixo disso tudo!","Dália: E aquela mancha no sofá?","Davi: Saiu com água e sabão. O nome dele eu apaguei com bloqueio."]},{id:"s01e01.s05",after:"o05",cost:3,title:"O convite",lines:["Dália: Hoje tem Último Salto. Preciso de você no camarim às oito.","Davi: Oito da noite ou oito crises de ansiedade?","Dália: Às oito, cacete. Bota um perfume. Se não der certo, pelo menos a gente sofre cheirosa."]}];
+ const scenes=[{id:"s01e01.s03",after:"o01",cost:1,title:"Uma visita inesperada",lines:["Dália: Davi, por que tem uma caixa de taças em cima do fogão?","Davi: Pra eu lembrar de não ligar.","Dália: Me arruma um café. Hoje eu vim te oferecer trabalho."]},{id:"s01e01.reforma",after:"o03",cost:2,title:"Uma faxina e meia dignidade",lines:["Davi: Achei o sofá!","Dália: E essa marca de salto?","Davi: Sua. Carnaval de 2019. Quer ver o vídeo?"]},{id:"s01e01.s05",after:"o05",cost:3,title:"O convite",lines:["Dália: Meu fotógrafo furou. Você ainda tem a câmera?","Davi: Tenho. Você ainda paga em drinque?","Dália: Metade agora, metade depois do show. Em dinheiro. Às oito."]}];
  if(extension){Object.assign(catalog,extension.catalog);Object.assign(generators,extension.generators);orders.push(...extension.orders);scenes.push(...extension.scenes);}
  const item=x=>x?.kind==="item", valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n, def=x=>catalog[x.family][x.level-1];
  const columns=extension?.columns??7,boardSize=extension?.boardSize??63;
@@ -72,6 +72,11 @@ export function campaign(coffee,extension=null){
  case "lifeIntro":{
   if(!extension?.beginLife?.(n,a))return fail("Cena indisponível.");
   message="Tarefa liberada!";
+  break;
+ }
+ case "lifeBatch":{
+  if(!extension?.advanceLifeBatch?.(n,a.entries,matches))return fail("Confira as entregas prontas em Vida do Davi.");
+  message=a.entries.length+" entregas feitas!"+(n.coins>s.coins?" +"+(n.coins-s.coins)+" moedas.":"");
   break;
  }
  case "life":{

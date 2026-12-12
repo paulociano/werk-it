@@ -1,5 +1,7 @@
+import {mergePartners} from '../src/ui/quick-merge.mjs';
 import {installLife} from '../src/ui/life-view.mjs';
-import {lifeScene} from '../src/ui/life-scenes.mjs';
+import {readingTime,sceneClock} from '../src/ui/scene-timing.mjs';
+import {lifeScene,lifeOutcome} from '../src/ui/life-scenes.mjs';
 import {lifeRequest,needsIntro} from '../src/core/life.mjs';
 import {renderQueue} from '../src/ui/order-queue.mjs';
 import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
@@ -64,7 +66,7 @@ function trackLife(family){
  select(null);
  return highlighted[0];
 }
-const renderLife=installLife({playLife,rules:r,getState:()=>state,commit:apply,visual,asset,
+const renderLife=installLife({playLife,playOutcome,rules:r,getState:()=>state,commit:apply,visual,asset,
  profile:()=>closet.profile(),trackLife,getTracking:()=>tracking});
 const episodeForScene = scene => Number(scene.id.slice(4,6));
 const episodeRanges = episodes.map(episode => {
@@ -233,7 +235,7 @@ function renderOrder() {
  const list = by('orderVisual');
  const deliver = by('deliver');
  renderQueue(by('orderQueue'),state,r,orderTitles,blocked||busy,async action=>{
-  if(await apply(action) && !by('festivalDialog').open)returnFocus(by('deliver'));
+  if(await apply(action) && !document.querySelector('dialog[open]'))returnFocus(by('deliver'));
  });
  const achievement = !scene && !order && latestMilestone(state);
  text('orderTitle', scene?.title ?? (order ? order.title ?? orderTitles[state.completed.length] : 'A casa está aberta!'));
@@ -328,7 +330,29 @@ function renderStory() {
  }
 }
 
+function selectedPairs(){
+ return selected?.zone==='board'?mergePartners(state,selected.i,r):[];
+}
+by('quickMerge').onclick=async()=>{
+ const [from]=selectedPairs();
+ if(from===undefined||busy||blocked)return;
+ const to=selected.i;
+ if(await apply({type:'move',from,to})){
+  if(mergePartners(state,to,r).length)select({zone:'board',i:to});
+  by('board').children[to].focus({preventScroll:true});
+ }
+};
 function renderSelectionActions() {
+ const pairs=selectedPairs();
+ by('quickMerge').hidden=!pairs.length;
+ by('untrackLife').hidden=!!pairs.length||!tracking;
+ by('menuLife').disabled=blocked||busy;
+ for(const cell of by('board').querySelectorAll('.pair-ready'))cell.classList.remove('pair-ready');
+ for(const i of pairs)by('board').children[i].classList.add('pair-ready');
+ if(pairs.length){
+  const item=state.board[selected.i];
+  text('quickMerge','Combinar → '+r.catalog[item.family][item.level].name);
+ }
  by('store').disabled = blocked || selected?.zone !== 'board' || !state.inventory.includes(null);
  by('discard').disabled = blocked || selected?.zone !== 'board';
 }
@@ -355,13 +379,13 @@ function render() {
  bag.render(state.inventory,selected,blocked);
  const freeSlots = state.inventory.filter(value=>value===null).length;
  text('bagSpace',freeSlots ? freeSlots + (freeSlots===1 ? ' livre' : ' livres') : 'Cheia');
- renderSelectionActions();
  const now = Date.now();
  if (!blocked) state = recoverEnergy(state,now);
  renderEnergy(now);
  for (const resource of ['coins','stars','xp']) text(resource,state[resource]);
  if(!lifeRequest(state,tracking)||needsIntro(state,tracking))tracking=null;
  renderLife(blocked||busy);
+ renderSelectionActions();
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
  by('phoneUnlock').hidden = hasPhone;
@@ -472,11 +496,12 @@ async function apply(action) {
   action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
   action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
  announceFeedback(message,{show:!['spawn','move','scene','activity','buyBackdrop'].includes(action.type)});
- if (['buyBackdrop','life'].includes(action.type)) playCue('reward');
+ if (['buyBackdrop','life','lifeBatch'].includes(action.type)) playCue('reward');
  else playEffect(effectFor(before,state,action));
  const milestone = newMilestone(before,state,action);
  if (milestone) pendingAchievement = milestone;
  if (festivalDelivery) showFestival(state.festival.count-before.festival.count);
+ else if(action.type==='deliver')await playPending();
  return true;
 }
 
@@ -490,8 +515,48 @@ function renderLine(line) {
  animateLine();
 }
 
+async function playPending(){
+ const scene=r.pendingScene(state);
+ if(!scene||busy||blocked||state.stars<scene.cost||document.querySelector('dialog[open]'))return false;
+ if(!await apply({type:'scene',id:scene.id}))return false;
+ showScene(scene,by('deliver'),{track:true});
+ return true;
+}
+const clock=sceneClock(()=>{
+ if(by('sceneDialog').open&&!document.hidden&&automatic)by('closeScene').click();
+});
+let automatic=true;
+try{automatic=localStorage.getItem('werk-it.auto')!=='off';}catch{}
+function pace(){
+ clock.stop();
+ const bar=by('sceneTime');
+ bar.getAnimations?.().forEach(a=>a.cancel());
+ bar.hidden=!automatic;
+ by('autoSetting').checked=automatic;
+ by('autoScene').setAttribute('aria-pressed',String(automatic));
+ text('autoScene',automatic?'Auto Ⅱ':'Auto ▶');
+ by('autoScene').setAttribute('aria-label',automatic?'Pausar avanço automático':'Ativar avanço automático');
+ if(!automatic||document.hidden||!by('sceneDialog').open)return;
+ const delay=readingTime(sceneSteps[sceneIndex],sceneIndex===sceneSteps.length-1);
+ clock.start(delay);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  bar.animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:delay,fill:'forwards'});
+}
+function setAutomatic(value){
+ automatic=value;
+ try{localStorage.setItem('werk-it.auto',value?'on':'off');}catch{}
+ pace();
+}
+by('autoScene').onclick=()=>setAutomatic(!automatic);
+by('autoSetting').onchange=e=>setAutomatic(e.target.checked);
+document.addEventListener('visibilitychange',pace);
+by('compareScene').addEventListener('click',()=>setAutomatic(false));
+by('sceneDialogue').onclick=()=>by('closeScene').click();
+pace();
+
 function renderSceneStep() {
  const step = sceneSteps[sceneIndex];
+ if(step.title)text('sceneTitle',step.title);
  const last = sceneIndex === sceneSteps.length - 1;
  const isShot = step.kind === 'shot';
  const next = sceneSteps[sceneIndex + 1];
@@ -517,10 +582,11 @@ function renderSceneStep() {
   sceneBookmark.save({sceneId:shown,stepId:step.id,revision:state.revision,reopeningPlayed:reopeningCuePlayed});
  }
  by('previousLine').disabled = sceneIndex === 0;
- text('closeScene',last ? (lifePlayback ? (lifePlayback.replay?'Voltar à história':'Começar tarefa') : 'Voltar ao tabuleiro') : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
+ text('closeScene',last ? (lifePlayback&&!lifePlayback.outcome ? (lifePlayback.replay?'Voltar à história':'Começar tarefa') : 'Voltar ao tabuleiro') : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
  const activity = last && activities.find(activity => activity.gate === shown);
  by('openSceneActivity').hidden = !activity;
  text('openSceneActivity',activity ? 'Jogar ' + activity.title : '');
+ pace();
 }
 
 function sceneToResume() {
@@ -537,16 +603,25 @@ function renderSceneResume() {
 }
 
 let lifePlayback=null;
+function playOutcome(entries){
+ const scenes=entries.map(({family,step})=>lifeOutcome(family,step));
+ lifePlayback={outcome:true};
+ showScene(scenes[0],by('openLife'),{sequence:scenes.flatMap(scene=>sceneSequence(scene).map(step=>({...step,title:scene.title})))});
+}
 function playLife(family,step,origin,replay=false){
  if(busy||blocked||by('sceneDialog').open)return;
+ if(by('lifeDialog').open&&!replay){
+  by('lifeDialog').close();
+  origin=by('openLife');
+ }
  lifePlayback={family,step,replay};
  showScene(lifeScene(family,step),origin);
 }
-function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningPlayed=false} = {}) {
+function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningPlayed=false,sequence} = {}) {
  if (by('sceneDialog').open) return;
  shown = scene.id;
  dialogueOrigin = origin;
- sceneSteps = sceneSequence(scene);
+ sceneSteps = sequence??sceneSequence(scene);
  sceneIndex = Math.max(0,sceneSteps.findIndex(step => step.id === stepId));
  reopeningCuePlayed = reopeningPlayed;
  trackScene = track;
@@ -557,6 +632,8 @@ function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningP
  text('sceneTitle',scene.title);
  renderSceneStep();
  by('sceneDialog').showModal();
+ by('sceneDialog').scrollTop=0;
+ pace();
  by('closeScene').focus();
 }
 
@@ -603,7 +680,7 @@ by('deliver').onclick = async () => {
  if (busy || blocked) return;
  const scene = r.pendingScene(state);
  if (scene) {
-  if (await apply({type:'scene',id:scene.id})) showScene(scene,by('deliver'),{track:true});
+  await playPending();
  } else {
   const order = r.currentRequest(state);
   if (order) await apply({type:'deliver',id:order.id});
@@ -648,6 +725,7 @@ by('openSceneActivity').onclick = () => {
  activityView.open(activity.id);
 };
 by('sceneDialog').addEventListener('close',async() => {
+ clock.stop();
  const id = pendingAchievement;
  pendingAchievement = null;
  if (trackScene && !pausedScene) sceneBookmark.clear();
@@ -656,9 +734,10 @@ by('sceneDialog').addEventListener('close',async() => {
  sceneVisual.reset();
  setLocationMusic(stage.dataset.location);
  if(lifePlayback){
-  const {family,step,replay}=lifePlayback;
+  const {family,step,replay,outcome}=lifePlayback;
   lifePlayback=null;
-  if(replay||pausedScene){dialogueOrigin.focus();return;}
+  if(outcome){returnFocus(dialogueOrigin);return;}
+  if(replay||pausedScene){returnFocus(dialogueOrigin);return;}
   if(by('lifeDialog').open)by('lifeDialog').close();
   if(await apply({type:'lifeIntro',family,step})){
    const target=trackLife(family)??by('openLife');
@@ -667,7 +746,15 @@ by('sceneDialog').addEventListener('close',async() => {
   }
   return;
  }
- if (!pausedScene && id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;
+ if(!pausedScene&&id===shown){
+  const milestone=milestones[id];
+  if(milestone.chapter===10&&showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin}))return;
+  playCue('reward');
+  announceFeedback('Episódio '+milestone.chapter+' concluído · '+milestone.title,{show:true});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   stage.animate?.([{opacity:.45,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450});
+ }
+ if(trackScene&&!pausedScene&&await playPending())return;
  if (!document.querySelector('dialog[open]')) returnFocus(dialogueOrigin);
 });
 by('closeAchievement').onclick = () => by('achievementDialog').close();
@@ -772,9 +859,15 @@ for (const [button,dialog] of Object.entries({openMenu:'menuDialog',openHome:'ho
    album.hidden=!state.unlockedScenes.includes('s01e10.final');
    if(!album.hidden && !album.childElementCount) renderAlbum(album);
   }
+  if(dialog==='menuDialog'&&blocked)by('saveOptions').open=true;
   by(dialog).showModal();
  };
 }
+by('menuLife').onclick=()=>{
+ if(blocked||busy)return;
+ by('menuDialog').close();
+ by('openLife').click();
+};
 for (const [button,dialog,prepare] of [['openStory','storyDialog',renderStory],['openCollection','collectionDialog',renderCollection]]) {
  by(button).onclick = () => {
   prepare();
@@ -829,4 +922,4 @@ installDrag({getState:() => state, commit:apply, onCancel:() => {
  announceFeedback('Para mover, solte num espaço livre. Para combinar, junte dois itens iguais no tabuleiro.',{show:true});
 }});
 
-boot();
+boot().then(()=>{if(!sceneToResume())return playPending();});

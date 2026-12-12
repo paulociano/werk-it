@@ -183,6 +183,32 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
  assert.equal(by('homePet').hidden,false);
  assert.equal(by('untrackLife').hidden,true);
  assert.match(panel.children.at(-1).textContent,/concluída/);
+
+ while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ for(const family of ['skincare','banho','brunch']){
+  game.make(family,2);
+  if(family!=='brunch')game.act({type:'lifeIntro',family,step:0});
+ }
+ tracking='banho';
+ update(false);
+ assert.match(by('openLife').children[1].children[1].textContent,/2 entregas prontas/);
+ by('openLife').onclick();
+ const preview=panel.querySelectorAll('.life-batch')[0];
+ assert.equal(preview.querySelectorAll('.life-batch-item').length,2);
+ assert.match(panel.children.at(-1).textContent,/Entregar e ler capítulo/);
+ const submit=preview.children.at(-1);
+ const revision=game.state.revision;
+ await Promise.all([submit.onclick(),submit.onclick()]);
+ assert.equal(game.state.revision,revision+1);
+ assert.equal(game.state.life.brunch,undefined);
+ assert.ok(lifeGoal(game.state,'brunch').ready);
+ const receipt=panel.querySelectorAll('.life-batch')[0];
+ assert.equal(focus,receipt.children[0]);
+ assert.deepEqual(receipt.querySelectorAll('.life-line').map(row=>row.children[1].children[1].textContent),
+  ['skincare','banho'].flatMap(f=>stories[f].chapters[0].map(line=>line[2])));
+ receipt.children.at(-1).onclick();
+ assert.equal(panel.querySelectorAll('.life-batch').length,0);
+ assert.equal(panel.querySelectorAll('.life-chapter').length,1);
 });
 
 test('keyboard navigation follows eight columns and stops at the board edges',async t=>{
@@ -347,4 +373,35 @@ test('generator badges and accessible labels update when a scene is watched',asy
  game.act({type:'life',family:'pet',step:0});
  render();
  assert.match(button.className,/has-scene/);
+});
+
+test('parallel deliveries validate the entire batch, respect intros and credit finals only once',()=>{
+ const game=player();
+ while(!game.state.unlockedScenes.includes('s01e06.final'))game.act(nextHint(game.state,r).action);
+ const families=Object.keys(stories);
+ for(let step=0;step<3;step++){
+  for(const family of families){
+   const index=game.make(family,step+2);
+   if(family==='pet')game.act({type:'store',from:index});
+   if(family!=='pride')game.act({type:'lifeIntro',family,step});
+  }
+  const entries=families.map(family=>({family,step}));
+  const batch={type:'lifeBatch',entries};
+  const untouched=structuredClone(game.state);
+  assert.equal(r.transition(game.state,batch).ok,false);
+  assert.deepEqual(game.state,untouched);
+  game.act({type:'lifeIntro',family:'pride',step});
+  for(const bad of [[],null,[entries[0]],[entries[0],entries[0]],[entries[0],null],[entries[0],{family:'pride',step:step+1}]]){
+   assert.equal(r.transition(game.state,{...batch,entries:bad}).ok,false);
+  }
+  const before=game.state;
+  game.act(batch);
+  assert.equal(game.state.revision,before.revision+1);
+  assert.equal(game.state.coins,before.coins+(step===2?families.length*lifeReward:0));
+  assert.equal(game.state.energy,before.energy);
+  assert.deepEqual(game.state.unlockedScenes,before.unlockedScenes);
+  for(const family of families)assert.equal(game.state.life[family],step+1);
+  game.reload();
+  assert.equal(r.transition(game.state,batch).ok,false);
+ }
 });
