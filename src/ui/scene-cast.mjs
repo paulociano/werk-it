@@ -29,6 +29,7 @@ const reactions={
 };
 
 function reactionFor(line){
+ if(line.listener)return line.listener;
  const split=line.id.lastIndexOf('.');
  return reactions[line.id.slice(0,split)]?.[line.id.slice(split+1)];
 }

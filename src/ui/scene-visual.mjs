@@ -77,7 +77,7 @@ export function createSceneVisual({frame,compare,asset}) {
   const cut = step.kind === 'shot';
   const [current,previous] = await Promise.all([
    imageFor(step.place),
-   cut ? imageFor(step.previous) : null
+   cut && step.previous ? imageFor(step.previous) : null
   ]);
   if (revision !== request) return;
 

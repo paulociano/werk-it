@@ -104,3 +104,13 @@ export function lifeBonus(state){
  }
  return coins;
 }
+
+export function needsIntro(state,family){
+ const order=lifeRequest(state,family);
+ return !!order && state.lifeIntros?.[family]!==order.step+1;
+}
+export function beginLife(state,{family,step}){
+ if(!needsIntro(state,family)||progress(state,family)!==step)return false;
+ state.lifeIntros={...state.lifeIntros,[family]:step+1};
+ return true;
+}

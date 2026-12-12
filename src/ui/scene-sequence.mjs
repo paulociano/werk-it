@@ -105,10 +105,12 @@ const cuts = {
 };
 
 export function sceneSequence(scene) {
- let place = places[establishingPlaces[scene.id] ?? 'apartment-before'];
+ let place = scene.place ?? places[establishingPlaces[scene.id] ?? 'apartment-before'];
  const cut = cuts[scene.id];
  const steps = [];
- dialogue(scene).forEach(line => {
+ if(scene.opening)steps.push({kind:'shot',id:scene.id+'.opening',place,cut:scene.opening});
+ dialogue(scene).forEach((line,index) => {
+  if(scene.lines[index].listener)line.listener=scene.lines[index].listener;
   steps.push({kind:'line',id:line.id,line,place});
   if (cut && line.id === scene.id + '.line' + cut.after) {
    const previous = place;

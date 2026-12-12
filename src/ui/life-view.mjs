@@ -1,14 +1,14 @@
-import {stories,progress,lifeRequest,lifeReward,lifeGoal} from '../core/life.mjs';
+import {stories,needsIntro,progress,lifeRequest,lifeReward,lifeGoal} from '../core/life.mjs';
 import {availableArt,expressionPath,portraits} from './e01-story.mjs';
 import {daviPortraitCandidates} from '../core/avatar-profile.mjs';
 import {loadRuntimeImage} from './runtime-image.mjs';
 
-export function installLife({rules,getState,commit,visual,asset,profile,trackLife=()=>{},getTracking=()=>null}){
+export function installLife({playLife,rules,getState,commit,visual,asset,profile,trackLife=()=>{},getTracking=()=>null}){
  const by=id=>document.getElementById(id);
  const dialog=by('lifeDialog'),open=by('openLife'),panel=by('lifePanel');
  const families=Object.keys(stories);
  let current='pet',saving=false;
- const ready=family=>!!rules.matches(getState(),lifeRequest(getState(),family));
+ const ready=family=>!needsIntro(getState(),family)&&!!rules.matches(getState(),lifeRequest(getState(),family));
  const done=family=>progress(getState(),family)===stories[family].chapters.length;
  function node(parent,tag,text){
   const el=document.createElement(tag);
@@ -57,7 +57,14 @@ export function installLife({rules,getState,commit,visual,asset,profile,trackLif
    node(panel,'strong',s.unlock);
    return;
   }
+  const pending=needsIntro(state,family);
+  function sceneButton(parent,index,replay){
+   const button=node(parent,'button',(replay?'Rever cena ':'Ver cena ')+(index+1)+(replay?'':' e começar'));
+   if(!replay)button.className='primary';
+   button.onclick=()=>{if(!saving)playLife(family,index,button,replay);};
+  }
   const chain=node(panel,'div','');
+  chain.hidden=pending;
   chain.className='life-chain';
   for(const item of rules.catalog[family]){
    const part=node(chain,'div','');
@@ -70,12 +77,15 @@ export function installLife({rules,getState,commit,visual,asset,profile,trackLif
    chapter.className='life-chapter';
    chapter.tabIndex=-1;
    node(chapter,'h4','Capítulo '+(index+1)+' · '+s.items[index+1]);
+   sceneButton(chapter,index,true);
    for(const line of lines)showLine(chapter,line);
   }
   if(done(family)){
    node(panel,'strong','História concluída · '+lifeReward+' moedas recebidas');
    return;
   }
+  sceneButton(panel,step,!pending);
+  if(pending)return;
   const goal=lifeGoal(state,family);
   const {target,ready:available}=goal;
   const task=node(panel,'div','');
@@ -128,7 +138,7 @@ export function installLife({rules,getState,commit,visual,asset,profile,trackLif
   stop.disabled=blocked;
   const count=families.filter(ready).length;
   const request=lifeRequest(getState(),current);
-  const status=request?stories[current].label+' · '+stories[current].items[request.step+1]:families.filter(done).length+'/4 histórias';
+  const status=request?stories[current].label+' · '+(needsIntro(getState(),current)?'Ver cena':stories[current].items[request.step+1]):families.filter(done).length+'/4 histórias';
   open.textContent='Vida do Davi · '+(count?count+(count===1?' entrega pronta':' entregas prontas'):status);
   if(goal){
    open.replaceChildren(visual(goal.target));

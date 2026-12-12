@@ -1,5 +1,6 @@
 import {installLife} from '../src/ui/life-view.mjs';
-import {lifeRequest} from '../src/core/life.mjs';
+import {lifeScene} from '../src/ui/life-scenes.mjs';
+import {lifeRequest,needsIntro} from '../src/core/life.mjs';
 import {renderQueue} from '../src/ui/order-queue.mjs';
 import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
@@ -63,7 +64,7 @@ function trackLife(family){
  select(null);
  return highlighted[0];
 }
-const renderLife=installLife({rules:r,getState:()=>state,commit:apply,visual,asset,
+const renderLife=installLife({playLife,rules:r,getState:()=>state,commit:apply,visual,asset,
  profile:()=>closet.profile(),trackLife,getTracking:()=>tracking});
 const episodeForScene = scene => Number(scene.id.slice(4,6));
 const episodeRanges = episodes.map(episode => {
@@ -359,7 +360,7 @@ function render() {
  if (!blocked) state = recoverEnergy(state,now);
  renderEnergy(now);
  for (const resource of ['coins','stars','xp']) text(resource,state[resource]);
- if(!lifeRequest(state,tracking))tracking=null;
+ if(!lifeRequest(state,tracking)||needsIntro(state,tracking))tracking=null;
  renderLife(blocked||busy);
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
@@ -393,6 +394,10 @@ function chooseBoard(index) {
  if (busy || blocked) return;
  const cell = state.board[index];
  if (cell?.kind === 'generator') {
+  if(needsIntro(state,cell.family)){
+   playLife(cell.family,lifeRequest(state,cell.family).step,by('board').children[index]);
+   return;
+  }
   apply({type:'spawn',family:cell.family});
  } else if (cell?.kind === 'locked') {
   const generator=Object.values(r.generators).find(g=>g.cell===index);
@@ -512,7 +517,7 @@ function renderSceneStep() {
   sceneBookmark.save({sceneId:shown,stepId:step.id,revision:state.revision,reopeningPlayed:reopeningCuePlayed});
  }
  by('previousLine').disabled = sceneIndex === 0;
- text('closeScene',last ? 'Voltar ao tabuleiro' : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
+ text('closeScene',last ? (lifePlayback ? (lifePlayback.replay?'Voltar à história':'Começar tarefa') : 'Voltar ao tabuleiro') : next?.kind === 'shot' ? 'Ver cenário' : 'Continuar');
  const activity = last && activities.find(activity => activity.gate === shown);
  by('openSceneActivity').hidden = !activity;
  text('openSceneActivity',activity ? 'Jogar ' + activity.title : '');
@@ -531,6 +536,12 @@ function renderSceneResume() {
  if (resume) text('sceneResumeTitle',resume.scene.title);
 }
 
+let lifePlayback=null;
+function playLife(family,step,origin,replay=false){
+ if(busy||blocked||by('sceneDialog').open)return;
+ lifePlayback={family,step,replay};
+ showScene(lifeScene(family,step),origin);
+}
 function showScene(scene, origin = by('deliver'), {track=false,stepId,reopeningPlayed=false} = {}) {
  if (by('sceneDialog').open) return;
  shown = scene.id;
@@ -623,6 +634,7 @@ by('pauseScene').onclick = () => {
  by('sceneDialog').close();
 };
 by('sceneDialog').addEventListener('cancel',event => {
+ if (lifePlayback) pausedScene=true;
  if (trackScene) {
   event.preventDefault();
   by('pauseScene').click();
@@ -635,7 +647,7 @@ by('openSceneActivity').onclick = () => {
  by('sceneDialog').close();
  activityView.open(activity.id);
 };
-by('sceneDialog').addEventListener('close',() => {
+by('sceneDialog').addEventListener('close',async() => {
  const id = pendingAchievement;
  pendingAchievement = null;
  if (trackScene && !pausedScene) sceneBookmark.clear();
@@ -643,6 +655,18 @@ by('sceneDialog').addEventListener('close',() => {
  sceneCast.reset();
  sceneVisual.reset();
  setLocationMusic(stage.dataset.location);
+ if(lifePlayback){
+  const {family,step,replay}=lifePlayback;
+  lifePlayback=null;
+  if(replay||pausedScene){dialogueOrigin.focus();return;}
+  if(by('lifeDialog').open)by('lifeDialog').close();
+  if(await apply({type:'lifeIntro',family,step})){
+   const target=trackLife(family)??by('openLife');
+   target.focus();
+   target.scrollIntoView({block:'center'});
+  }
+  return;
+ }
  if (!pausedScene && id === shown && showAchievement(id,{celebrate:true,reopeningPlayed:reopeningCuePlayed,origin:dialogueOrigin})) return;
  if (!document.querySelector('dialog[open]')) returnFocus(dialogueOrigin);
 });
