@@ -30,6 +30,7 @@ export function createBoardView(zone, size, rules, visual, choose) {
   button.type = 'button';
   button.tabIndex = index === 0 ? 0 : -1;
   button.dataset.idx = index;
+  button.setAttribute('aria-pressed', 'false');
   button.onclick = () => choose(index);
   return button;
  });
@@ -57,24 +58,38 @@ export function createBoardView(zone, size, rules, visual, choose) {
   buttons[next]?.focus();
  });
 
+ let selectedIndex = -1;
+ function mark(index, pressed) {
+  if (index === -1) return;
+  const button = buttons[index];
+  button.classList.toggle('selected', pressed);
+  button.setAttribute('aria-pressed', String(pressed));
+ }
+
+ function select(selected) {
+  const next = selected?.zone === name ? selected.i : -1;
+  if (next === selectedIndex) return;
+  mark(selectedIndex, false);
+  mark(next, true);
+  selectedIndex = next;
+ }
+
  return {
+  select,
   render(values, selected, blocked) {
-   const selectedIndex = selected?.zone === name ? selected.i : -1;
+   select(selected);
    for (const [index, button] of buttons.entries()) {
     const value = values[index];
     const key = value ? [value.kind, value.id, value.family, value.level].join('/') : '';
     if (keys[index] !== key) {
      const data = contents(value, index, name, rules, visual);
-     button.className = 'cell ' + data.className;
+     button.className = 'cell ' + data.className + (index === selectedIndex ? ' selected' : '');
      button.replaceChildren(...data.children);
      button.setAttribute('aria-label', data.label);
      button.title = data.label;
      keys[index] = key;
     }
-    button.disabled = blocked;
-    const pressed = index === selectedIndex;
-    button.classList.toggle('selected', pressed);
-    if (button.getAttribute('aria-pressed') !== String(pressed))button.setAttribute('aria-pressed', String(pressed));
+    if (button.disabled !== blocked) button.disabled = blocked;
    }
   }
  };
