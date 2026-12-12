@@ -156,3 +156,6 @@ O lote 021 traz dois retratos de direção e dois atlas RGBA de seis expressões
 
 ## 0.25 — Expressões nos Bastidores
 O lote 022 adiciona Lúcia, Miguel, Toni, Igor e Nando. Cada personagem tem um retrato neutro e seis expressões na ordem do lote 021, com 35 arquivos WebP de 384 × 384 ao todo. Em Jornada → Bastidores, selecione uma expressão ou volte à vista de corpo inteiro. Jade e Vênus também têm esse controle. No Bateu!, Igor e Nando reagem às respostas na conversa. A figurinha original substitui a reação se a imagem falhar.
+
+## 0.26 — Elenco completo nos Bastidores
+O lote 023 traz os retratos de César e Alex e seis expressões de cada um, com 14 WebPs de 384 × 384. Os dez personagens da galeria agora têm oito opções cada. Caio usa as artes existentes de sorriso tímido e ironia leve. Se a imagem de corpo inteiro falhar, o seletor continua disponível para escolher outro retrato.

@@ -12,9 +12,13 @@ const cast=[
  ['venus_drag','Vênus Venenosa'],['nando','Nando'],['lucia','Lúcia'],['jade','Jade Monteiro'],
  ['miguel','Miguel'],['toni','Toni'],['igor','Igor'],['caio','Caio'],['cesar','César'],['alex','Alex']
 ];
-const expressions={
+const commonExpressions={
  neutral:'Neutra',laugh:'Gargalhada',surprise:'Surpresa',shade:'Deboche',
  concern:'Preocupação',determination:'Determinação',emotion:'Emoção'
+};
+const caioExpressions={
+ neutral:'Neutra','shy-smile':'Sorriso tímido',laugh:'Gargalhada',surprise:'Surpresa',
+ 'gentle-irony':'Ironia leve',concern:'Preocupação',determination:'Determinação'
 };
 export function portraitUrl(key,mood){
  return base+'characters/'+key+(mood==='neutral'?'_portrait_neutral':'_expressions/'+mood)+'.webp';
@@ -23,6 +27,7 @@ function expressionPicker(img,key,title){
  const picker=document.createElement('select');
  picker.setAttribute('aria-label','Visual de '+title);
  const original=img.src;
+ const expressions=key==='caio'?caioExpressions:commonExpressions;
  for(const [value,label] of Object.entries({cast:'Corpo inteiro',...expressions})){
   const option=document.createElement('option');
   option.value=value;
@@ -31,11 +36,12 @@ function expressionPicker(img,key,title){
  }
  picker.onchange=()=>{
   const mood=picker.value;
+  img.hidden=false;
   img.alt=title+' · '+(expressions[mood]||'Corpo inteiro');
   img.src=mood==='cast'?original:portraitUrl(key,mood);
  };
  img.onerror=()=>{
-  if(picker.value==='cast')return img.remove();
+  if(picker.value==='cast'){img.hidden=true;return;}
   picker.value='cast';
   picker.onchange();
  };
@@ -51,7 +57,7 @@ function illustration(parent,path,title,key) {
  img.alt='';
  img.onerror=()=>img.remove();
  img.src=base+path+'.webp';
- if(['venus_drag','jade','lucia','miguel','toni','igor','nando'].includes(key))
+ if(key)
   caption.append(expressionPicker(img,key==='venus_drag'?'venus':key,title));
  figure.append(img,caption);
  parent.append(figure);
