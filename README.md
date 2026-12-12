@@ -153,3 +153,6 @@ Sete WebPs derivados dos masters do lote 020, carregados conforme o local. O map
 
 ## 0.24 — Jade e Vênus no Festival da Orla
 O lote 021 traz dois retratos de direção e dois atlas RGBA de seis expressões. Os originais em art-source/masters/characters usam 1254 × 1254 para os retratos e 1536 × 1024 para os atlas. A ordem é gargalhada, surpresa, deboche, preocupação, determinação e emoção. As 14 cópias WebP de 384 × 384 são carregadas sob demanda. O roteiro usa as expressões que correspondem às falas de cada personagem, com retorno ao retrato neutro em caso de falha. Sem mudanças nas recompensas, nos textos ou nos saves. Revisão artística pendente.
+
+## 0.25 — Expressões nos Bastidores
+O lote 022 adiciona Lúcia, Miguel, Toni, Igor e Nando. Cada personagem tem um retrato neutro e seis expressões na ordem do lote 021, com 35 arquivos WebP de 384 × 384 ao todo. Em Jornada → Bastidores, selecione uma expressão ou volte à vista de corpo inteiro. Jade e Vênus também têm esse controle. No Bateu!, Igor e Nando reagem às respostas na conversa. A figurinha original substitui a reação se a imagem falhar.

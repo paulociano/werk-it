@@ -105,3 +105,47 @@ test('switch profile, claim once, reject a match and replay',async t=>{
  assert.equal(get('phoneChoices').childElementCount,4);
  assert.equal(writes,1);
 });
+test('cast picker loads seven portraits per actor and recovers the original view',t=>{
+ const get=mock(t),root=get('root');
+ renderCollections(root,{unlockedScenes:[]});
+ const gallery=root.children[2];
+ gallery.open=true;
+ gallery.ontoggle();
+ const paths=new Set();
+ for(const figure of gallery.children.slice(1)){
+  const [img,caption]=figure.children;
+  const picker=caption.children[0];
+  if(!picker)continue;
+  const original=img.src;
+  assert.equal(picker.children.length,8);
+  for(const option of picker.children.slice(1)){
+   picker.value=option.value;
+   picker.onchange();
+   paths.add(img.src);
+   assert.equal(read(img.src.slice(3)).toString('ascii',8,12),'WEBP');
+  }
+  img.onerror();
+  assert.equal(img.src,original);
+  assert.equal(picker.value,'cast');
+ }
+ assert.equal(paths.size,49);
+});
+test('Nando and Igor react to jokes and recover neutral profile art',async t=>{
+ const get=mock(t),face=get('phoneFace');
+ face.previousElementSibling={};
+ installPhone({getState:()=>({}),commit:async()=>true});
+ get('openPhone').onclick();
+ for(const person of get('phonePeople').children.slice(1)){
+  person.onclick();
+  face.onerror();
+  const key=person.dataset.key;
+  assert.ok(face.src.endsWith(key+'_portrait_neutral.webp'));
+  await get('phoneChoices').children[0].onclick();
+  const reaction=get('phoneChat').children[2].children[0];
+  assert.ok(reaction.src.endsWith(key+'_expressions/laugh.webp'));
+  let fallback;
+  reaction.replaceWith=node=>{fallback=node;};
+  reaction.onerror();
+  assert.match(fallback.style.backgroundImage,/bateu_reactions/);
+ }
+});
