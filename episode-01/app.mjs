@@ -10,6 +10,7 @@ import {gate as bateuGate} from '../src/core/bateu.mjs';
 import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
+import {recoverEnergy, energyCountdown} from '../src/core/energy.mjs';
 import {encore} from '../src/core/encore.mjs';
 import {nextHint} from '../src/core/hints.mjs';
 import {activities} from '../src/core/activities.mjs';
@@ -300,13 +301,31 @@ function renderSelectionActions() {
  by('discard').disabled = blocked || selected?.zone !== 'board';
 }
 
+function renderEnergy(now) {
+ text('energy',state.energy);
+ text('energyTimer',blocked ? '' : energyCountdown(state,now));
+ const disabled = blocked || state.energy !== 0;
+ if (by('rest').disabled !== disabled) by('rest').disabled = disabled;
+}
+
+function syncEnergy(now = Date.now()) {
+ if (blocked || busy) return;
+ const previous = state;
+ state = recoverEnergy(state,now);
+ if (state !== previous) renderHint();
+ renderEnergy(now);
+}
+
 function render() {
  renderApartment();
  renderStage();
  board.render(state.board,selected,blocked);
  bag.render(state.inventory,selected,blocked);
  renderSelectionActions();
- for (const resource of ['energy','coins','stars','xp']) text(resource,state[resource]);
+ const now = Date.now();
+ if (!blocked) state = recoverEnergy(state,now);
+ renderEnergy(now);
+ for (const resource of ['coins','stars','xp']) text(resource,state[resource]);
  let shelfOpen = false;
  for (const [family,button] of shelf) {
   const available = r.generatorAvailable(state,family);
@@ -319,7 +338,6 @@ function render() {
  by('openPhone').disabled = blocked || !hasPhone;
  by('openPhone').title = hasPhone ? 'Abrir Bateu!' : 'Libera após conhecer Caio';
  by('openJourney').disabled = blocked || busy;
- by('rest').disabled = blocked || state.energy !== 0;
  by('reset').disabled = busy || !readReady;
  by('exportSave').disabled = busy || !readReady;
  by('importSave').disabled = busy || !readReady;
@@ -374,6 +392,7 @@ async function persist(next,{replaceCampaign=false}={}) {
  by('deliver').setAttribute('aria-disabled','true');
  by('board').setAttribute('aria-busy','true');
  try {
+  if (replaceCampaign) next = recoverEnergy(next,Date.now());
   record = await store.write(record,next);
   state = next;
   if (replaceCampaign) sceneBookmark.clear();
@@ -395,6 +414,8 @@ async function persist(next,{replaceCampaign=false}={}) {
 
 async function apply(action) {
  if (busy || blocked) return false;
+ const now = Date.now();
+ syncEnergy(now);
  const before = state;
  const result = r.transition(before,action);
  if (!result.ok) {
@@ -402,7 +423,7 @@ async function apply(action) {
   playCue('invalid');
   return false;
  }
- if (!await persist(result.state)) return false;
+ if (!await persist(recoverEnergy(result.state,now))) return false;
  const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
  const message = action.type === 'deliver' && state.encoreCount ?
   'Bis entregue! ' + state.encoreCount + '/' + encore.length + ' · +' + (state.coins-before.coins) + ' moedas' :
@@ -617,6 +638,7 @@ by('reset').onclick = async () => {
 };
 by('exportSave').onclick = () => {
  if (busy) return;
+ syncEnergy();
  const data = blocked && record ? record : encode(state);
  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  const link = document.createElement('a');
@@ -651,7 +673,11 @@ async function boot() {
   readReady = true;
   const loaded = inspect(record);
   if (loaded.status === 'new' || loaded.status === 'ok') {
-   state = loaded.state;
+   state = recoverEnergy(loaded.state,Date.now());
+   // Start the clock once for older saves, even when no move is made.
+   if (state.energySince !== loaded.state.energySince && state.energySince !== undefined) {
+    record = await store.write(record,state);
+   }
    blocked = false;
    text('saveStatus',loaded.status === 'new' ? 'Nova partida · salvamento automático ativo.' : 'Partida restaurada.');
   } else {
@@ -715,6 +741,9 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true});
 document.addEventListener('keydown',unlockAudio);
 document.addEventListener('click',unlockAudio);
 document.addEventListener('visibilitychange',syncAudioVisibility);
+document.addEventListener('visibilitychange',() => { if (!document.hidden) syncEnergy(); });
+window.addEventListener('pageshow',() => syncEnergy());
+setInterval(() => { if (!document.hidden) syncEnergy(); },1000);
 installPhone({getState:() => state, commit:apply});
 const activityView = installActivities({getState:() => state, commit:apply, renderProp:(family,level) => visual(r.catalog[family][level - 1])});
 installDrag({getState:() => state, commit:apply, onCancel:() => {
