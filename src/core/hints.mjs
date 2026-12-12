@@ -1,10 +1,13 @@
+import {lifeRequest,stories} from './life.mjs';
 // Read-only, deterministic guidance. The player must perform every action.
-export function nextHint(s,r,{includeEncore=false}={}){
+export function nextHint(s,r,{includeEncore=false,tracking=null}={}){
  const item=v=>v?.kind==='item', board=s.board.flatMap((v,i)=>item(v)?[{v,i}]:[]),
  bag=s.inventory.flatMap((v,i)=>item(v)?[{v,i}]:[]), empty=s.board.indexOf(null), freeBag=s.inventory.indexOf(null);
  const b=i=>({zone:'board',index:i}), inv=i=>({zone:'inventory',index:i}), button=id=>({zone:'control',id});
  const hint=(kind,message,targets=[],action=null)=>({kind,message,targets,action});
- const scene=r.pendingScene(s), order=includeEncore?r.currentRequest(s):r.nextOrder(s);
+ const life=lifeRequest(s,tracking);
+ const scene=!life&&r.pendingScene(s), order=life??(includeEncore?r.currentRequest(s):r.nextOrder(s));
+ if(life&&r.matches(s,life))return hint('life','Abra Vida do Davi para entregar o item de '+stories[tracking].label+'.',[button('openLife')],{type:'life',family:tracking,step:life.step});
  if(scene)return s.stars>=scene.cost?hint('scene','O babado está liberado! Toque em Ver o babado.',[button('deliver')],{type:'scene',id:scene.id}):hint('blocked','Ainda faltam estrelas para abrir esta cena.');
  if(order&&r.matches(s,order))return hint('deliver','Pedido completo! Toque em Entregar.',[button('deliver')],{type:'deliver',id:order.id});
  if(!order)return hint('complete','Você concluiu os pedidos disponíveis. Reveja as histórias ou continue descobrindo itens.',[button('openMenu')]);
@@ -42,7 +45,13 @@ export function nextHint(s,r,{includeEncore=false}={}){
   }
   return hint('blocked','O gerador necessário ainda não está disponível.');
  }
- // Full board: protect items already reserved for delivery.
+ // On a full board, keep every ready delivery intact, including queued orders.
+ for(const {slots} of r.queue?.(s)??[]){
+  for(const slot of slots??[])allocated.add(slot.v.id);
+ }
+ for(const family of Object.keys(stories)){
+  for(const slot of r.matches(s,lifeRequest(s,family))??[])allocated.add(slot.v.id);
+ }
  const spare=p=>!allocated.has(p.v.id);
  const recoveryPair=pair(board,p=>spare(p)&&p.v.level<r.catalog[p.v.family].length);
  if(recoveryPair)return merge(...recoveryPair,'Tabuleiro cheio! Combine estes itens para liberar uma célula.');

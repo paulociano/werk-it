@@ -1,9 +1,9 @@
-import {stories,progress,lifeRequest,lifeReward} from '../core/life.mjs';
+import {stories,progress,lifeRequest,lifeReward,lifeGoal} from '../core/life.mjs';
 import {availableArt,expressionPath,portraits} from './e01-story.mjs';
 import {daviPortraitCandidates} from '../core/avatar-profile.mjs';
 import {loadRuntimeImage} from './runtime-image.mjs';
 
-export function installLife({rules,getState,commit,visual,asset,profile}){
+export function installLife({rules,getState,commit,visual,asset,profile,trackLife=()=>{},getTracking=()=>null}){
  const by=id=>document.getElementById(id);
  const dialog=by('lifeDialog'),open=by('openLife'),panel=by('lifePanel');
  const families=Object.keys(stories);
@@ -36,6 +36,12 @@ export function installLife({rules,getState,commit,visual,asset,profile}){
   node(copy,'strong',speaker);
   node(copy,'p',text);
   return row;
+ }
+ function goalCopy(goal){
+  if(goal.ready)return 'Pronto para entregar';
+  if(!goal.remaining)return 'Combine as peças disponíveis';
+  const uses=goal.remaining===1?'1 toque':goal.remaining+' toques';
+  return uses+' · '+(goal.energy?goal.energy+' de energia':'grátis');
  }
  function draw(){
   const state=getState(),family=current,s=stories[family],step=progress(state,family);
@@ -70,22 +76,27 @@ export function installLife({rules,getState,commit,visual,asset,profile}){
    node(panel,'strong','História concluída · '+lifeReward+' moedas recebidas');
    return;
   }
-  const target=rules.catalog[family][step+1];
-  const available=ready(family);
+  const goal=lifeGoal(state,family);
+  const {target,ready:available}=goal;
   const task=node(panel,'div','');
   task.className='life-task';
   task.append(visual(rules.generators[family]));
-  node(task,'p',available?'Pronto para entregar · '+target.name:
-   'Toque em '+s.generator+' na última coluna e combine pares até obter '+target.name+' (nível '+target.level+').');
+  const info=node(task,'div','');
+  node(info,'strong',target.name+' · Nível '+target.level);
+  node(info,'p',goalCopy(goal));
+  if(!available&&goal.remaining)node(info,'small',s.generator+' · Última coluna');
+  const meter=node(info,'progress','');
+  meter.max=goal.total;
+  meter.value=goal.total-goal.remaining;
+  meter.setAttribute('aria-label','Peças reunidas para '+target.name);
   if(step===2)node(panel,'p','Ao concluir, você ganha '+lifeReward+' moedas. O gerador e os itens restantes desta história saem do tabuleiro e da bolsa.');
-  const button=node(panel,'button',available?(step===2?'Concluir história':'Entregar e ler capítulo'):'Localizar gerador');
+  const button=node(panel,'button',available?(step===2?'Concluir história':'Entregar e ler capítulo'):'Acompanhar no tabuleiro');
   button.className='primary';
   button.onclick=async()=>{
    if(saving)return;
    if(!available){
-    update(false);
     dialog.close();
-    const cell=by('board').children[s.cell];
+    const cell=trackLife(family)??by('board').children[s.cell];
     cell.focus();
     cell.scrollIntoView({block:'center'});
     return;
@@ -102,7 +113,7 @@ export function installLife({rules,getState,commit,visual,asset,profile}){
   };
  }
  open.onclick=()=>{
-  current=families.find(ready)??(lifeRequest(getState(),current)?current:families.find(f=>lifeRequest(getState(),f))??'pet');
+  current=getTracking()??families.find(ready)??(lifeRequest(getState(),current)?current:families.find(f=>lifeRequest(getState(),f))??'pet');
   draw();
   dialog.showModal();
  };
@@ -110,11 +121,23 @@ export function installLife({rules,getState,commit,visual,asset,profile}){
  by('closeLife').onclick=()=>{if(!saving)dialog.close();};
  function update(blocked){
   open.disabled=blocked;
+  const tracked=getTracking();
+  const goal=lifeGoal(getState(),tracked);
+  const stop=by('untrackLife');
+  stop.hidden=!goal;
+  stop.disabled=blocked;
   const count=families.filter(ready).length;
   const request=lifeRequest(getState(),current);
   const status=request?stories[current].label+' · '+stories[current].items[request.step+1]:families.filter(done).length+'/4 histórias';
   open.textContent='Vida do Davi · '+(count?count+(count===1?' entrega pronta':' entregas prontas'):status);
-  open.classList.toggle('life-ready',count>0);
+  if(goal){
+   open.replaceChildren(visual(goal.target));
+   const copy=node(open,'span','');
+   node(copy,'strong',stories[tracked].label+' · '+goal.target.name);
+   node(copy,'small',goalCopy(goal));
+   open.setAttribute('aria-label','Vida do Davi · '+copy.children[0].textContent+' · '+goalCopy(goal));
+  }else open.setAttribute('aria-label',open.textContent);
+  open.classList.toggle('life-ready',goal?goal.ready:count>0);
   by('homePet').hidden=!done('pet');
  }
  return update;

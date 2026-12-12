@@ -898,3 +898,15 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 .life-chapter h4{margin:10px 0;font-size:14px}
 .life-chapter .life-line:last-child{background:#f4d9e8;flex-direction:row-reverse}
 .life-chapter:focus-visible{outline:2px solid #176c74;outline-offset:2px}
+
+.life-bar{display:flex;align-items:stretch;gap:5px;margin-bottom:6px}
+.life-bar #openLife{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;margin:0;min-width:0}
+#openLife img{width:38px;height:38px;object-fit:contain;flex:none}
+#openLife span{min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25}
+#openLife small{display:block;font-size:12px;font-weight:600;color:#ffe6af;margin-top:2px}
+#openLife.life-ready small{color:white}
+#untrackLife{width:88px;flex:none;border-radius:12px;border:2px solid #502549;background:#fff2e4;color:#502549;font-size:13px;font-weight:800;padding:4px;min-height:44px}
+#untrackLife[hidden]{display:none}
+#openLife.hint-target{outline-color:#fbd472!important}
+.life-task progress{display:block;width:100%;height:9px;accent-color:#126166;margin-top:6px}
+.life-task>div{flex:1;min-width:0}

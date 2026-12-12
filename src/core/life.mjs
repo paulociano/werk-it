@@ -57,6 +57,23 @@ export function lifeRequest(state,family){
  if(step>=s.chapters.length||(s.after&&!state.unlockedScenes.includes(s.after)))return null;
  return {step,requirements:[{family,level:step+2}]};
 }
+// Two equal pieces make one of the next tier. Higher tiers cannot be split.
+export function lifeGoal(state,family){
+ const order=lifeRequest(state,family);
+ if(!order)return null;
+ const {level}=order.requirements[0];
+ const total=2**(level-1);
+ let units=0,ready=false;
+ for(const item of [...state.board,...state.inventory]){
+  if(item?.kind!=='item'||item.family!==family||item.level>level)continue;
+  if(item.level===level)ready=true;
+  units+=2**(item.level-1);
+ }
+ const remaining=Math.max(0,total-units);
+ return {order,target:lifeCatalog[family][level-1],ready,total,remaining,
+  energy:Math.max(0,remaining-state.free)};
+}
+
 export const lifeReward=25;
 export function advanceLife(state,action,matches){
  const {family,step}=action;
