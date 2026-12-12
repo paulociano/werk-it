@@ -290,9 +290,7 @@ function renderStory() {
  }
 }
 
-function renderSelection() {
- board.render(state.board,selected,blocked);
- bag.render(state.inventory,selected,blocked);
+function renderSelectionActions() {
  by('store').disabled = blocked || selected?.zone !== 'board' || !state.inventory.includes(null);
  by('discard').disabled = blocked || selected?.zone !== 'board';
 }
@@ -300,7 +298,9 @@ function renderSelection() {
 function render() {
  renderApartment();
  renderStage();
- renderSelection();
+ board.render(state.board,selected,blocked);
+ bag.render(state.inventory,selected,blocked);
+ renderSelectionActions();
  for (const resource of ['energy','coins','stars','xp']) text(resource,state[resource]);
  let shelfOpen = false;
  for (const [family,button] of shelf) {
@@ -332,7 +332,9 @@ function render() {
 
 function select(next) {
  selected = next;
- renderSelection();
+ board.select(next);
+ bag.select(next);
+ renderSelectionActions();
 }
 
 function chooseBoard(index) {
