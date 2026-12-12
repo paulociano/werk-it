@@ -24,6 +24,15 @@ export function pulse(el,cls) {
  }
  el.classList.add(cls);
 }
-function burst(el,label){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const layer=document.getElementById('fxLayer'),b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;for(let i=0;i<8;i++){const p=document.createElement('span'),a=i*Math.PI/4;p.className='fx-particle';p.style.left=x+'px';p.style.top=y+'px';const distance=i%2===0?52:36;p.style.setProperty('--sparkle-size',(i%2===0?20:14)+'px');p.style.setProperty('--dx',Math.cos(a)*distance+'px');p.style.setProperty('--dy',Math.sin(a)*distance+'px');layer.append(p);setTimeout(()=>p.remove(),550);}if(label){const p=document.createElement('span');p.className='fx-label';p.textContent=label;p.style.left=x+'px';p.style.top=y+'px';layer.append(p);setTimeout(()=>p.remove(),700);}}
-export function playEffect(e){if(!e)return;playCue(e.kind);const board=document.getElementById('board');if(e.kind==='spawn'||e.kind==='merge'){const cell=board.children[e.i];pulse(cell,'fx-'+e.kind);if(e.kind==='merge')burst(cell,'NÍVEL '+e.level+'!');}else if(e.kind==='reward'){pulse(document.querySelector('.hud'),'fx-reward');burst(document.getElementById('deliver'),'+'+e.coins+' moedas');}else if(e.kind==='scene'&&e.reform){pulse(document.querySelector('.stage'),'fx-reform');}else if(e.kind==='rest'){pulse(document.querySelector('.hud'),'fx-reward');}}
+function burst(el,label,sheet){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const layer=document.getElementById('fxLayer'),b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;const sprite=document.createElement('span');
+ sprite.className='sheet-fx';
+ sprite.style.left=x+'px';
+ sprite.style.top=y+'px';
+ sprite.style.backgroundImage='url("../public/assets/sheets/'+sheet+'.webp")';
+ if(sheet==='fx_spawn') sprite.classList.add('spawn-fx');
+ layer.append(sprite);
+ sprite.onanimationend=()=>sprite.remove();
+ setTimeout(()=>sprite.remove(),750);
+ if(label){const p=document.createElement('span');p.className='fx-label';p.textContent=label;p.style.left=x+'px';p.style.top=y+'px';layer.append(p);setTimeout(()=>p.remove(),700);}}
+export function playEffect(e){if(!e)return;playCue(e.kind);const board=document.getElementById('board');if(e.kind==='spawn'||e.kind==='merge'){const cell=board.children[e.i];pulse(cell,'fx-'+e.kind);if(e.kind==='merge')burst(cell,'NÍVEL '+e.level+'!',e.level===6?'fx_merge_max':'fx_merge_pop');else burst(cell,'','fx_spawn');}else if(e.kind==='reward'){pulse(document.querySelector('.hud'),'fx-reward');burst(document.getElementById('deliver'),'+'+e.coins+' moedas','fx_reward_coins');}else if(e.kind==='scene'&&e.reform){pulse(document.querySelector('.stage'),'fx-reform');}else if(e.kind==='rest'){pulse(document.querySelector('.hud'),'fx-reward');}}
 export function animateLine(){pulse(document.querySelector('.speech'),'fx-line');}

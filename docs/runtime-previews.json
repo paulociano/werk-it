@@ -1,0 +1,645 @@
+{
+  "approval": "technical preview only",
+  "files": [
+    {
+      "source": "B013-01",
+      "path": "public/assets/environments/season01_journey_map.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 217852,
+      "sha256": "4e0bafc1eedfabddfb9551e266dc0ecbaf7f6dab0d56648953b154383d50a3cd"
+    },
+    {
+      "source": "B013-02",
+      "path": "public/assets/environments/activity_date_table.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 107728,
+      "sha256": "23769ac09ee253a89c266d244baddbfe9e3abf84b4451a8de5b4c2053ff18596"
+    },
+    {
+      "source": "B013-03",
+      "path": "public/assets/environments/activity_bar_counter.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 112110,
+      "sha256": "d66a5858f8cdbb61331f838e8d5aa1184fa3fec6749b2a9edc121c0775e3af81"
+    },
+    {
+      "source": "B013-04",
+      "path": "public/assets/environments/activity_show_console.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 138596,
+      "sha256": "4d2cdb278e7426a931184a9e9e4b3a6f7682c2e144210f09097c4dcd96502ba4"
+    },
+    {
+      "source": "B013-05",
+      "path": "public/assets/environments/club_stage_c2_wide.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 147840,
+      "sha256": "463394e3b29d96f0ddf61f42ce9c255e743c3b629bca36d03591dd1fce4cfc01"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/smile.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19264,
+      "sha256": "1798c11f7bd2e7f4d98e7776f635ddf06651d467152670015d9172f2b378039d"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/skeptic.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19238,
+      "sha256": "5eaa1e0e6105b771f7b2cd515319e538b1c0802a9c774b162aa02650b4562275"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/surprise.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19592,
+      "sha256": "5d20fa0d96678696aa1f97a7e215a4682497cd11f396f9c50ba1a1b720c7c1e9"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/concern.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19640,
+      "sha256": "3a04a39d7b24270e47574a8484412796fe66281925b458223f62194bbc421b4e"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/determination.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19506,
+      "sha256": "42d596c3454e58d71a4a219245274ea9b2be30b724ddfd32aaafea580b014af5"
+    },
+    {
+      "source": "B013-06",
+      "path": "public/assets/characters/bia_expressions/laugh.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 19596,
+      "sha256": "0ae0bcff49a1e8f6becf53842f01ae86401ab8259a694e8e7039cb2594b04c6b"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/smile.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13334,
+      "sha256": "8b9b1bbcf9a351d3c75c1020e673254bcb5a48c7e4d52069bca679f890a567b7"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/awkward.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13812,
+      "sha256": "d27803b261a85625522acbf61859573ad688ee1d6a9d274f84bcffb8cb1f8d57"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/surprise.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13582,
+      "sha256": "6a5d3b75219f859ecfb52eb32af08596f857cdfd41b2d23649fdbc48b6490a21"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/defensive.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13164,
+      "sha256": "7f3b88fc65f50f37b1499afcdde03c20b053641cddfb0ae4f5e53c4a03c5bba3"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/concern.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13176,
+      "sha256": "e4d91cbd9d10163dbf6456f4bce1148a4188a52121ec470e073dba868acb0bca"
+    },
+    {
+      "source": "B013-07",
+      "path": "public/assets/characters/bruno_expressions/relief.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13550,
+      "sha256": "fc8373032dbb1074c36d20cfce29bb72c3788737f429b8e9367cb8c49f0b4550"
+    },
+    {
+      "source": "B014-01",
+      "path": "public/assets/sheets/fx_merge_pop.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 23418,
+      "sha256": "04b10c95a8b4e8ad66c935b51f8ff45a018d9ad20682dab5b10ac91c22609fa0"
+    },
+    {
+      "source": "B014-02",
+      "path": "public/assets/sheets/fx_merge_max.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 35154,
+      "sha256": "940b8f38f4571225a31c2e06ea9f953aeae8e02277d689279860464a0c181bdc"
+    },
+    {
+      "source": "B014-03",
+      "path": "public/assets/sheets/fx_reward_coins.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 26698,
+      "sha256": "306fc66e38492863f55e2d88d7a6a4dc3de66680dd6e2903dbc8a97b8a3cacbd"
+    },
+    {
+      "source": "B014-04",
+      "path": "public/assets/sheets/fx_spawn.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 14138,
+      "sha256": "4e10bc3f94e6456734b654c6b26d3d6373716ec0834774b15e8642e3afdbd2bb"
+    },
+    {
+      "source": "B015-01",
+      "path": "public/assets/characters/davi_gym_portrait.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 25314,
+      "sha256": "9773536a33c678c67762010eda97e4586e0345b5fe1f06db069df7122b6a7a67"
+    },
+    {
+      "source": "B015-02",
+      "path": "public/assets/characters/davi_brunch_portrait.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 38016,
+      "sha256": "13c0c27bad3d814a62140eb6f7590a457fbff7e684124e1363e3c377e34dffc7"
+    },
+    {
+      "source": "B015-03",
+      "path": "public/assets/characters/davi_gala_portrait.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 33170,
+      "sha256": "4aff28d42cc1fb52be25b4d8a8866f089be40c6c75e9613a77b5510b97bbc485"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/laugh.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11790,
+      "sha256": "ffb1e6ff684b034d535916924bb21d35246e43e881e537230891f32815e8daad"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/surprise.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11930,
+      "sha256": "ce96f28938d7a386063ccd216aa5f8ffc64e1da2c0c402482c387d3845260dd3"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/shade.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11802,
+      "sha256": "dda3c1e800144fcac00fa90912e0bdc5f4f29ce3ff863c053dfdb165ddeb79e4"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/embarrassment.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11532,
+      "sha256": "1cf4dce3e92950d3f26e22028713599f06795d69d116f685c67bb24f7707f848"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/determination.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11450,
+      "sha256": "433ea53a3230a7e92ff39b69324af5310f450a9fb73d3eddafbfa87f3cc955d7"
+    },
+    {
+      "source": "B015-04",
+      "path": "public/assets/characters/davi_gym_expressions/sadness.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 11588,
+      "sha256": "8e3406a98da7c9fbd1b2c231355d5e85e933d9304cd62b73f5aee8c4f80ead9c"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/laugh.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14252,
+      "sha256": "125f6ec4a9c27321e0c517cb8a258fb10bb97a38fd98ddb2f1b564c563cf2fee"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/surprise.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14164,
+      "sha256": "7c216df9cf9a873da81142f4cfdfdbe9ecb7f8ae726812ab29a9d992a63cae8f"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/shade.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14090,
+      "sha256": "1b9ef20ccd3c2c02fdbd8d17119f5e46979ecfdc89661118bb986600a8c8f9a8"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/embarrassment.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14286,
+      "sha256": "e3b89a40bf4c2c38380386c3209a0d91e86774ac159fdb635bb3e30200bdb5d6"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/determination.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14270,
+      "sha256": "e3d38b17cc8d642e4ba40c77fa2b945567e357cdfc1fee3433b3c2430b8952be"
+    },
+    {
+      "source": "B015-05",
+      "path": "public/assets/characters/davi_brunch_expressions/sadness.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 14128,
+      "sha256": "24b549e34b6a5c91277fcc1e7e632e556052aa227f6e4c27600678bd3ad2c853"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/laugh.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 13026,
+      "sha256": "62f642d312fef271281b248b3c0c9dfdefb0210faf247b4665ccb9b36c3be4dc"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/surprise.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 12942,
+      "sha256": "a8a7279726f37f0c00fd95efac8681d586fafb5620c856f75faa4aa1abbdaf24"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/shade.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 12768,
+      "sha256": "bc45226a1cf4d3431cc48f5671ea9effbaa2c463af03a68748ab7cb6bdc36522"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/embarrassment.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 12588,
+      "sha256": "a075fa0db2cf6be01af92a9ec60c55c4cc3bd068427ab576d913addbb7371253"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/determination.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 12584,
+      "sha256": "abec50864530ce824b4a43cea5b72ea47703b67926d1936f2b7f17e3ea8edffd"
+    },
+    {
+      "source": "B015-06",
+      "path": "public/assets/characters/davi_gala_expressions/sadness.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bytes": 12682,
+      "sha256": "74bfcd4978848f00e24047dddb5db3c765ca332fea71617a08866bb94a5115f8"
+    },
+    {
+      "source": "B016-01",
+      "path": "public/assets/characters/bateu_caio_profile.webp",
+      "size": [
+        288,
+        288
+      ],
+      "bytes": 20844,
+      "sha256": "576a4d27471b4b0f8b0ca3f252972c258adf54caaad4044a022af16d7846e44f"
+    },
+    {
+      "source": "B016-02",
+      "path": "public/assets/characters/bateu_nando_profile.webp",
+      "size": [
+        288,
+        288
+      ],
+      "bytes": 16114,
+      "sha256": "815eb273899505cb0dcb489e002f1b8699e7b0d62cf5923691de028aba340138"
+    },
+    {
+      "source": "B016-03",
+      "path": "public/assets/characters/bateu_igor_profile.webp",
+      "size": [
+        288,
+        288
+      ],
+      "bytes": 16892,
+      "sha256": "2fb4ecfc93a4330ff7e35db14daa3c31e001d3e06e339484e6949c6b951ddd22"
+    },
+    {
+      "source": "B016-04",
+      "path": "public/assets/characters/bateu_match.webp",
+      "size": [
+        288,
+        288
+      ],
+      "bytes": 15688,
+      "sha256": "36615ec9f400fc6fb3c4e077dc1f268c93830f2fedbcbe4e8a3f38e9aa892bbc"
+    },
+    {
+      "source": "B016-05",
+      "path": "public/assets/sheets/bateu_reactions.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 43800,
+      "sha256": "40da6624375b6fe2df6b7fd88f1e98eac48fe36db9c3990235fdbc4c55e91e97"
+    },
+    {
+      "source": "B016-06",
+      "path": "public/assets/characters/bateu_empty.webp",
+      "size": [
+        288,
+        288
+      ],
+      "bytes": 18936,
+      "sha256": "757b389f7fe47957a80db909d6011750917d71eefa84448087b8c7d2ae999ece"
+    },
+    {
+      "source": "B017-01",
+      "path": "public/assets/sheets/achievement_season01_a.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 44776,
+      "sha256": "678d9a705b9cf9e005b7d936f5a4c9df492f8f41b37b154ab52138b0f2b91df2"
+    },
+    {
+      "source": "B017-02",
+      "path": "public/assets/sheets/achievement_season01_b.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 46364,
+      "sha256": "5fa14adb1f648e0ab516612f9e0d7913a5e1df66774d91fa8c0ffdab92b6e282"
+    },
+    {
+      "source": "B018-01",
+      "path": "public/assets/environments/club_dressing_c1_wide.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 149042,
+      "sha256": "aac8a6aff8d71eca317102ab44367b59bedd3d2f9f7bb87949bac817a75fca82"
+    },
+    {
+      "source": "B018-02",
+      "path": "public/assets/environments/club_entry_c2_wide.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 174746,
+      "sha256": "8a4652b1fca61693df2dc02527eacbca869e2037b106e8390ca027e5d34551af"
+    },
+    {
+      "source": "B018-03",
+      "path": "public/assets/environments/apartment_a3_wide.webp",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 107782,
+      "sha256": "809849992bab43b16d9cd5390ead4cb4ff01a4c723068ed913793fac1ca731f4"
+    },
+    {
+      "source": "B018-04",
+      "path": "public/assets/sheets/postseason_orders.webp",
+      "size": [
+        576,
+        384
+      ],
+      "bytes": 47184,
+      "sha256": "0a876f8520ab38a908aeb38d9370d167ad26ef869f781313ae1d90eec9d9e312"
+    },
+    {
+      "source": "B019-01",
+      "path": "public/assets/cast/venus_drag.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 39348,
+      "sha256": "86b4be06bb08c071a25efdbff0b6e99074a264da4488d5dccfb63a2d876fb97b"
+    },
+    {
+      "source": "B019-02",
+      "path": "public/assets/cast/nando.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 33448,
+      "sha256": "3c4956e03288e40556d5203f636ff6561bc3faca12a3be145d453700404443b7"
+    },
+    {
+      "source": "B019-03",
+      "path": "public/assets/cast/lucia.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 40252,
+      "sha256": "b46e9f756c07c027d82e53ba424c6e1beec67efc8b01f1db699bf1fc064d92af"
+    },
+    {
+      "source": "B019-04",
+      "path": "public/assets/cast/jade.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 27150,
+      "sha256": "e930f44fdd94b625d4e72babd0bc57c36e4c907c5956bf11c3ee7c70299dad96"
+    },
+    {
+      "source": "B019-05",
+      "path": "public/assets/cast/miguel.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 25912,
+      "sha256": "3e2baad0fa833a5e4c336ca70d1aa7f62be4e2662ddb1013357510266a9b2957"
+    },
+    {
+      "source": "B019-06",
+      "path": "public/assets/cast/toni.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 24466,
+      "sha256": "57bc4de6bb6e8ca1e19c79de2528764a5a76cf127e284e0199dbdea08fc391fb"
+    },
+    {
+      "source": "B019-07",
+      "path": "public/assets/cast/igor.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 25802,
+      "sha256": "a050e8c8d7df0b0696150bc2a8b99002e50984679bcd5895ad9da1a173448156"
+    },
+    {
+      "source": "B019-08",
+      "path": "public/assets/cast/caio.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 26804,
+      "sha256": "d8a318828c7717e323dc0f879636d10c2e8e2957bdc7420f7627ec2c6f8dce8d"
+    },
+    {
+      "source": "B019-09",
+      "path": "public/assets/cast/cesar.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 23476,
+      "sha256": "0f397b230d1254cfe5ad08d21c9561bd4cdd6b8c5fd5f023d469bcb86b7b2d4d"
+    },
+    {
+      "source": "B019-10",
+      "path": "public/assets/cast/alex.webp",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 25064,
+      "sha256": "05b7ec8ccbe1a8c702c9ad14df5a72eb3d8e7940131991cee3d96aff6e73c9e7"
+    }
+  ]
+}

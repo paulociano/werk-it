@@ -25,6 +25,10 @@ const places = {
   name:'Palco do Último Salto', source:'environments/club_stage_c0_wide.webp', lighting:'rehearsal',
   description:'Uma luz de ensaio ilumina o centro do palco.'
  },
+ 'organized':{
+  name:'Camarim do Último Salto',source:'environments/club_dressing_c1_wide.webp',
+  description:'O camarim organizado com os figurinos prontos para a abertura.'
+ },
  'club-dressing':{
   name:'Camarim do Último Salto', source:'environments/club_dressing_c0_wide.webp',
   description:'Espelhos com lâmpadas, bancada de maquiagem e arara de figurinos.'
@@ -57,7 +61,7 @@ const establishingPlaces = {
  's01e07.print':'club-entry', 's01e07.final':'bar',
  's01e08.ensaio':'club-dark', 's01e08.final':'club-dressing',
  's01e09.mutirao':'club-stage', 's01e09.final':'bar',
- 's01e10.abertura':'club-dressing', 's01e10.final':'club-stage'
+ 's01e10.abertura':'organized', 's01e10.final':'club-stage'
 };
 
 // A cut is inserted after the specified line. Following lines inherit its setting.

@@ -1,3 +1,4 @@
+import {tile} from './collections.mjs';
 import {activities, dateReplies, roundsById, searchGoals, searchProps} from '../core/activities.mjs';
 import {playCue} from './game-audio.mjs';
 import {activityArt,previewImage} from './batch013-art.mjs';
@@ -45,6 +46,12 @@ export function installActivities({getState, commit, renderProp}) {
    const description = document.createElement('p');
    const episode = Number(activity.gate.slice(4, 6));
    const result = state.activities?.[activity.id];
+   if (result) {
+    const icon=document.createElement("span");
+    icon.setAttribute("aria-hidden","true");
+    tile(icon,"achievement_season01_b",4);
+    button.prepend(icon);
+   }
    description.textContent = unlocked ? (result?'Concluído · ':'') + activity.description : 'Libera no episódio ' + episode + '.';
    row.append(button, description);
    return row;

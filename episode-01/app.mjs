@@ -1,5 +1,6 @@
 import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
+import {tile,trophy,renderAlbum,renderCollections} from '../src/ui/collections.mjs';
 import {milestones, newMilestone, latestMilestone} from '../src/ui/achievements.mjs';
 import {effectFor, playEffect, animateLine} from '../src/ui/game-fx.mjs';
 import {installDrag} from '../src/ui/drag.mjs';
@@ -228,6 +229,9 @@ function renderOrder() {
  const order = r.currentRequest(state);
  text('ticketLabel',order?.festival ? 'FESTIVAL · '+(state.festival.count+1)+' / '+festival.length : order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
  by('reviewFinal').hidden = !order?.optional;
+ const bis=by('bisArt');
+ bis.hidden=!order?.optional;
+ if (order?.optional) tile(bis,'postseason_orders',state.encoreCount??0);
  const list = by('orderVisual');
  const deliver = by('deliver');
  const achievement = !scene && !order && latestMilestone(state);
@@ -568,6 +572,7 @@ function showAchievement(id,{celebrate=false,reopeningPlayed=false,origin=docume
  const data = Object.hasOwn(milestones,id) ? milestones[id] : null;
  if (!data || !state.unlockedScenes.includes(id) || document.querySelector('dialog[open]')) return false;
  achievementOrigin = origin;
+ trophy(by('trophy'),data.chapter);
  text('achievementTitle',data.title);
  text('achievementDetail',data.detail);
  text('achievementProgress',data.chapter === 10 ? 'TEMPORADA 01 CONCLUÍDA' :
@@ -748,7 +753,15 @@ async function boot() {
 }
 
 for (const [button,dialog] of Object.entries({openMenu:'menuDialog',openHome:'homeDialog',openHome2:'homeDialog'})) {
- by(button).onclick = () => {if (!busy) by(dialog).showModal();};
+ by(button).onclick = () => {
+  if (busy) return;
+  if(dialog==='homeDialog'){
+   const album=by('homeAlbum');
+   album.hidden=!state.unlockedScenes.includes('s01e10.final');
+   if(!album.hidden && !album.childElementCount) renderAlbum(album);
+  }
+  by(dialog).showModal();
+ };
 }
 for (const [button,dialog,prepare] of [['openStory','storyDialog',renderStory],['openCollection','collectionDialog',renderCollection]]) {
  by(button).onclick = () => {
@@ -763,6 +776,7 @@ for (const [button,dialog,prepare] of [['openStory','storyDialog',renderStory],[
 by('openJourney').onclick = () => {
  if (busy || blocked) return;
  renderJourney(by('journeyContent'),state,{episodes,orders:r.orders,scenes:r.scenes,activities,bateuGate});
+ renderCollections(by('journeyContent'),state);
  by('journeyDialog').showModal();
 };
 by('journeyDialog').addEventListener('close',()=>by('openJourney').focus({preventScroll:true}));
