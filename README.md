@@ -125,3 +125,6 @@ O atalho **Jornada** mostra a rota dos dez episódios, pedidos entregues, reform
 
 ## 0.17 — Prévia visual do BATCH 013
 Jornada ilustrada com dez marcadores interativos, três cenários de atividades carregados sob demanda. Quatro PNGs de runtime, cinco masters totalmente decodificados; palco C2 retido em QA e dois atlases ainda bloqueados. Nenhuma mudança de save ou regras. [Contrato e QA](docs/E017_BATCH_013.md). Aprovação humana, WebP, execução integral de testes e navegador pendentes.
+
+## 0.19 — Bis do Último Salto
+Após a cena “A noite é nossa”, quatro pedidos opcionais usam as oito famílias de itens. Cada entrega vale 15 moedas, uma única vez. A Jornada continua completa e a conquista final permanece acessível. O save v7 aceita o campo opcional `encoreCount` após a primeira entrega. Versões anteriores do jogo não reconhecem o saldo com bônus. Valores experimentais para playtest.
