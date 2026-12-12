@@ -1,0 +1,44 @@
+/* Three 320 × 360 portraits share the same pedestal and eye line. */
+.wig-loader{
+ position:relative;
+ width:clamp(106px,20dvh,164px);
+ aspect-ratio:1;
+ border-radius:50%;
+ background:radial-gradient(circle,#79305d 5%,#2b1033f5 68%);
+ box-shadow:0 6px 18px #18091d99,inset 0 0 0 1px #eac073;
+}
+.wig-loader::before{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ border:3px solid transparent;
+ border-block-color:#fff0ad;
+ border-radius:50%;
+}
+.wig-loader span{
+ position:absolute;
+ inset:3% 8% 2.5%;
+ overflow:hidden;
+}
+.wig-loader img{
+ display:block;
+ width:300%;
+ max-width:none;
+ height:100%;
+ margin:0;
+}
+@media(prefers-reduced-motion:no-preference){
+ .wig-loader::before{animation:wig-turn 2.4s linear infinite}
+ .wig-loader:not(.waiting) img{animation:wig-frames 2.4s steps(1,end) infinite}
+ .wig-loader:not(.waiting) span{animation:wig-glow .8s ease-out infinite}
+}
+@keyframes wig-frames{
+ 0%{transform:translateX(0)}
+ 33.333333%{transform:translateX(-33.333333%)}
+ 66.666667%{transform:translateX(-66.666667%)}
+}
+@keyframes wig-turn{to{transform:rotate(360deg)}}
+@keyframes wig-glow{
+ 0%{filter:brightness(1.22) drop-shadow(0 0 5px #ffd499)}
+ 32%,100%{filter:brightness(1) drop-shadow(0 0 0 transparent)}
+}

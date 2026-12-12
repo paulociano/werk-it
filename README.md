@@ -223,3 +223,7 @@ O manequim alterna três perucas enquanto os arquivos iniciais são pré-carrega
 A mesa mantém as 96 casas e ganha mais largura. Em telas acima de 700 px, os pedidos e a bolsa ficam na lateral. Em telas menores, o pedido aparece acima e a bolsa ocupa uma fileira abaixo da mesa.
 
 Toque na ilustração de um pedido para localizar a peça disponível na mesa ou na bolsa. Se a peça ainda faltar, o jogo destaca o gerador. Essa consulta não gasta energia nem altera a seleção.
+
+## 0.37 — Perucas em 3D
+
+A abertura e o carregamento da partida usam a mesma faixa de três sprites transparentes em WebP. O original está em `art-source/masters/ui/wig-loader-v01.png`. Cada quadro de 320 × 360 fica em cena por 800 ms. A abertura inicia o ciclo quando a imagem está pronta, preservando o limite de seis segundos e o modo de movimento reduzido.
