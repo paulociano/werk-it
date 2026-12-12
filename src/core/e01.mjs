@@ -10,17 +10,18 @@ export function campaign(coffee,extension=null){
  const scenes=[{id:"s01e01.s03",after:"o01",cost:1,title:"Uma visita inesperada",lines:["Dália: Davi, por que tem uma caixa escrito FRÁGIL em cima de outra escrito TRAUMAS?","Davi: A de baixo é do meu ex. A de cima é minha.","Dália: Perfeito. Vim buscar três cabides. E te trazer um problema que não cabe no elevador."]},{id:"s01e01.reforma",after:"o03",cost:2,title:"Uma faxina e meia dignidade",lines:["Davi: Menina, tinha piso embaixo disso tudo!","Dália: E aquela mancha no sofá?","Davi: Saiu com água e sabão. O nome dele eu apaguei com bloqueio."]},{id:"s01e01.s05",after:"o05",cost:3,title:"O convite",lines:["Dália: Hoje tem Último Salto. Preciso de você no camarim às oito.","Davi: Oito da noite ou oito crises de ansiedade?","Dália: Às oito, cacete. Bota um perfume. Se não der certo, pelo menos a gente sofre cheirosa."]}];
  if(extension){Object.assign(catalog,extension.catalog);Object.assign(generators,extension.generators);orders.push(...extension.orders);scenes.push(...extension.scenes);}
  const item=x=>x?.kind==="item", valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n, def=x=>catalog[x.family][x.level-1];
- function initial(){const board=Array(63).fill(null);for(const [family,g] of Object.entries(generators))if(g.cell!==undefined)board[g.cell]={kind:"generator",family};board[5]={kind:"locked"};board[6]={kind:"locked"};return {revision:0,board,inventory:Array(8).fill(null),nextId:1,energy:100,free:2,coins:0,xp:0,stars:0,discovered:[],completed:[],unlockedScenes:[]};}
+ const columns=extension?.columns??7,boardSize=extension?.boardSize??63;
+ function initial(){const board=Array(boardSize).fill(null);for(const [family,g] of Object.entries(generators))if(g.cell!==undefined&&!g.after)board[g.cell]={kind:"generator",family};board[5]={kind:"locked"};board[6]={kind:"locked"};const state={revision:0,board,inventory:Array(8).fill(null),nextId:1,energy:100,free:2,coins:0,xp:0,stars:0,discovered:[],completed:[],unlockedScenes:[]};return extension?extension.activate(state):state;}
  function generatorAvailable(s,family){
   if(!Object.hasOwn(generators,family))return false;
   const g=generators[family];
-  return g.after?s.unlockedScenes.includes(g.after):s.board[g.cell]?.kind==="generator";
+  return s.board[g.cell]?.kind==="generator" && s.board[g.cell].family===family;
  }
  // Keep the original row-major tie-break without sorting on each tap.
  const spawnOrder=Object.fromEntries(Object.entries(generators).map(([family,g])=>{
-  const anchor=g.cell??g.anchor;
-  const distance=i=>Math.abs(Math.floor(i/7)-Math.floor(anchor/7))+Math.abs(i%7-anchor%7);
-  const cells=Array.from({length:63},(_,i)=>i).sort((a,b)=>distance(a)-distance(b)||a-b);
+  const anchor=g.cell;
+  const distance=i=>Math.abs(Math.floor(i/columns)-Math.floor(anchor/columns))+Math.abs(i%columns-anchor%columns);
+  const cells=Array.from({length:boardSize},(_,i)=>i).sort((a,b)=>distance(a)-distance(b)||a-b);
   return [family,cells];
  }));
  const pendingScene=s=>scenes.find(c=>s.completed.includes(c.after)&&!s.unlockedScenes.includes(c.id));
@@ -32,10 +33,10 @@ export function campaign(coffee,extension=null){
  function make(family,level){const id=catalog[family][level-1].id;if(!n.discovered.includes(id)){n.discovered.push(id);if(level>1)n.xp++;}return {kind:"item",family,level,id:n.nextId++};}
  switch(a.type){
  case "spawn":{if(!generatorAvailable(s,a.family))return fail("Gerador indisponível.");const i=spawnOrder[a.family].find(i=>s.board[i]===null);if(i===undefined)return fail("Tá lotado, mona.");if(!s.free&&!s.energy)return fail("Sem energia. Descanse.");if(n.free)n.free--;else n.energy--;n.board[i]=make(a.family,1);message="Saiu mais um! A caixa tem mais conteúdo que meu ex.";break;}
- case "move":{if(!valid(a.from,63)||!valid(a.to,63)||a.from===a.to||!item(s.board[a.from]))return fail("Selecione um item e outro espaço.");const x=s.board[a.from],y=s.board[a.to];if(y===null){n.board[a.to]=x;n.board[a.from]=null;message="Mudou de lugar. De vida, ainda não.";}else if(item(y)&&x.id!==y.id&&x.family===y.family&&x.level===y.level&&x.level<6){n.board[a.from]=null;n.board[a.to]=make(x.family,x.level+1);message=def(n.board[a.to]).name+": "+def(n.board[a.to]).description;}else return fail("Esses dois não têm química. Combine itens iguais da mesma família.");break;}
- case "store":{const i=a.slot===undefined?s.inventory.indexOf(null):a.slot;if(!valid(i,8)||s.inventory[i]!==null||!valid(a.from,63)||!item(s.board[a.from]))return fail("Não foi possível guardar.");n.inventory[i]=s.board[a.from];n.board[a.from]=null;message="Na bolsa. Ninguém viu nada.";break;}
- case "retrieve":{if(!valid(a.slot,8)||!item(s.inventory[a.slot])||!valid(a.to,63)||s.board[a.to]!==null)return fail("Escolha uma célula vazia.");n.board[a.to]=s.inventory[a.slot];n.inventory[a.slot]=null;message="De volta à cena do crime.";break;}
- case "discard":{if(a.confirmed!==true||!valid(a.from,63)||!item(s.board[a.from]))return fail("Descarte não confirmado.");n.board[a.from]=null;message="Foi de base.";break;}
+ case "move":{if(!valid(a.from,boardSize)||!valid(a.to,boardSize)||a.from===a.to||!item(s.board[a.from]))return fail("Selecione um item e outro espaço.");const x=s.board[a.from],y=s.board[a.to];if(y===null){n.board[a.to]=x;n.board[a.from]=null;message="Mudou de lugar. De vida, ainda não.";}else if(item(y)&&x.id!==y.id&&x.family===y.family&&x.level===y.level&&x.level<catalog[x.family].length){n.board[a.from]=null;n.board[a.to]=make(x.family,x.level+1);message=def(n.board[a.to]).name+": "+def(n.board[a.to]).description;}else return fail("Esses dois não têm química. Combine itens iguais da mesma família.");break;}
+ case "store":{const i=a.slot===undefined?s.inventory.indexOf(null):a.slot;if(!valid(i,8)||s.inventory[i]!==null||!valid(a.from,boardSize)||!item(s.board[a.from]))return fail("Não foi possível guardar.");n.inventory[i]=s.board[a.from];n.board[a.from]=null;message="Na bolsa. Ninguém viu nada.";break;}
+ case "retrieve":{if(!valid(a.slot,8)||!item(s.inventory[a.slot])||!valid(a.to,boardSize)||s.board[a.to]!==null)return fail("Escolha uma célula vazia.");n.board[a.to]=s.inventory[a.slot];n.inventory[a.slot]=null;message="De volta à cena do crime.";break;}
+ case "discard":{if(a.confirmed!==true||!valid(a.from,boardSize)||!item(s.board[a.from]))return fail("Descarte não confirmado.");n.board[a.from]=null;message="Foi de base.";break;}
  case "rest":{if(s.energy!==0)return fail("Descanso disponível com energia zerada.");n.energy=20;message="+20 energia. Cochilo de diva.";break;}
  case "festival":{
   if(!extension?.switchFestival?.(n,a))return fail("Festival indisponível.");
@@ -68,6 +69,11 @@ export function campaign(coffee,extension=null){
  }
  case "scene":{const c=pendingScene(s);if(!c||c.id!==a.id||s.stars<c.cost)return fail("Cena indisponível.");n.stars-=c.cost;n.unlockedScenes.push(c.id);message=c.title;break;}
  case "bateu":{const claimed=extension?.claimBateu?.(n,a.route);if(!claimed)return fail("Bateu! indisponível ou recompensa já recebida.");n=claimed;message="Deu papo! +5 moedas.";break;}
+ case "life":{
+  if(!extension?.advanceLife?.(n,a,matches))return fail("Confira o item e o capítulo da história.");
+  message=n.coins>s.coins?"História concluída! +"+(n.coins-s.coins)+" moedas.":"Novo capítulo liberado!";
+  break;
+ }
  case "activity":{
   const claimed=extension?.claimActivity?.(n,a.id,a.result);
   if(!claimed)return fail("Atividade indisponível ou já concluída.");
@@ -81,6 +87,6 @@ export function campaign(coffee,extension=null){
  default:return fail("Ação desconhecida.");}
  return {ok:true,state:extension?extension.activate(n):n,message};
  }
- return {...batch,catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,currentRequest,matches,def,generatorAvailable};
+ return {...batch,columns,boardSize,catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,currentRequest,matches,def,generatorAvailable};
 }
 export const rules=campaign(coffee);

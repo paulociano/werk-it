@@ -28,7 +28,7 @@ while(steps++<300){
  if(tip.kind==='complete')break;
  check(!!tip.action,'action available: '+tip.kind);
  if(tip.kind==='spawn'&&r.generators[tip.action.family].after){
-  check(tip.targets.some(target=>target.id==='generate-'+tip.action.family),'shelf generator target');
+  check(tip.targets.some(target=>target.zone==='board'&&target.index===r.generators[tip.action.family].cell),'board generator target');
  }
  route=act(route,tip.action);check(validState(route),'valid campaign after '+tip.kind);
 }

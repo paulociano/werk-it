@@ -22,7 +22,7 @@ export const seasonCatalog = {};
 export const seasonGenerators = {};
 const supplies = {
  drinks: {
-  abbreviation: 'BAR', familyName: 'Bar', anchor: 14, after: 's01e04.final', generator: 'Estação do Bar',
+  abbreviation: 'BAR', familyName: 'Bar', cell: 7, after: 's01e04.final', generator: 'Estação do Bar',
   items: [
    ['Limão Espremido da Vida', 'Azeda só depois que vê a conta.'],
    ['Tônica de Baixa Tolerância', 'Bolhas finas. Paciência, nenhuma.'],
@@ -33,7 +33,7 @@ const supplies = {
   ]
  },
  wigs: {
-  abbreviation: 'PER', familyName: 'Perucas', anchor: 27, after: 's01e05.final', generator: 'Caixa de Lace',
+  abbreviation: 'PER', familyName: 'Perucas', cell: 15, after: 's01e05.final', generator: 'Caixa de Lace',
   items: [
    ['Mecha de Cabelo Solta', 'Um fio condutor para o próximo escândalo.'],
    ['Touca Segura a Onda', 'Pode perder a linha. O cabelo fica.'],
@@ -44,7 +44,7 @@ const supplies = {
   ]
  },
  toys: {
-  abbreviation: 'TOY', familyName: 'Sex Toys', anchor: 42, after: 's01e06.final', generator: 'Maleta da Voltagem Baixa',
+  abbreviation: 'TOY', familyName: 'Sex Toys', cell: 23, after: 's01e06.final', generator: 'Maleta da Voltagem Baixa',
   items: [
    ['Bullet de Bolso', 'Pequeno no tamanho. Metido no volume.'],
    ['Plug Joia de Família', 'Tem herança que a gente guarda na gaveta.'],
@@ -55,7 +55,7 @@ const supplies = {
   ]
  },
  cruising: {
-  abbreviation: 'CRU', familyName: 'Cruising', anchor: 48, after: 's01e05.leak', generator: 'Balcão do Olha de Novo',
+  abbreviation: 'CRU', familyName: 'Cruising', cell: 31, after: 's01e05.leak', generator: 'Balcão do Olha de Novo',
   items: [
    ['Lenço da Segunda Olhada', 'Combina com o look e com aquela sobrancelha levantada.'],
    ['Pulseira Pisca Pra Mim', 'Acende na pista. O papo ainda depende de você.'],
@@ -76,7 +76,7 @@ for (const [family, supply] of Object.entries(supplies)) {
  }));
  seasonGenerators[family] = {
   name: supply.generator, familyName: supply.familyName, abbreviation: supply.abbreviation,
-  anchor: supply.anchor, after: supply.after, sprite: 'generators/gen_' + family + '.png', preview: true
+  cell: supply.cell, after: supply.after, sprite: 'generators/gen_' + family + '.png', preview: true
  };
 }
 

@@ -1,3 +1,4 @@
+import {stories} from '../core/life.mjs';
 import {seasonGenerators} from '../core/season-one.mjs';
 
 const families = {
@@ -5,8 +6,8 @@ const families = {
  beauty:{name:'Beleza', code:'B'}, fashion:{name:'Moda', code:'M'}
 };
 
-export const familyName = family => families[family]?.name ?? seasonGenerators[family].familyName;
-export const familyCode = family => families[family]?.code ?? seasonGenerators[family].abbreviation;
+export const familyName = family => families[family]?.name ?? stories[family]?.label ?? seasonGenerators[family].familyName;
+export const familyCode = family => families[family]?.code ?? stories[family]?.code ?? seasonGenerators[family].abbreviation;
 
 function contents(value, index, zone, rules, visual) {
  let label = (zone === 'board' ? 'Célula ' : 'Bolsa ') + (index + 1) + ': ';
@@ -45,7 +46,7 @@ export function createBoardView(zone, size, rules, visual, choose) {
  zone.addEventListener('keydown', event => {
   const index = buttons.indexOf(event.target);
   if (index === -1) return;
-  const columns = name === 'board' ? 7 : getComputedStyle(zone).gridTemplateColumns.split(' ').length;
+  const columns = name === 'board' ? rules.columns : getComputedStyle(zone).gridTemplateColumns.split(' ').length;
   const first = index - index % columns;
   const last = Math.min(first + columns - 1, size - 1);
   const next = {

@@ -1,3 +1,5 @@
+import {installLife} from '../src/ui/life-view.mjs';
+import {lifeRequest} from '../src/core/life.mjs';
 import {renderQueue} from '../src/ui/order-queue.mjs';
 import {audioPrefs, musicPrefs, playCue, setAudio, setLocationMusic, setMusic, syncAudioVisibility, unlockAudio} from '../src/ui/game-audio.mjs';
 import {installPhone} from '../src/ui/bateu-phone.mjs';
@@ -11,7 +13,7 @@ import {renderJourney} from '../src/ui/journey-view.mjs';
 import {gate as bateuGate} from '../src/core/bateu.mjs';
 import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
-import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
+import {episodes, seasonArt} from '../src/core/season-one.mjs';
 import {recoverEnergy, energyCountdown} from '../src/core/energy.mjs';
 import {festival,partners} from '../src/core/festival.mjs';
 import {festivalArt,renderFestival} from '../src/ui/festival-view.mjs';
@@ -38,7 +40,7 @@ const sceneBookmark = createSceneBookmark({
  setItem:(key,value) => sessionStorage.setItem(key,value),
  removeItem:key => sessionStorage.removeItem(key)
 });
-const board = createBoardView(by('board'), 63, r, visual, chooseBoard);
+const board = createBoardView(by('board'), r.boardSize, r, visual, chooseBoard);
 const bag = createBoardView(by('inventory'), 8, r, visual, chooseBag);
 const closet = installCloset({
  asset,
@@ -54,23 +56,7 @@ const orderTitles = [
  'Receber visita sem vergonha', 'Boca de fofoca', 'Costura de emergência', 'Maquiagem e café',
  'Figurino sem manchas', 'A grande montação'
 ];
-const shelf = new Map(Object.entries(seasonGenerators).map(([family,generator]) => {
- const button = document.createElement('button');
- button.id = 'generate-' + family;
- button.type = 'button';
- button.className = 'shelf-generator';
- button.hidden = true;
- button.title = generator.name;
- button.setAttribute('aria-label', generator.name + ', gerar');
- button.dataset.family = family;
- const name = document.createElement('span');
- name.textContent = generator.familyName;
- if (seasonArt.has(generator.sprite)) button.append(visual(generator));
- button.append(name);
- button.onclick = () => apply({type:'spawn',family});
- by('generatorShelf').append(button);
- return [family,button];
-}));
+const renderLife=installLife({rules:r,getState:()=>state,commit:apply,visual,asset,profile:()=>closet.profile()});
 const episodeForScene = scene => Number(scene.id.slice(4,6));
 const episodeRanges = episodes.map(episode => {
  const lastScene = r.scenes.find(scene => scene.id === episode.until);
@@ -365,14 +351,7 @@ function render() {
  if (!blocked) state = recoverEnergy(state,now);
  renderEnergy(now);
  for (const resource of ['coins','stars','xp']) text(resource,state[resource]);
- let shelfOpen = false;
- for (const [family,button] of shelf) {
-  const available = r.generatorAvailable(state,family);
-  button.hidden = !available;
-  button.disabled = blocked;
-  shelfOpen ||= available;
- }
- by('generatorShelf').hidden = !shelfOpen;
+ renderLife(blocked||busy);
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
  by('phoneUnlock').hidden = hasPhone;
@@ -407,7 +386,9 @@ function chooseBoard(index) {
  if (cell?.kind === 'generator') {
   apply({type:'spawn',family:cell.family});
  } else if (cell?.kind === 'locked') {
-  announceFeedback('Gerador de outro capítulo.',{show:true});
+  const generator=Object.values(r.generators).find(g=>g.cell===index);
+  const gate=r.scenes.find(scene=>scene.id===generator?.after);
+  announceFeedback(generator.name+' · '+(gate?'Libera após “'+gate.title+'”.':'Libera em outro capítulo.'),{show:true});
  } else if (selected?.zone === 'inventory') {
   apply({type:'retrieve',slot:selected.i,to:index});
  } else if (selected?.zone === 'board') {
@@ -477,7 +458,7 @@ async function apply(action) {
   action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
   action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
  announceFeedback(message,{show:!['spawn','move','scene','activity','buyBackdrop'].includes(action.type)});
- if (action.type === 'buyBackdrop') playCue('reward');
+ if (['buyBackdrop','life'].includes(action.type)) playCue('reward');
  else playEffect(effectFor(before,state,action));
  const milestone = newMilestone(before,state,action);
  if (milestone) pendingAchievement = milestone;
@@ -670,7 +651,7 @@ by('store').onclick = () => {
 by('discard').onclick = () => {
  if (busy || blocked || selected?.zone !== 'board') return;
  const value = state.board[selected.i];
- const needed = r.currentRequest(state)?.requirements.some(q=>q.family===value.family && q.level===value.level);
+ const needed = lifeRequest(state,value.family)?.requirements[0].level===value.level || r.currentRequest(state)?.requirements.some(q=>q.family===value.family && q.level===value.level);
  const warning = needed ? ' Este item faz parte do pedido atual.' : '';
  if (confirm('Descartar '+r.def(value).name+' (nível '+value.level+')?'+warning+' Não dá para desfazer.')) {
   apply({type:'discard',from:selected.i,confirmed:true});
