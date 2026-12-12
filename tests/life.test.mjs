@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {validState,encode,decode,inspect} from '../src/core/campaign-save.mjs';
 import {nextHint} from '../src/core/hints.mjs';
-import {stories,lifeReward,lifeRequest} from '../src/core/life.mjs';
+import {stories,lifeReward,lifeRequest,lifeGoal} from '../src/core/life.mjs';
 import {availableArt,expressionPath} from '../src/ui/e01-story.mjs';
 import {dropAction} from '../src/ui/drag.mjs';
 import {legacyBoard} from './legacy-board.mjs';
@@ -138,7 +138,10 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
  globalThis.document={createElement:()=>new Element(),getElementById:by};
  globalThis.Image=Element;
  const game=player();
- const update=installLife({rules:r,getState:()=>game.state,commit:action=>{game.act(action);update(false);return true;},
+ let tracking=null;
+ const update=installLife({rules:r,getState:()=>game.state,getTracking:()=>tracking,
+  trackLife:family=>{tracking=family;update(false);},
+  commit:action=>{game.act(action);if(!lifeRequest(game.state,tracking))tracking=null;update(false);return true;},
   visual:()=>new Element(),asset:'',profile:()=>({look:'party'})});
  by('board').children=Array.from({length:88},()=>new Element());
  update(false);
@@ -148,15 +151,19 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
  assert.equal(by('lifeTabs').children.length,4);
  await panel.children.at(-1).onclick();
  assert.equal(focus,by('board').children[39]);
+ assert.equal(tracking,'pet');
+ assert.equal(by('untrackLife').hidden,false);
+ assert.match(by('openLife').children[1].children[1].textContent,/2 toques · grátis/);
  for(const level of [2,3,4]){
   game.make('pet',level);
   update(false);
-  assert.match(by('openLife').textContent,/entrega pronta/);
+  assert.match(by('openLife').children[1].children[1].textContent,/Pronto para entregar/);
   by('openLife').onclick();
   await panel.children.at(-1).onclick();
   assert.equal(panel.querySelectorAll('.life-chapter').length,level-1);
  }
  assert.equal(by('homePet').hidden,false);
+ assert.equal(by('untrackLife').hidden,true);
  assert.match(panel.children.at(-1).textContent,/concluída/);
 });
 
@@ -172,4 +179,60 @@ test('keyboard navigation follows eight columns and stops at the board edges',as
   zone.keydown({target:zone.children[i],key,preventDefault(){}});
   assert.equal(focus,zone.children[expected]);
  }
+});
+
+test('tracking uses bag pairs, counts free taps and never splits higher levels',()=>{
+ const game=player();
+ const goal=()=>lifeGoal(game.state,'pet');
+ const hint=()=>nextHint(game.state,r,{tracking:'pet'});
+ assert.equal(goal().remaining,2);
+ assert.equal(goal().energy,0);
+ game.act(hint().action);
+ assert.equal(goal().remaining,1);
+ game.act(hint().action);
+ assert.equal(goal().ready,false);
+ assert.equal(goal().remaining,0);
+ assert.equal(hint().kind,'merge');
+ game.act(hint().action);
+ assert.equal(goal().ready,true);
+ game.act(hint().action);
+ assert.equal(goal().energy,4);
+ game.make('pet',4);
+ assert.equal(goal().remaining,4);
+ game.act({type:'store',from:game.make('pet',2)});
+ game.make('pet',2);
+ assert.equal(goal().remaining,0);
+ assert.equal(hint().kind,'retrieve');
+ game.act(hint().action);
+ assert.equal(hint().kind,'merge');
+ game.act(hint().action);
+ assert.equal(hint().kind,'life');
+ assert.equal(hint().targets[0].id,'openLife');
+});
+
+test('each story can be completed with hints while a campaign scene waits',()=>{
+ const game=player();
+ while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ while(!r.pendingScene(game.state))game.act(nextHint(game.state,r).action);
+ const scene=r.pendingScene(game.state);
+ for(const tracking of Object.keys(stories)){
+  for(let i=0;i<50&&lifeRequest(game.state,tracking);i++){
+   const hint=nextHint(game.state,r,{tracking});
+   assert.ok(hint.action);
+   if(hint.kind==='spawn')assert.equal(hint.action.family,tracking);
+   game.act(hint.action);
+  }
+  assert.equal(lifeGoal(game.state,tracking),null);
+  assert.equal(nextHint(game.state,r,{tracking}).action.id,scene.id);
+ }
+ assert.equal(r.pendingScene(game.state),scene);
+});
+
+test('full board guidance preserves a deliverable item from another story',()=>{
+ const game=player();
+ game.make('pet',2);
+ game.make('pet',2);
+ const s=game.state;
+ const board=s.board.map((cell,i)=>cell??{kind:'item',id:i+100,family:'coffee',level:6});
+ assert.equal(nextHint({...s,board},r).kind,'store');
 });

@@ -56,7 +56,15 @@ const orderTitles = [
  'Receber visita sem vergonha', 'Boca de fofoca', 'Costura de emergência', 'Maquiagem e café',
  'Figurino sem manchas', 'A grande montação'
 ];
-const renderLife=installLife({rules:r,getState:()=>state,commit:apply,visual,asset,profile:()=>closet.profile()});
+let tracking=null;
+function trackLife(family){
+ tracking=family;
+ renderLife(blocked||busy);
+ select(null);
+ return highlighted[0];
+}
+const renderLife=installLife({rules:r,getState:()=>state,commit:apply,visual,asset,
+ profile:()=>closet.profile(),trackLife,getTracking:()=>tracking});
 const episodeForScene = scene => Number(scene.id.slice(4,6));
 const episodeRanges = episodes.map(episode => {
  const lastScene = r.scenes.find(scene => scene.id === episode.until);
@@ -120,7 +128,7 @@ function visual(def) {
 
 function renderHint() {
  for (const el of highlighted) el.classList.remove('hint-target');
- const enabled = hintsPreference ?? !state.unlockedScenes.includes('s01e01.s03');
+ const enabled = tracking!==null || (hintsPreference ?? !state.unlockedScenes.includes('s01e01.s03'));
  const toggle = by('toggleHint');
  toggle.disabled = blocked;
  toggle.setAttribute('aria-pressed', String(enabled));
@@ -130,7 +138,7 @@ function renderHint() {
   highlighted = [];
   return;
  }
- const hint = selectionHint(state,selected,r) ?? nextHint(state,r,{includeEncore:true});
+ const hint = selectionHint(state,selected,r) ?? nextHint(state,r,{includeEncore:true,tracking});
  text('hintCopy',hint.message);
  highlighted = hint.targets.map(target => target.zone === 'control' ? by(target.id) : by(target.zone)?.children[target.index]).filter(Boolean);
  for (const el of highlighted) el.classList.add('hint-target');
@@ -351,6 +359,7 @@ function render() {
  if (!blocked) state = recoverEnergy(state,now);
  renderEnergy(now);
  for (const resource of ['coins','stars','xp']) text(resource,state[resource]);
+ if(!lifeRequest(state,tracking))tracking=null;
  renderLife(blocked||busy);
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
@@ -418,7 +427,7 @@ async function persist(next,{replaceCampaign=false}={}) {
   if (replaceCampaign) next = recoverEnergy(next,Date.now());
   record = await store.write(record,next);
   state = next;
-  if (replaceCampaign) sceneBookmark.clear();
+  if (replaceCampaign) {sceneBookmark.clear();tracking=null;}
   selected = null;
   blocked = false;
   recovery = null;
@@ -640,8 +649,14 @@ by('sceneDialog').addEventListener('close',() => {
 by('closeAchievement').onclick = () => by('achievementDialog').close();
 by('achievementDialog').addEventListener('close',() => returnFocus(achievementOrigin));
 
+by('untrackLife').onclick=()=>{
+ trackLife(null);
+ by('openLife').focus({preventScroll:true});
+};
 by('toggleHint').onclick = () => {
- hintsPreference = by('toggleHint').getAttribute('aria-pressed') !== 'true';
+ const wasEnabled=by('toggleHint').getAttribute('aria-pressed')==='true';
+ if(tracking)trackLife(null);
+ hintsPreference = !wasEnabled;
  try { localStorage.setItem('werk-it.hints',String(hintsPreference)); } catch { /* Session only. */ }
  renderHint();
 };

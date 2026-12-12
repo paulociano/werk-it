@@ -181,3 +181,9 @@ O tabuleiro passou de 7 × 9 para 8 × 11. Os 12 geradores têm posições próp
 Abra **Vida do Davi** para ver os objetivos e localizar cada gerador. As quatro histórias são opcionais e podem avançar ao mesmo tempo. A adoção está disponível no início, o skincare depois da visita de Dália, a história de intimidade depois de conhecer Caio e o almoço de família ao fim do episódio 3.
 
 Cada história usa uma família de quatro níveis. Entregue os níveis 2, 3 e 4 nessa ordem, pelo painel. A entrega final rende 25 moedas uma vez e libera as casas ocupadas pelo gerador e pelas sobras da família, inclusive na bolsa. Os diálogos continuam no painel, os itens descobertos ficam na coleção e Paçoca aparece em Casa depois da adoção. Os pedidos principais e suas recompensas continuam independentes.
+
+## 0.30 — Acompanhar uma história
+
+Em **Vida do Davi**, escolha uma história liberada e toque em **Acompanhar no tabuleiro**. As dicas passam a apontar para o gerador, o par ou a peça na bolsa necessários para aquele capítulo. A faixa mostra a meta, os toques que faltam no gerador e o custo em energia depois dos usos grátis. Quando já houver peças suficientes, combine os pares e abra a faixa para fazer a entrega.
+
+**Voltar à campanha** restaura as dicas anteriores. Ao concluir a história ou recarregar a página, o acompanhamento termina. As entregas e os capítulos continuam salvos. Acompanhamento e dicas não movem peças nem gastam recursos por conta própria.
