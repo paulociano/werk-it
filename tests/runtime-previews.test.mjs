@@ -105,7 +105,7 @@ test('switch profile, claim once, reject a match and replay',async t=>{
  assert.equal(get('phoneChoices').childElementCount,4);
  assert.equal(writes,1);
 });
-test('cast picker loads seven portraits per actor and recovers the original view',t=>{
+test('all ten cast pickers load eight views and recover from missing art',t=>{
  const get=mock(t),root=get('root');
  renderCollections(root,{unlockedScenes:[]});
  const gallery=root.children[2];
@@ -115,20 +115,27 @@ test('cast picker loads seven portraits per actor and recovers the original view
  for(const figure of gallery.children.slice(1)){
   const [img,caption]=figure.children;
   const picker=caption.children[0];
-  if(!picker)continue;
+  assert.ok(picker,caption.textContent);
   const original=img.src;
   assert.equal(picker.children.length,8);
-  for(const option of picker.children.slice(1)){
+  for(const option of picker.children){
    picker.value=option.value;
    picker.onchange();
+   assert.equal(img.alt,caption.textContent+' · '+option.textContent);
    paths.add(img.src);
    assert.equal(read(img.src.slice(3)).toString('ascii',8,12),'WEBP');
   }
   img.onerror();
   assert.equal(img.src,original);
   assert.equal(picker.value,'cast');
+  img.onerror();
+  assert.equal(img.hidden,true);
+  picker.value='neutral';
+  picker.onchange();
+  assert.equal(img.hidden,false);
+  assert.ok(img.src.endsWith('_portrait_neutral.webp'));
  }
- assert.equal(paths.size,49);
+ assert.equal(paths.size,80);
 });
 test('Nando and Igor react to jokes and recover neutral profile art',async t=>{
  const get=mock(t),face=get('phoneFace');
