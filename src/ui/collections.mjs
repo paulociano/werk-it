@@ -12,7 +12,37 @@ const cast=[
  ['venus_drag','Vênus Venenosa'],['nando','Nando'],['lucia','Lúcia'],['jade','Jade Monteiro'],
  ['miguel','Miguel'],['toni','Toni'],['igor','Igor'],['caio','Caio'],['cesar','César'],['alex','Alex']
 ];
-function illustration(parent,path,title) {
+const expressions={
+ neutral:'Neutra',laugh:'Gargalhada',surprise:'Surpresa',shade:'Deboche',
+ concern:'Preocupação',determination:'Determinação',emotion:'Emoção'
+};
+export function portraitUrl(key,mood){
+ return base+'characters/'+key+(mood==='neutral'?'_portrait_neutral':'_expressions/'+mood)+'.webp';
+}
+function expressionPicker(img,key,title){
+ const picker=document.createElement('select');
+ picker.setAttribute('aria-label','Visual de '+title);
+ const original=img.src;
+ for(const [value,label] of Object.entries({cast:'Corpo inteiro',...expressions})){
+  const option=document.createElement('option');
+  option.value=value;
+  option.textContent=label;
+  picker.append(option);
+ }
+ picker.onchange=()=>{
+  const mood=picker.value;
+  img.alt=title+' · '+(expressions[mood]||'Corpo inteiro');
+  img.src=mood==='cast'?original:portraitUrl(key,mood);
+ };
+ img.onerror=()=>{
+  if(picker.value==='cast')return img.remove();
+  picker.value='cast';
+  picker.onchange();
+ };
+ img.className='cast-view';
+ return picker;
+}
+function illustration(parent,path,title,key) {
  const figure=document.createElement('figure');
  const caption=document.createElement('figcaption');
  caption.textContent=title;
@@ -21,6 +51,8 @@ function illustration(parent,path,title) {
  img.alt='';
  img.onerror=()=>img.remove();
  img.src=base+path+'.webp';
+ if(['venus_drag','jade','lucia','miguel','toni','igor','nando'].includes(key))
+  caption.append(expressionPicker(img,key==='venus_drag'?'venus':key,title));
  figure.append(img,caption);
  parent.append(figure);
 }
@@ -60,7 +92,7 @@ export function renderCollections(root,state){
  gallery.append(summary);
  gallery.ontoggle=()=>{
   if(gallery.open && gallery.childElementCount===1)
-   for(const [key,title] of cast) illustration(gallery,'cast/'+key,title);
+   for(const [key,title] of cast) illustration(gallery,'cast/'+key,title,key);
  };
  root.append(heading,shelf,gallery);
 }

@@ -1,6 +1,6 @@
 import {profiles,chooseReply} from '../core/bateu.mjs';
 import {playCue} from './game-audio.mjs';
-import {tile} from './collections.mjs';
+import {tile,portraitUrl} from './collections.mjs';
 
 export function installPhone({getState,commit}){
  const by=id=>document.getElementById(id);
@@ -48,7 +48,7 @@ export function installPhone({getState,commit}){
   face.previousElementSibling.hidden=false;
   face.onerror=()=>{
    face.onerror=()=>{face.hidden=true; face.previousElementSibling.hidden=false;};
-   if(key==='caio')face.src='../public/assets/characters/caio_portrait_neutral.webp';
+   face.src=portraitUrl(key,'neutral');
   };
   face.src='../public/assets/characters/bateu_'+key+'_profile.webp';
   status.textContent=getState().bateu?'Papo livre · recompensa já recebida':'Primeiro papo concluído vale 5 moedas. Romance opcional.';
@@ -67,7 +67,15 @@ export function installPhone({getState,commit}){
    const sticker=document.createElement('span');
    sticker.setAttribute('aria-hidden','true');
    tile(sticker,'bateu_reactions',{humor:0,interest:1,friendship:2,end:5}[route]);
-   response.append(sticker);
+   if(active==='igor'||active==='nando'){
+    const reaction=new Image();
+    reaction.alt='';
+    reaction.className='chat-reaction';
+    reaction.onerror=()=>reaction.replaceWith(sticker);
+    const mood={humor:'laugh',interest:x.done?'laugh':'surprise',friendship:'neutral',end:'neutral'}[route];
+    reaction.src=portraitUrl(active,mood);
+    response.append(reaction);
+   }else response.append(sticker);
    playCue('message');
    choices.replaceChildren();
    if(!x.done){turn=x.next;showTurn();return;}
