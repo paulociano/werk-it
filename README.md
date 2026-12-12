@@ -142,3 +142,11 @@ Depois da cena final da primeira temporada, abra **Jogar temporada 02 · Festiva
 Dez entregas valem 290 moedas no total. A T02 usa os geradores já liberados e não consome estrelas. O campo opcional festival guarda a direção, o número de entregas e a pausa no save v7. Exporte o progresso antes de alternar versões. Builds anteriores não reconhecem o saldo da T02.
 
 Sete WebPs derivados dos masters do lote 020, carregados conforme o local. O mapa é ilustrativo. Os testes percorrem as duas rotas com retomada e verificam o saldo, os bloqueios e a disponibilidade de arte. Revisão visual no navegador e ajustes de ritmo ainda pendentes.
+
+## 0.23 — Acervo de Nova Aurora
+- **Closet** inclui academia, brunch e gala. As cenas usam expressões de Bia e Bruno e preservam o look escolhido por Davi.
+- **Bateu!** permite trocar entre Caio, Nando e Igor. Trocar de perfil reinicia a conversa. Só o primeiro papo concluído concede cinco moedas, inclusive quando o jogador decide encerrar.
+- **Jornada** exibe as dez conquistas da T01 e o elenco em Bastidores. **Casa** abre o álbum depois da reabertura.
+- A geração, a combinação, o nível máximo e as recompensas usam sequências de seis quadros. A preferência de movimento reduzido mantém os sinais de progresso sem as animações.
+
+[Inventário técnico](docs/runtime-previews.json) · [Escopo e verificação](docs/E023_PREVIEWS.md)

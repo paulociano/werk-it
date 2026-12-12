@@ -12,7 +12,10 @@ export const mapPositions=Object.freeze([[14,75],[37,78],[60,78],[83,75],[83,46]
 export function previewImage(def,{onload,onfailure}={}) {
  const img=document.createElement('img');
  img.width=768; img.height=512; img.alt=def.alt; img.decoding='async';
- img.onload=()=>onload?.(img); img.onerror=()=>onfailure?.(img);
- img.src='../public/assets/'+def.path;
+ img.onload=()=>onload?.(img); img.onerror=()=>{
+  img.onerror=()=>onfailure?.(img);
+  img.src='../public/assets/'+def.path;
+ };
+ img.src='../public/assets/'+def.path.replace('.png','.webp');
  return img;
 }

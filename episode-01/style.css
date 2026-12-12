@@ -787,3 +787,56 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  .stage.club.festival:before {background:#211429b8}
  .stage.festival .stage-copy {padding:10px}
 }
+
+/* Runtime previews for the existing Camp Pop sheets, six cells in reading order. */
+.art-tile,.sheet-fx {
+ display:inline-block;
+ aspect-ratio:1;
+ background-repeat:no-repeat;
+ background-size:300% 200%;
+ vertical-align:middle;
+ width:44px;
+}
+.art-tile[hidden]{display:none}
+#trophy{width:clamp(54px,12vh,110px);margin:auto}
+#bisArt:not([hidden]){float:right;width:42px}
+.sheet-fx{
+ pointer-events:none;
+ position:absolute;
+ transform:translate(-50%,-50%);
+ width:clamp(88px,13vw,136px);
+ animation:sheet-frames 420ms steps(1,end) both;
+}
+.spawn-fx{width:76px;animation-duration:240ms}
+@keyframes sheet-frames{
+ 0%{background-position:0 0}
+ 16.667%{background-position:50% 0}
+ 33.333%{background-position:100% 0}
+ 50%{background-position:0 100%}
+ 66.667%{background-position:50% 100%}
+ 83.333%,100%{background-position:100% 100%}
+}
+@media(prefers-reduced-motion:reduce){.sheet-fx{display:none}}
+.trophy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.trophy-grid>*,.city-album figure{
+ padding:10px;
+ color:#3b2049;background:#fff2e4;border:1px solid #be8a78;border-radius:12px;
+ text-align:center;font-size:14px;overflow-wrap:anywhere;
+}
+.trophy-grid .art-tile{width:64px;display:block;margin:auto}
+.trophy-grid summary,.city-album summary{cursor:pointer;font-weight:800}
+.trophy-grid summary{list-style:none}
+.trophy-grid summary:after{content:' +';color:#176c74}
+.trophy-grid details[open] summary:after{content:' −'}
+.city-album summary{padding:14px 0}
+.city-album figure{margin:8px auto}
+.city-album img{display:block;width:100%;border-radius:7px;margin-bottom:6px}
+#phonePeople{display:flex;gap:4px;margin-bottom:6px}
+#phoneDialog #phonePeople button{
+ flex:1;min-width:0;min-height:44px;padding:6px;border-radius:12px;
+ background:#fff2e4;color:#3b2049;font-size:14px;border:2px solid #7c2458;
+}
+#phoneDialog #phonePeople button[aria-pressed=true]{color:white;background:#7c2458;text-decoration:underline}
+#phoneFace{object-fit:cover;border-radius:50%}
+.phone-result{display:block;width:88px;height:88px;margin:auto;object-fit:contain}
+#phoneChat .art-tile{width:34px;margin-left:4px}

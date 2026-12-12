@@ -8,6 +8,9 @@ export const PROFILE_VERSION=1;
 export const looks=Object.freeze({
  'preset-a':Object.freeze({label:'Mudança, meu amor',description:'Camiseta coral · cabelo ondulado',portrait:'characters/davi_portrait_neutral_1024.png',available:true}),
  'work':Object.freeze({label:'Freela e boleto',description:'Camisa verde-petróleo · camiseta creme',portrait:'characters/davi_work_portrait.png',available:true}),
+ gym:Object.freeze({label:'Treino de diva',description:'Regata azul e toalha',portrait:'characters/davi_gym_portrait.webp',available:true}),
+ brunch:Object.freeze({label:'Brunch tropical',description:'Camisa floral',portrait:'characters/davi_brunch_portrait.webp',available:true}),
+ gala:Object.freeze({label:'Gala na Orla',description:'Blazer ameixa e paetês',portrait:'characters/davi_gala_portrait.webp',available:true}),
  'party':Object.freeze({label:'A noite é nossa',description:'Camisa de cetim violeta',portrait:'characters/davi_party_portrait.png',available:true})
 });
 export const defaults=Object.freeze({version:PROFILE_VERSION,look:'preset-a',backdrop:'coral'});
