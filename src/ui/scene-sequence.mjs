@@ -90,6 +90,10 @@ const cuts = {
   after:2, to:'club-dressing', title:'Ensaio no camarim',
   caption:'O espaço entre a penteadeira e as araras vira sala de ensaio.'
  },
+ 's01e07.final':{
+  after:4, to:'club-dressing', title:'Depois do expediente',
+  caption:'No camarim, César guarda a peruca de Dália. Miguel abre a planilha ao lado do espelho.'
+ },
  's01e08.ensaio':{
   after:1, to:'club-rehearsal', motion:'light', title:'Um refletor emprestado',
   caption:'Uma luz de ensaio alcança o centro do palco. O resto da pista segue na penumbra.'
@@ -104,9 +108,9 @@ export function sceneSequence(scene) {
  let place = places[establishingPlaces[scene.id] ?? 'apartment-before'];
  const cut = cuts[scene.id];
  const steps = [];
- dialogue(scene).forEach((line,index) => {
+ dialogue(scene).forEach(line => {
   steps.push({kind:'line',id:line.id,line,place});
-  if (cut?.after === index + 1) {
+  if (cut && line.id === scene.id + '.line' + cut.after) {
    const previous = place;
    place = places[cut.to];
    steps.push({kind:'shot',id:scene.id + '.shot.' + cut.to,place,previous,cut});

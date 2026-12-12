@@ -159,3 +159,9 @@ O lote 022 adiciona Lúcia, Miguel, Toni, Igor e Nando. Cada personagem tem um r
 
 ## 0.26 — Elenco completo nos Bastidores
 O lote 023 traz os retratos de César e Alex e seis expressões de cada um, com 14 WebPs de 384 × 384. Os dez personagens da galeria agora têm oito opções cada. Caio usa as artes existentes de sorriso tímido e ironia leve. Se a imagem de corpo inteiro falhar, o seletor continua disponível para escolher outro retrato.
+
+## 0.27 — O elenco entra em cena
+
+Os episódios 4 a 10 ganharam 20 falas e uma passagem do bar para o camarim depois do expediente. O elenco usa os retratos e expressões já disponíveis. Toda fala da primeira temporada tem uma expressão e um retrato neutro de reserva.
+
+As chaves das falas em `src/core/season-one.mjs` identificam os pontos de retomada. Preserve as chaves existentes ao editar o roteiro. Para inserir uma fala, use uma chave inédita na cena. Os cortes continuam vinculados à fala original mesmo quando a posição dela muda.
