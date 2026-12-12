@@ -711,3 +711,7 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 .activity-art{margin:8px 0 12px;border-radius:14px;overflow:hidden}
 .activity-art>img{max-height:210px;object-fit:contain;background:#3b2049}
 @media(max-width:340px){.journey-map-picture{min-height:180px}.journey-map-picture>img{height:100%;object-fit:cover}.journey-dialog .journey-map-node:not(.primary):not(.cell){width:44px;height:44px}}
+
+.energy-meter{display:grid;justify-items:center;gap:1px}
+.game-top .hud #energyTimer{display:block;background:none;border:0;box-shadow:none;padding:0;font:700 clamp(9px,2.5vw,12px)/1.1 system-ui;color:#52234a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.game-top .hud #energyTimer:empty{display:none}

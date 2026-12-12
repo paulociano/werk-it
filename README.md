@@ -128,3 +128,6 @@ Jornada ilustrada com dez marcadores interativos, três cenários de atividades 
 
 ## 0.19 — Bis do Último Salto
 Após a cena “A noite é nossa”, quatro pedidos opcionais usam as oito famílias de itens. Cada entrega vale 15 moedas, uma única vez. A Jornada continua completa e a conquista final permanece acessível. O save v7 aceita o campo opcional `encoreCount` após a primeira entrega. Versões anteriores do jogo não reconhecem o saldo com bônus. Valores experimentais para playtest.
+
+## 0.20 — Recarga de energia
+A energia volta a cada 2 minutos, um ponto por vez, até 100. O contador usa o relógio do aparelho e inclui o tempo com a aba fechada. Ao chegar a 100, o tempo excedente é descartado. Os dois primeiros usos gratuitos continuam disponíveis. Com energia zerada, Descansar concede 20 pontos sem reiniciar a contagem. Em saves antigos, a contagem começa na primeira abertura com esta versão.

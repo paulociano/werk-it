@@ -13,6 +13,7 @@ const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).ev
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validState(s){
  if(!s||!int(s.revision)||!int(s.nextId,1)||!int(s.energy,0,100)||!int(s.free,0,2)||!int(s.coins)||!int(s.xp)||!int(s.stars))return false;
+ if(s.energySince!==undefined&&(!int(s.energySince)||s.energy===100))return false;
  if(!Array.isArray(s.board)||s.board.length!==63||!Array.isArray(s.inventory)||s.inventory.length!==8)return false;
  if(!prefix(s.completed,r.orders.map(o=>o.id))||!prefix(s.unlockedScenes,r.scenes.map(c=>c.id)))return false;
  const defs=Object.values(r.catalog).flat(),known=new Set(defs.map(d=>d.id));
@@ -33,7 +34,7 @@ export function validState(s){
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
  return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)+bonus-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.energySince!==undefined)keys.push('energySince');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
 const v5Families = {tech:'toys', stage:'cruising'};
 
 function migrateV5(state){
