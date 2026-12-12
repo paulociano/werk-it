@@ -919,3 +919,70 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
  font-size:10px;
  line-height:1;
 }
+
+.life-batch{margin:12px 0;padding:12px;border-radius:16px;background:#d6f4ea;color:#35213b}
+#lifePanel .life-batch h3{margin:0 0 8px;scroll-margin-top:12px}
+.life-batch-item{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.life-batch-item strong{flex:1;min-width:0;overflow-wrap:anywhere}
+#lifePanel .life-batch-item img{flex:none;width:36px;height:36px;object-fit:contain;margin:0}
+.life-batch-item small{font-weight:800;color:#126156}
+
+/* Keep the board in view around the dialogue. */
+#sceneDialog::backdrop{background:#170c25a3;backdrop-filter:blur(3px) saturate(.75)}
+#sceneDialog[open]{
+ width:min(640px,calc(100vw - 26px));height:auto;max-height:92dvh;
+ margin:auto;padding:12px;gap:8px;grid-template-rows:auto clamp(132px,34dvh,320px) auto auto;
+ background:linear-gradient(155deg,#492244f7,#20142dfc);border:1px solid #ffd9af70;
+ box-shadow:0 18px 60px #1708238a;border-radius:24px;
+}
+#sceneDialog .scene-heading{align-items:center;padding:2px 4px}
+#sceneDialog #sceneTitle{font-size:clamp(16px,3vw,23px)}
+#sceneDialog .scene-meta{gap:5px;flex-direction:row;align-items:center}
+#sceneDialog .scene-meta button{padding:6px 9px;min-height:40px;font-size:13px}
+#sceneDialog #autoScene[aria-pressed=true]{color:#b6ffe7;background:#175458;border-color:#69deca}
+#sceneTime{position:absolute;bottom:0;left:0;right:0;height:4px;background:#ffc867;transform-origin:left;z-index:4}
+#sceneDialog[data-step=line] .scene-art{object-fit:cover;filter:brightness(.75)}
+#sceneDialog #sceneDialogue:not([hidden]){display:block;cursor:pointer}
+#sceneDialogue .portrait-wrap{display:none}
+#sceneDialog .speech,#sceneDialog .scene-shot{padding:12px 15px;min-height:90px;border-radius:16px}
+#sceneDialog .speech p,#sceneDialog .scene-shot p{font-size:clamp(16px,2vw,19px);line-height:1.36}
+#sceneDialog .dialogue-actions button{font-size:14px;padding-inline:10px}
+#menuDialog details,.auto-setting{margin:10px 0;background:#fffbf3;border:1px solid #d9b7ac;border-radius:14px;padding:0 12px}
+#menuDialog summary,.auto-setting{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:750;cursor:pointer}
+#menuDialog summary::after{content:'+';margin-left:auto}
+#menuDialog details[open] summary::after{content:'−'}
+#menuDialog input[type=checkbox]{accent-color:#126166;width:21px;height:21px;flex:none}
+#menuDialog #saveStatus{font-size:13px;color:#61445b}
+#menuDialog .menu-shortcuts button{margin:0;min-height:60px;font-size:15px}
+#menuDialog #menuTitle{margin:2px 0 14px}
+#menuDialog #reset{color:#8a193b;background:#ffdee0}
+#board .cell.pair-ready{outline:3px solid #0c7965;outline-offset:-3px;box-shadow:inset 0 0 0 5px #baffdc}
+#quickMerge{margin:0 0 8px;width:100%;min-height:44px;background:#14655d;color:white;border-radius:14px}
+#quickMerge[hidden]{display:none}
+@media(max-width:500px){
+ #sceneDialog[open]{padding:9px;grid-template-rows:auto clamp(125px,29dvh,260px) auto auto}
+ #sceneDialog .scene-meta{grid-row:1;grid-column:2}
+ #sceneDialog #sceneTitle{grid-column:1/-1}
+ #sceneDialog .dialogue-actions button{font-size:13px;padding-inline:6px}
+ #sceneDialog .scene-meta button{font-size:12px;padding:5px}
+ #sceneDialog .scene-heading{gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open].game-dialog,#sceneDialog[open]{animation:panel-arrive .24s cubic-bezier(.16,.94,.34,1)}
+ #sceneDialog::backdrop{animation:dim-table .22s ease-out}
+ #sceneCast .present.speaking img{animation:actor-enter .27s ease-out,actor-breathe 3s .28s ease-in-out infinite;transform-origin:center bottom}
+ #sceneDialog[data-step=shot] .scene-art{animation:establish .58s ease-out}
+ #board .cell.pair-ready img{animation:pair-bounce .75s alternate ease-in-out 2}
+ #quickMerge:not([hidden]),#lifePanel>h3,#menuDialog details[open] fieldset{animation:panel-arrive .19s ease-out}
+ .game-dialog button:not(:disabled){transition:transform .14s,filter .16s}
+ .game-dialog button:not(:disabled):active{transform:scale(.965)}
+}
+@keyframes actor-enter{from{transform:translateY(7%) scale(.94);opacity:.55}}
+@keyframes actor-breathe{50%{transform:translateY(-1%) rotate(.55deg)}}
+@keyframes panel-arrive{from{transform:translateY(18px) scale(.975);opacity:0}}
+@keyframes dim-table{from{background:transparent;backdrop-filter:blur(0)}}
+@keyframes establish{from{transform:scale(1.05)}}
+@keyframes pair-bounce{to{transform:translateY(-5%) scale(1.07)}}
+.life-bar #quickMerge{flex:0 1 43%;margin:0;padding:4px 8px;font-weight:750;font-size:14px;overflow-wrap:anywhere}
+#lifeDialog #lifeTabs button{transition:background-color .18s,color .18s}
+@media(prefers-reduced-motion:reduce){#lifeDialog #lifeTabs button{transition:none}}

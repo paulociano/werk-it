@@ -199,3 +199,17 @@ As quatro histórias têm cenários próprios e usam os retratos e as reações 
 Aula experimental abre ao concluir o episódio 4. Debaixo da bandeira abre ao concluir o episódio 6. A mala de treino e a maleta de adereços ocupam os cantos da nova linha do tabuleiro de 8 × 12. A migração para o formato 9 mantém as 88 casas anteriores nas mesmas posições.
 
 Os seis arcos de Vida do Davi somam 18 cenas. O símbolo ▶ indica uma cena pendente e volta a ser + quando o gerador está pronto para criar peças.
+
+## 0.33 — Entregas em conjunto na Vida do Davi
+
+Com pelo menos duas tarefas prontas, abra **Vida do Davi** para conferir os itens e as moedas antes de entregar tudo de uma vez. Também dá para entregar só o capítulo selecionado. O resumo mostra todas as conversas liberadas e cada história guarda seu próprio histórico.
+
+A entrega aceita peças do tabuleiro e da bolsa. Só entram capítulos com cena assistida ou pulada. Se algum item ou capítulo do grupo mudar, nenhuma entrega do grupo é registrada.
+
+## 0.34 — Mesa em cena
+
+A abertura entra no jogo após 1,8 segundo. Ao entregar pedidos, as cenas liberadas usam as estrelas previstas e seguem em sequência. A passagem entre episódios acontece sobre a mesa. A conclusão da temporada preserva a tela da conquista.
+
+Toque na fala para avançar. O controle **Auto** e o menu **Bastidores** permitem interromper ou reativar o avanço automático. A leitura para quando a aba fica oculta. As entregas de Vida do Davi reproduzem as conversas sobre a mesa e mantêm o histórico em cada história.
+
+Selecione uma peça para destacar pares. **Combinar** usa o par mais próximo e mantém o resultado na casa selecionada. Se houver outro par, o atalho fica disponível para a próxima combinação.

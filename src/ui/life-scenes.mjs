@@ -114,3 +114,13 @@ export function lifeScene(family,step){
   }))
  };
 }
+
+export function lifeOutcome(family,step){
+ const scene=lifeScene(family,step);
+ const lines=stories[family].chapters[step];
+ return {...scene,id:scene.id+'.outcome',opening:null,
+  lines:lines.map(([speaker,expression,text],index)=>({
+   key:'line'+(index+1),speaker,expression,text,
+   listener:lines[1-index].slice(0,2)
+  }))};
+}

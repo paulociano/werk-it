@@ -134,3 +134,17 @@ export function beginLife(state,{family,step}){
  state.lifeIntros={...state.lifeIntros,[family]:step+1};
  return true;
 }
+
+// Each story owns its own pieces. Validate every chapter before consuming any.
+export function advanceLifeBatch(state,entries,matches){
+ if(!Array.isArray(entries)||entries.length<2||entries.length>Object.keys(stories).length)return false;
+ const seen=new Set();
+ for(const entry of entries){
+  if(typeof entry?.family!=='string'||seen.has(entry.family))return false;
+  const {family,step}=entry;
+  const order=lifeRequest(state,family);
+  if(!order||order.step!==step||needsIntro(state,family)||!matches(state,order))return false;
+  seen.add(family);
+ }
+ return entries.every(entry=>advanceLife(state,entry,matches));
+}
