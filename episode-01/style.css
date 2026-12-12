@@ -760,3 +760,30 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 }
 #phoneUnlock:not([hidden]) { display: block; font-size: 11px; line-height: 1.2; font-weight: 600; }
 .game-shell .game-dock #openPhone:disabled { opacity: .82; }
+
+#chapterMeter { display:block; width:min(100%,220px); height:7px; margin:5px 0; accent-color:#f5c45b; }
+.stage.club.festival[data-location]:after { background-image:var(--festival-art); background-position:center 52%; }
+.stage.club.festival:before { background:linear-gradient(90deg,#211429f5,#211429ba 65%,#21142930); }
+.stage.festival #clubStatus { font-size:14px; max-width:48ch; line-height:1.4; }
+#openFestival:not([hidden]) {
+ display:block; width:100%; margin:8px 0; padding:12px; min-height:46px;
+ border:2px solid #f5c45b; border-radius:14px; color:#fff2e4;
+ background:linear-gradient(110deg,#45174f,#932353); font-weight:850;
+}
+#festivalDialog { width:min(94vw,560px); max-height:90dvh; overflow:auto; color:#3b2049; background:#fff2e4; border:3px solid #92285f; border-radius:20px; padding:18px; }
+#festivalContent img { display:block; width:100%; border-radius:12px; margin-bottom:12px; }
+#festivalContent img[hidden] { display:none; }
+#festivalContent p { font-size:15px; line-height:1.45; margin:9px 0; }
+#festivalContent summary { cursor:pointer; padding:12px 0; border-bottom:1px solid #d5a790; }
+#festivalContent button, #closeFestival { width:100%; margin:6px 0; min-height:46px; }
+#closeFestival { position:sticky; bottom:0; }
+@media (prefers-reduced-motion:no-preference) {
+ .order-tray.ready #deliver:not(:disabled) { animation:ticket-ready 260ms ease-out; }
+ #festivalDialog[open] img { animation:festival-entry 240ms ease-out; }
+ @keyframes ticket-ready { 50%{transform:scale(1.04)} }
+ @keyframes festival-entry { from{opacity:.4;transform:translateY(5px)} }
+}
+@media(max-width:620px) {
+ .stage.club.festival:before {background:#211429b8}
+ .stage.festival .stage-copy {padding:10px}
+}

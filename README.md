@@ -134,3 +134,11 @@ A energia volta a cada 2 minutos, um ponto por vez, até 100. O contador usa o r
 
 ## 0.21 — Experiência de jogo
 Dicas contextuais, proteção ao descartar peças do pedido, vagas da bolsa, orientação de toque, teclado e movimento reduzido. [Auditoria, evidências e roteiro de validação](docs/E021_EXPERIENCE.md).
+
+## 0.22 — A cidade é uma passarela
+
+Depois da cena final da primeira temporada, abra **Jogar temporada 02 · Festival da Orla** acima do tabuleiro. Escolha Jade ou Vênus para a direção. A escolha permanece na partida e altera os pedidos 2 e 10 e o epílogo. Cada episódio tem um pedido, uma abertura e um desfecho. O roteiro permite reler as cenas e pausar para jogar o bis. A Jornada original continua dedicada à T01.
+
+Dez entregas valem 290 moedas no total. A T02 usa os geradores já liberados e não consome estrelas. O campo opcional festival guarda a direção, o número de entregas e a pausa no save v7. Exporte o progresso antes de alternar versões. Builds anteriores não reconhecem o saldo da T02.
+
+Sete WebPs derivados dos masters do lote 020, carregados conforme o local. O mapa é ilustrativo. Os testes percorrem as duas rotas com retomada e verificam o saldo, os bloqueios e a disponibilidade de arte. Revisão visual no navegador e ajustes de ritmo ainda pendentes.

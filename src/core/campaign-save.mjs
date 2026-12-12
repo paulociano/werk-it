@@ -1,3 +1,4 @@
+import {festivalBonus} from './festival.mjs';
 import {encoreEarnings} from './encore.mjs';
 import {rules as r} from './campaign.mjs';
 import {decode as decodeLegacy} from './save.mjs';
@@ -28,13 +29,14 @@ export function validState(s){
   if(g.after&&!s.unlockedScenes.includes(g.after)&&r.catalog[family].some(d=>s.discovered.includes(d.id)))return false;
  }
  const bonus=encoreEarnings(s);
- if(bonus===null)return false;
+ const festivalCoins=festivalBonus(s);
+ if(festivalCoins===null||bonus===null)return false;
  const spent=backdropSpending(s.ownedBackdrops);
  if(spent===null||!validBateu(s)||!validActivities(s))return false;
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
- return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)+bonus-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
+ return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)+bonus+festivalCoins-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.energySince!==undefined)keys.push('energySince');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.energySince!==undefined)keys.push('energySince');if(state.festival)keys.push('festival');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
 const v5Families = {tech:'toys', stage:'cruising'};
 
 function migrateV5(state){
@@ -63,7 +65,7 @@ export function decode(v){
  if(v?.saveVersion===VERSION&&v.catalogVersion===catalogVersion&&v.contentVersion===contentVersion){
   return validState(v.state)?encode(v.state).state:null;
  }
- if(v?.state?.encoreCount!==undefined||v?.state?.ownedBackdrops!==undefined)return null;
+ if(v?.state?.festival!==undefined||v?.state?.encoreCount!==undefined||v?.state?.ownedBackdrops!==undefined)return null;
  if(v?.saveVersion===6&&v.catalogVersion===catalogVersion&&v.contentVersion==='campaign-0.12'){
   return validState(v.state)?encode(v.state).state:null;
  }
