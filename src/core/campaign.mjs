@@ -8,7 +8,7 @@ import {episodes,seasonCatalog, seasonGenerators, seasonOrders, seasonScenes} fr
 import {claimActivity} from './activities.mjs';
 import {claimBateu} from './bateu.mjs';
 import {buyBackdrop} from './backdrops.mjs';
-import {columns,boardSize,lifeCatalog,lifeGenerators,progress,advanceLife} from './life.mjs';
+import {columns,boardSize,lifeCatalog,lifeGenerators,progress,beginLife,advanceLife} from './life.mjs';
 
 const additions={...seasonGenerators,...lifeGenerators};
 export function installGenerators(state){
@@ -27,5 +27,5 @@ export const rules=campaign(coffee,{
  orders:[...extraOrders,...e03Orders,...seasonOrders],
  scenes:[...extraScenes,...e03Scenes,...seasonScenes],
  activate:state=>installGenerators(activateGenerators(state)),
- claimBateu,claimActivity,buyBackdrop,advanceLife
+ claimBateu,claimActivity,buyBackdrop,beginLife,advanceLife
 });

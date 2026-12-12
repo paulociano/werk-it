@@ -881,7 +881,7 @@ body{background:#30203d url('../public/assets/ui/environment_background.webp') c
 #lifeDialog #lifeTabs button[aria-pressed=true]{background:#126166;color:white;text-decoration:underline}
 #lifePanel h3{margin:14px 0 4px}
 #lifePanel p,#homePet p{font-size:15px;line-height:1.4;margin:6px 0}
-.life-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
+.life-chain:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
 .life-chain>div{background:#f8e2ce;color:#422342;text-align:center;border-radius:10px;padding:5px 2px;font-size:12px;overflow-wrap:anywhere}
 .life-chain [aria-current]{outline:3px solid #16776f;background:#d0f3e5}
 #lifePanel .life-chain img{width:min(100%,64px);display:block;margin:auto}

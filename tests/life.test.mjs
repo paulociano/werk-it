@@ -4,7 +4,10 @@ import {existsSync} from 'node:fs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {validState,encode,decode,inspect} from '../src/core/campaign-save.mjs';
 import {nextHint} from '../src/core/hints.mjs';
-import {stories,lifeReward,lifeRequest,lifeGoal} from '../src/core/life.mjs';
+import {lifeScene} from '../src/ui/life-scenes.mjs';
+import {sceneSequence} from '../src/ui/scene-sequence.mjs';
+import {castFor} from '../src/ui/scene-cast.mjs';
+import {stories,needsIntro,lifeReward,lifeRequest,lifeGoal} from '../src/core/life.mjs';
 import {availableArt,expressionPath} from '../src/ui/e01-story.mjs';
 import {dropAction} from '../src/ui/drag.mjs';
 import {legacyBoard} from './legacy-board.mjs';
@@ -139,9 +142,16 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
  globalThis.Image=Element;
  const game=player();
  let tracking=null;
- const update=installLife({rules:r,getState:()=>game.state,getTracking:()=>tracking,
+ let replayed;
+ const update=installLife({playLife(family,step,origin,replay){
+  if(replay){replayed=step;return;}
+  game.act({type:'lifeIntro',family,step});
+  tracking=family;
+  by('board').children[stories[family].cell].focus();
+  update(false);
+ },rules:r,getState:()=>game.state,getTracking:()=>tracking,
   trackLife:family=>{tracking=family;update(false);},
-  commit:action=>{game.act(action);if(!lifeRequest(game.state,tracking))tracking=null;update(false);return true;},
+  commit:action=>{game.act(action);if(!lifeRequest(game.state,tracking)||needsIntro(game.state,tracking))tracking=null;update(false);return true;},
   visual:()=>new Element(),asset:'',profile:()=>({look:'party'})});
  by('board').children=Array.from({length:88},()=>new Element());
  update(false);
@@ -155,6 +165,10 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
  assert.equal(by('untrackLife').hidden,false);
  assert.match(by('openLife').children[1].children[1].textContent,/2 toques · grátis/);
  for(const level of [2,3,4]){
+  if(level>2){
+   assert.match(panel.children.at(-1).textContent,/Ver cena/);
+   await panel.children.at(-1).onclick();
+  }
   game.make('pet',level);
   update(false);
   assert.match(by('openLife').children[1].children[1].textContent,/Pronto para entregar/);
@@ -162,6 +176,10 @@ test('life panel locates the board cell, delivers chapters and keeps the adopted
   await panel.children.at(-1).onclick();
   assert.equal(panel.querySelectorAll('.life-chapter').length,level-1);
  }
+ const before=game.state;
+ panel.querySelectorAll('.life-chapter')[0].children[1].onclick();
+ assert.equal(replayed,0);
+ assert.equal(game.state,before);
  assert.equal(by('homePet').hidden,false);
  assert.equal(by('untrackLife').hidden,true);
  assert.match(panel.children.at(-1).textContent,/concluída/);
@@ -235,4 +253,56 @@ test('full board guidance preserves a deliverable item from another story',()=>{
  const s=game.state;
  const board=s.board.map((cell,i)=>cell??{kind:'item',id:i+100,family:'coffee',level:6});
  assert.equal(nextHint({...s,board},r).kind,'store');
+});
+
+test('twelve playable intros have a shot, a matching backdrop and directed portraits',()=>{
+ const seen=new Set();
+ for(const family of Object.keys(stories)){
+  for(let step=0;step<3;step++){
+   const scene=lifeScene(family,step);
+   seen.add(scene.id);
+   const steps=sceneSequence(scene);
+   assert.equal(steps[0].kind,'shot');
+   assert.ok(steps[0].cut.caption);
+   assert.ok(existsSync(new URL('../public/assets/'+scene.place.source,import.meta.url)));
+   assert.ok(steps.length>=4);
+   for(let i=1;i<steps.length;i++){
+    const cast=castFor(steps,i);
+    assert.equal(cast.length,2);
+    assert.notEqual(cast[0].speaker,cast[1].speaker);
+    for(const actor of cast)assert.ok(availableArt.has(actor.expressionPortrait),scene.id);
+   }
+  }
+ }
+ assert.equal(seen.size,12);
+});
+
+test('scene progress is optional on old saves, gated and independent of currency and campaign',()=>{
+ const game=player();
+ const action={type:'lifeIntro',family:'pet',step:0};
+ for(const lifeIntros of [{pet:2},{banho:1},{other:1},null,[]])
+  assert.equal(validState({...game.state,lifeIntros}),false);
+ assert.equal(r.transition(game.state,{...action,family:'banho'}).ok,false);
+ game.make('pet',2);
+ game.act({type:'life',family:'pet',step:0});
+ game.reload();
+ assert.equal(needsIntro(game.state,'pet'),true);
+ assert.equal(r.transition(game.state,action).ok,false);
+ while(!game.state.unlockedScenes.includes('s01e03.final'))game.act(nextHint(game.state,r).action);
+ for(const family of Object.keys(stories)){
+  while(needsIntro(game.state,family)){
+   const {step}=lifeRequest(game.state,family);
+   const start={...action,family,step};
+   const before=game.state;
+   game.act(start);
+   game.reload();
+   assert.deepEqual(game.state,{...before,revision:before.revision+1,lifeIntros:{...before.lifeIntros,[family]:step+1}});
+   assert.equal(needsIntro(game.state,family),false);
+   assert.equal(r.transition(game.state,start).ok,false);
+   game.make(family,step+2);
+   game.act({type:'life',family,step});
+  }
+  assert.equal(game.state.life[family],3);
+  game.reload();
+ }
 });

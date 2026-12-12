@@ -187,3 +187,9 @@ Cada história usa uma família de quatro níveis. Entregue os níveis 2, 3 e 4 
 Em **Vida do Davi**, escolha uma história liberada e toque em **Acompanhar no tabuleiro**. As dicas passam a apontar para o gerador, o par ou a peça na bolsa necessários para aquele capítulo. A faixa mostra a meta, os toques que faltam no gerador e o custo em energia depois dos usos grátis. Quando já houver peças suficientes, combine os pares e abra a faixa para fazer a entrega.
 
 **Voltar à campanha** restaura as dicas anteriores. Ao concluir a história ou recarregar a página, o acompanhamento termina. As entregas e os capítulos continuam salvos. Acompanhamento e dicas não movem peças nem gastam recursos por conta própria.
+
+## 0.31 — Cenas de Vida do Davi
+
+Cada uma das 12 tarefas começa com uma cena. Toque no gerador ou abra a história em **Vida do Davi**. Assistir ou pular libera o acompanhamento da tarefa sem gastar energia. Fechar com Esc deixa a cena pendente. **Rever cena** não altera o progresso.
+
+As quatro histórias têm cenários próprios e usam os retratos e as reações da campanha. Partidas anteriores conservam as entregas e podem rever as cenas dos capítulos concluídos.

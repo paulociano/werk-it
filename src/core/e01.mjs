@@ -69,6 +69,11 @@ export function campaign(coffee,extension=null){
  }
  case "scene":{const c=pendingScene(s);if(!c||c.id!==a.id||s.stars<c.cost)return fail("Cena indisponível.");n.stars-=c.cost;n.unlockedScenes.push(c.id);message=c.title;break;}
  case "bateu":{const claimed=extension?.claimBateu?.(n,a.route);if(!claimed)return fail("Bateu! indisponível ou recompensa já recebida.");n=claimed;message="Deu papo! +5 moedas.";break;}
+ case "lifeIntro":{
+  if(!extension?.beginLife?.(n,a))return fail("Cena indisponível.");
+  message="Tarefa liberada!";
+  break;
+ }
  case "life":{
   if(!extension?.advanceLife?.(n,a,matches))return fail("Confira o item e o capítulo da história.");
   message=n.coins>s.coins?"História concluída! +"+(n.coins-s.coins)+" moedas.":"Novo capítulo liberado!";
