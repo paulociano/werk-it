@@ -10,6 +10,7 @@ import {gate as bateuGate} from '../src/core/bateu.mjs';
 import {loadRuntimeImage} from '../src/ui/runtime-image.mjs';
 import {rules as r} from '../src/core/campaign.mjs';
 import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
+import {encore} from '../src/core/encore.mjs';
 import {nextHint} from '../src/core/hints.mjs';
 import {activities} from '../src/core/activities.mjs';
 import {installCloset} from '../src/ui/closet.mjs';
@@ -132,7 +133,7 @@ function renderHint() {
   highlighted = [];
   return;
  }
- const hint = nextHint(state,r);
+ const hint = nextHint(state,r,{includeEncore:true});
  text('hintCopy',hint.message);
  highlighted = hint.targets.map(target => target.zone === 'control' ? by(target.id) : by(target.zone)?.children[target.index]).filter(Boolean);
  for (const el of highlighted) el.classList.add('hint-target');
@@ -199,7 +200,9 @@ function renderStage() {
 
 function renderOrder() {
  const scene = r.pendingScene(state);
- const order = r.nextOrder(state);
+ const order = r.currentRequest(state);
+ text('ticketLabel',order?.optional ? 'BIS OPCIONAL · ' + ((state.encoreCount ?? 0) + 1) + '/' + encore.length : 'O BABADO DA VEZ');
+ by('reviewFinal').hidden = !order?.optional;
  const list = by('orderVisual');
  const deliver = by('deliver');
  const achievement = !scene && !order && latestMilestone(state);
@@ -234,6 +237,8 @@ function renderOrder() {
  let detail = 'Reveja cenas, jogue atividades ou continue descobrindo itens.';
  if (scene) detail = scene.cost + (scene.cost === 1 ? ' estrela para abrir a cena' : ' estrelas para abrir a cena');
  if (order) detail = '+' + order.stars + ' ★ · +' + order.coins + ' moedas · +' + order.xp + ' XP';
+ if (order?.optional) detail = 'Último Salto · +' + order.coins + ' moedas';
+ if (state.encoreCount === encore.length) detail = 'Bis completo! A equipe do Último Salto agradece.';
  text('orderDetail',detail);
  text('deliver', scene ? 'Ver o babado' : order ? 'Entregar!' : achievement ? 'Ver conquista' : 'Concluído');
  deliver.disabled = blocked || (scene ? state.stars < scene.cost : order ? !r.matches(state,order) : !achievement);
@@ -399,7 +404,9 @@ async function apply(action) {
  }
  if (!await persist(result.state)) return false;
  const delivery = ['ENTREGOU TUDO!', 'Serviu, brilhou e ainda faturou.', 'Pedido quitado. O boleto que lute.'];
- const message = action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
+ const message = action.type === 'deliver' && state.encoreCount ?
+  'Bis entregue! ' + state.encoreCount + '/' + encore.length + ' · +' + (state.coins-before.coins) + ' moedas' :
+  action.type === 'deliver' ? delivery[state.completed.length % delivery.length] :
   action.type === 'spawn' ? r.generators[action.family].name + ' gerou ' + r.catalog[action.family][0].name + '.' : result.message;
  announceFeedback(message,{show:!['spawn','move','scene','activity','buyBackdrop'].includes(action.type)});
  if (action.type === 'buyBackdrop') playCue('reward');
@@ -522,13 +529,16 @@ function returnFocus(origin) {
  target.focus({preventScroll:true});
 }
 
+by('reviewFinal').onclick = () => {
+ if (!busy && !blocked) showAchievement(latestMilestone(state));
+};
 by('deliver').onclick = async () => {
  if (busy || blocked) return;
  const scene = r.pendingScene(state);
  if (scene) {
   if (await apply({type:'scene',id:scene.id})) showScene(scene,by('deliver'),{track:true});
  } else {
-  const order = r.nextOrder(state);
+  const order = r.currentRequest(state);
   if (order) await apply({type:'deliver',id:order.id});
   else showAchievement(latestMilestone(state));
  }

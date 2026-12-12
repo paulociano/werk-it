@@ -24,6 +24,7 @@ export function campaign(coffee,extension=null){
  }));
  const pendingScene=s=>scenes.find(c=>s.completed.includes(c.after)&&!s.unlockedScenes.includes(c.id));
  const nextOrder=s=>pendingScene(s)?null:orders[s.completed.length];
+ const currentRequest=s=>nextOrder(s) ?? extension?.nextEncore?.(s);
  function matches(s,o){if(!o)return null;const slots=[...s.board.map((v,i)=>({v,i,zone:"board"})),...s.inventory.map((v,i)=>({v,i,zone:"inventory"}))];const used=[];for(const q of o.requirements){const x=slots.find(p=>item(p.v)&&p.v.family===q.family&&p.v.level===q.level&&!used.includes(p));if(!x)return null;used.push(x);}return used;}
  function transition(s,a){const fail=message=>({ok:false,state:s,message});if(!a)return fail("Ação inválida.");let n={...s,board:s.board.slice(),inventory:s.inventory.slice(),completed:s.completed.slice(),discovered:s.discovered.slice(),unlockedScenes:s.unlockedScenes.slice(),revision:s.revision+1},message="";
  function make(family,level){const id=catalog[family][level-1].id;if(!n.discovered.includes(id)){n.discovered.push(id);if(level>1)n.xp++;}return {kind:"item",family,level,id:n.nextId++};}
@@ -34,7 +35,9 @@ export function campaign(coffee,extension=null){
  case "retrieve":{if(!valid(a.slot,8)||!item(s.inventory[a.slot])||!valid(a.to,63)||s.board[a.to]!==null)return fail("Escolha uma célula vazia.");n.board[a.to]=s.inventory[a.slot];n.inventory[a.slot]=null;message="De volta à cena do crime.";break;}
  case "discard":{if(a.confirmed!==true||!valid(a.from,63)||!item(s.board[a.from]))return fail("Descarte não confirmado.");n.board[a.from]=null;message="Foi de base.";break;}
  case "rest":{if(s.energy!==0)return fail("Descanso disponível com energia zerada.");n.energy=20;message="+20 energia. Cochilo de diva.";break;}
- case "deliver":{const o=nextOrder(s);if(!o||o.id!==a.id)return fail("Pedido indisponível.");const slots=matches(s,o);if(!slots)return fail("Faltam itens.");for(const p of slots)n[p.zone][p.i]=null;n.coins+=o.coins;n.stars+=o.stars;n.xp+=o.xp;n.completed.push(o.id);message="ENTREGOU TUDO! Pedido entregue.";break;}
+ case "deliver":{const o=currentRequest(s);if(!o||o.id!==a.id)return fail("Pedido indisponível.");const slots=matches(s,o);if(!slots)return fail("Faltam itens.");for(const p of slots)n[p.zone][p.i]=null;n.coins+=o.coins;n.stars+=o.stars;n.xp+=o.xp;if(o.optional)n.encoreCount=(s.encoreCount??0)+1;
+ else n.completed.push(o.id);
+ message="ENTREGOU TUDO! Pedido entregue.";break;}
  case "scene":{const c=pendingScene(s);if(!c||c.id!==a.id||s.stars<c.cost)return fail("Cena indisponível.");n.stars-=c.cost;n.unlockedScenes.push(c.id);message=c.title;break;}
  case "bateu":{const claimed=extension?.claimBateu?.(n,a.route);if(!claimed)return fail("Bateu! indisponível ou recompensa já recebida.");n=claimed;message="Deu papo! +5 moedas.";break;}
  case "activity":{
@@ -50,6 +53,6 @@ export function campaign(coffee,extension=null){
  default:return fail("Ação desconhecida.");}
  return {ok:true,state:extension?extension.activate(n):n,message};
  }
- return {catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,matches,def,generatorAvailable};
+ return {catalog,generators,orders,scenes,initial,transition,pendingScene,nextOrder,currentRequest,matches,def,generatorAvailable};
 }
 export const rules=campaign(coffee);

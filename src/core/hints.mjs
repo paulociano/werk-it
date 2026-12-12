@@ -1,10 +1,10 @@
 // Read-only, deterministic guidance. The player must perform every action.
-export function nextHint(s,r){
+export function nextHint(s,r,{includeEncore=false}={}){
  const item=v=>v?.kind==='item', board=s.board.flatMap((v,i)=>item(v)?[{v,i}]:[]),
  bag=s.inventory.flatMap((v,i)=>item(v)?[{v,i}]:[]), empty=s.board.indexOf(null), freeBag=s.inventory.indexOf(null);
  const b=i=>({zone:'board',index:i}), inv=i=>({zone:'inventory',index:i}), button=id=>({zone:'control',id});
  const hint=(kind,message,targets=[],action=null)=>({kind,message,targets,action});
- const scene=r.pendingScene(s), order=r.nextOrder(s);
+ const scene=r.pendingScene(s), order=includeEncore?r.currentRequest(s):r.nextOrder(s);
  if(scene)return s.stars>=scene.cost?hint('scene','O babado está liberado! Toque em Ver o babado.',[button('deliver')],{type:'scene',id:scene.id}):hint('blocked','Ainda faltam estrelas para abrir esta cena.');
  if(order&&r.matches(s,order))return hint('deliver','Pedido completo! Toque em Entregar.',[button('deliver')],{type:'deliver',id:order.id});
  if(!order)return hint('complete','Você concluiu os pedidos disponíveis. Reveja as histórias ou continue descobrindo itens.',[button('openMenu')]);
