@@ -12,6 +12,7 @@ import {rules as r} from '../src/core/campaign.mjs';
 import {episodes, seasonArt, seasonGenerators} from '../src/core/season-one.mjs';
 import {recoverEnergy, energyCountdown} from '../src/core/energy.mjs';
 import {encore} from '../src/core/encore.mjs';
+import {selectionHint} from '../src/ui/selection-hint.mjs';
 import {nextHint} from '../src/core/hints.mjs';
 import {activities} from '../src/core/activities.mjs';
 import {installCloset} from '../src/ui/closet.mjs';
@@ -80,6 +81,10 @@ let busy = true;
 let blocked = true;
 let readReady = false;
 let hintsPreference = null;
+try {
+ const saved = localStorage.getItem('werk-it.hints');
+ if (saved === 'true' || saved === 'false') hintsPreference = saved === 'true';
+} catch { /* Session-only in private browsing. */ }
 let highlighted = [];
 let renderedApartment = null;
 let renderedStory = '';
@@ -134,7 +139,7 @@ function renderHint() {
   highlighted = [];
   return;
  }
- const hint = nextHint(state,r,{includeEncore:true});
+ const hint = selectionHint(state,selected,r) ?? nextHint(state,r,{includeEncore:true});
  text('hintCopy',hint.message);
  highlighted = hint.targets.map(target => target.zone === 'control' ? by(target.id) : by(target.zone)?.children[target.index]).filter(Boolean);
  for (const el of highlighted) el.classList.add('hint-target');
@@ -321,6 +326,8 @@ function render() {
  renderStage();
  board.render(state.board,selected,blocked);
  bag.render(state.inventory,selected,blocked);
+ const freeSlots = state.inventory.filter(value=>value===null).length;
+ text('bagSpace',freeSlots ? freeSlots + (freeSlots===1 ? ' livre' : ' livres') : 'Cheia');
  renderSelectionActions();
  const now = Date.now();
  if (!blocked) state = recoverEnergy(state,now);
@@ -336,6 +343,7 @@ function render() {
  by('generatorShelf').hidden = !shelfOpen;
  const hasPhone = state.unlockedScenes.includes('s01e02.caio');
  by('openPhone').disabled = blocked || !hasPhone;
+ by('phoneUnlock').hidden = hasPhone;
  by('openPhone').title = hasPhone ? 'Abrir Bateu!' : 'Libera após conhecer Caio';
  by('openJourney').disabled = blocked || busy;
  by('reset').disabled = busy || !readReady;
@@ -357,6 +365,7 @@ function select(next) {
  selected = next;
  board.select(next);
  bag.select(next);
+ renderHint();
  renderSelectionActions();
 }
 
@@ -615,14 +624,18 @@ by('achievementDialog').addEventListener('close',() => returnFocus(achievementOr
 
 by('toggleHint').onclick = () => {
  hintsPreference = by('toggleHint').getAttribute('aria-pressed') !== 'true';
- if (hintsPreference) select(null);
+ try { localStorage.setItem('werk-it.hints',String(hintsPreference)); } catch { /* Session only. */ }
  renderHint();
 };
 by('store').onclick = () => {
  if (selected?.zone === 'board') apply({type:'store',from:selected.i});
 };
 by('discard').onclick = () => {
- if (!busy && selected?.zone === 'board' && confirm('Descartar este item?')) {
+ if (busy || blocked || selected?.zone !== 'board') return;
+ const value = state.board[selected.i];
+ const needed = r.currentRequest(state)?.requirements.some(q=>q.family===value.family && q.level===value.level);
+ const warning = needed ? ' Este item faz parte do pedido atual.' : '';
+ if (confirm('Descartar '+r.def(value).name+' (nível '+value.level+')?'+warning+' Não dá para desfazer.')) {
   apply({type:'discard',from:selected.i,confirmed:true});
  }
 };
@@ -747,7 +760,7 @@ setInterval(() => { if (!document.hidden) syncEnergy(); },1000);
 installPhone({getState:() => state, commit:apply});
 const activityView = installActivities({getState:() => state, commit:apply, renderProp:(family,level) => visual(r.catalog[family][level - 1])});
 installDrag({getState:() => state, commit:apply, onCancel:() => {
- announceFeedback('Solte em uma célula vazia, item igual ou espaço livre na bolsa.',{show:true});
+ announceFeedback('Para mover, solte num espaço livre. Para combinar, junte dois itens iguais no tabuleiro.',{show:true});
 }});
 
 boot();

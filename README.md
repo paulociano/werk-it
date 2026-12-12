@@ -131,3 +131,6 @@ Após a cena “A noite é nossa”, quatro pedidos opcionais usam as oito famí
 
 ## 0.20 — Recarga de energia
 A energia volta a cada 2 minutos, um ponto por vez, até 100. O contador usa o relógio do aparelho e inclui o tempo com a aba fechada. Ao chegar a 100, o tempo excedente é descartado. Os dois primeiros usos gratuitos continuam disponíveis. Com energia zerada, Descansar concede 20 pontos sem reiniciar a contagem. Em saves antigos, a contagem começa na primeira abertura com esta versão.
+
+## 0.21 — Experiência de jogo
+Dicas contextuais, proteção ao descartar peças do pedido, vagas da bolsa, orientação de toque, teclado e movimento reduzido. [Auditoria, evidências e roteiro de validação](docs/E021_EXPERIENCE.md).
