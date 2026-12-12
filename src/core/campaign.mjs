@@ -8,4 +8,24 @@ import {episodes,seasonCatalog, seasonGenerators, seasonOrders, seasonScenes} fr
 import {claimActivity} from './activities.mjs';
 import {claimBateu} from './bateu.mjs';
 import {buyBackdrop} from './backdrops.mjs';
-export const rules=campaign(coffee,{episodes,encore,festival,festivalOrder,switchFestival,nextEncore,catalog:{...extraCatalog,...seasonCatalog},generators:{...extraGenerators,...seasonGenerators},orders:[...extraOrders,...e03Orders,...seasonOrders],scenes:[...extraScenes,...e03Scenes,...seasonScenes],activate:activateGenerators,claimBateu,claimActivity,buyBackdrop});
+import {columns,boardSize,lifeCatalog,lifeGenerators,progress,advanceLife} from './life.mjs';
+
+const additions={...seasonGenerators,...lifeGenerators};
+export function installGenerators(state){
+ const board=state.board.slice();
+ for(const [family,g] of Object.entries(additions)){
+  if(progress(state,family)===3)continue;
+  board[g.cell]=g.after&&!state.unlockedScenes.includes(g.after)
+   ?{kind:'locked'}:{kind:'generator',family};
+ }
+ return {...state,board};
+}
+export const rules=campaign(coffee,{
+ columns,boardSize,episodes,encore,festival,festivalOrder,switchFestival,nextEncore,
+ catalog:{...extraCatalog,...seasonCatalog,...lifeCatalog},
+ generators:{...extraGenerators,...additions},
+ orders:[...extraOrders,...e03Orders,...seasonOrders],
+ scenes:[...extraScenes,...e03Scenes,...seasonScenes],
+ activate:state=>installGenerators(activateGenerators(state)),
+ claimBateu,claimActivity,buyBackdrop,advanceLife
+});

@@ -1,27 +1,33 @@
 import {festivalBonus} from './festival.mjs';
 import {encoreEarnings} from './encore.mjs';
-import {rules as r} from './campaign.mjs';
+import {lifeBonus,stories,progress} from "./life.mjs";
+import {rules as r,installGenerators} from './campaign.mjs';
 import {decode as decodeLegacy} from './save.mjs';
 import {activateGenerators} from './e02-content.mjs';
 import {validBateu,reward} from './bateu.mjs';
 import {validActivities} from './activities.mjs';
 import {backdropSpending} from './backdrops.mjs';
-export const VERSION=7;
+export const VERSION=8;
 const catalogVersion='campaign-0.12';
-const contentVersion='campaign-0.13';
+const contentVersion='campaign-0.29';
 const int=(v,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const prefix=(a,b)=>Array.isArray(a)&&a.length<=b.length&&b.slice(0,a.length).every((v,i)=>v===a[i]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validState(s){
  if(!s||!int(s.revision)||!int(s.nextId,1)||!int(s.energy,0,100)||!int(s.free,0,2)||!int(s.coins)||!int(s.xp)||!int(s.stars))return false;
  if(s.energySince!==undefined&&(!int(s.energySince)||s.energy===100))return false;
- if(!Array.isArray(s.board)||s.board.length!==63||!Array.isArray(s.inventory)||s.inventory.length!==8)return false;
+ if(!Array.isArray(s.board)||s.board.length!==r.boardSize||!Array.isArray(s.inventory)||s.inventory.length!==8)return false;
  if(!prefix(s.completed,r.orders.map(o=>o.id))||!prefix(s.unlockedScenes,r.scenes.map(c=>c.id)))return false;
  const defs=Object.values(r.catalog).flat(),known=new Set(defs.map(d=>d.id));
  if(!Array.isArray(s.discovered)||new Set(s.discovered).size!==s.discovered.length||!s.discovered.every(d=>known.has(d)))return false;
- const ids=new Set();const fixed=activateGenerators({...r.initial(),unlockedScenes:s.unlockedScenes}).board;
- function item(v){if(v===null)return true;if(!v||v.kind!=='item'||!Object.hasOwn(r.catalog,v.family)||!int(v.level,1,r.catalog[v.family].length)||!int(v.id,1,s.nextId-1)||ids.has(v.id)||!s.discovered.includes(r.catalog[v.family][v.level-1].id))return false;ids.add(v.id);return true;}
- for(let i=0;i<63;i++){const v=s.board[i],f=fixed[i];if(f){if(!v||v.kind!==f.kind||v.family!==f.family)return false;}else if(!item(v))return false;}
+ const earnings=lifeBonus(s);
+ if(earnings===null)return false;
+ const ids=new Set();
+ const base=r.initial();
+ for(const story of Object.values(stories))base.board[story.cell]=null;
+ const fixed=installGenerators(activateGenerators({...base,unlockedScenes:s.unlockedScenes,life:s.life})).board;
+ function item(v){if(v===null)return true;if(!v||v.kind!=='item'||!Object.hasOwn(r.catalog,v.family)||progress(s,v.family)===3||!int(v.level,1,r.catalog[v.family].length)||!int(v.id,1,s.nextId-1)||ids.has(v.id)||!s.discovered.includes(r.catalog[v.family][v.level-1].id))return false;ids.add(v.id);return true;}
+ for(let i=0;i<r.boardSize;i++){const v=s.board[i],f=fixed[i];if(f){if(!v||v.kind!==f.kind||v.family!==f.family)return false;}else if(!item(v))return false;}
  if(!s.inventory.every(item))return false;
  for(const d of defs){if(s.discovered.includes(d.id)&&((d.family==='beauty'&&!s.unlockedScenes.includes('s01e01.s05'))||(d.family==='fashion'&&!s.unlockedScenes.includes('s01e02.fashion'))))return false;}
  // A single delivery may queue several scenes, but never unlock the next episode.
@@ -37,9 +43,9 @@ export function validState(s){
  const spent=backdropSpending(s.ownedBackdrops);
  if(spent===null||!validBateu(s)||!validActivities(s))return false;
  const orders=r.orders.slice(0,s.completed.length),scenes=r.scenes.slice(0,s.unlockedScenes.length);
- return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)+bonus+festivalCoins-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
+ return s.coins===orders.reduce((v,o)=>v+o.coins,0)+(s.bateu?reward:0)+bonus+festivalCoins+earnings-spent&&s.stars===orders.reduce((v,o)=>v+o.stars,0)-scenes.reduce((v,c)=>v+c.cost,0)&&s.xp===orders.reduce((v,o)=>v+o.xp,0)+defs.filter(d=>d.level>1&&s.discovered.includes(d.id)).length;
 }
-export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.energySince!==undefined)keys.push('energySince');if(state.festival)keys.push('festival');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
+export function encode(state){if(!validState(state))throw Error('Estado inválido.');const keys=['revision','board','inventory','nextId','energy','free','coins','xp','stars','discovered','completed','unlockedScenes'];if(state.life)keys.push('life');if(state.bateu)keys.push('bateu');if(state.activities)keys.push('activities');if(state.ownedBackdrops)keys.push('ownedBackdrops');if(state.energySince!==undefined)keys.push('energySince');if(state.festival)keys.push('festival');if(state.encoreCount)keys.push('encoreCount');return {saveVersion:VERSION,catalogVersion,contentVersion,state:JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,state[k]]))))};}
 const v5Families = {tech:'toys', stage:'cruising'};
 
 function migrateV5(state){
@@ -48,7 +54,7 @@ function migrateV5(state){
   return item?.kind==='item'&&Object.hasOwn(v5Families,item.family) ? {...item,family:v5Families[item.family]} : item;
  }
  const newFamilies=Object.values(v5Families);
- if([...state.board,...state.inventory].some(item=>newFamilies.includes(item?.family))
+ if([...state.board,...state.inventory].some(item=>item?.kind==='item'&&newFamilies.includes(item.family))
   ||state.discovered.some(id=>typeof id==='string'&&newFamilies.some(family=>id.startsWith('item.'+family+'.'))))return null;
  return {
   ...state,
@@ -58,15 +64,29 @@ function migrateV5(state){
  };
 }
 
+function expandBoard(state){
+ if(!Array.isArray(state?.board)||state.board.length!==63||!Array.isArray(state.unlockedScenes)||state.life!==undefined)return null;
+ if(!Array.isArray(state.discovered)||state.discovered.some(id=>typeof id==='string'&&Object.hasOwn(stories,id.split('.')[1])))return null;
+ const board=Array(r.boardSize).fill(null);
+ for(let i=0;i<63;i++)board[Math.floor(i/7)*r.columns+i%7]=state.board[i];
+ return installGenerators({...state,board});
+}
 export function decode(v){
  if(v?.saveVersion===1){
   const old=decodeLegacy(v);
   if(!old)return null;
-  const next=activateGenerators(old);
+  const next=expandBoard(activateGenerators(old));
   return validState(next)?next:null;
  }
  if(v?.saveVersion===VERSION&&v.catalogVersion===catalogVersion&&v.contentVersion===contentVersion){
   return validState(v.state)?encode(v.state).state:null;
+ }
+ if(!int(v?.saveVersion,2,7))return null;
+ const expanded=expandBoard(v.state);
+ if(!expanded)return null;
+ v={...v,state:expanded};
+ if(v.saveVersion===7&&v.catalogVersion===catalogVersion&&v.contentVersion==='campaign-0.13'){
+  return validState(expanded)?encode(expanded).state:null;
  }
  if(v?.state?.festival!==undefined||v?.state?.encoreCount!==undefined||v?.state?.ownedBackdrops!==undefined)return null;
  if(v?.saveVersion===6&&v.catalogVersion===catalogVersion&&v.contentVersion==='campaign-0.12'){

@@ -1,3 +1,4 @@
+import {legacyBoard} from './legacy-board.mjs';
 import assert from 'node:assert/strict';
 import {rules as r} from '../src/core/campaign.mjs';
 import {backdrops, backdropSpending, canUseBackdrop} from '../src/core/backdrops.mjs';
@@ -23,7 +24,7 @@ assert.equal(canUseBackdrop(backdrop),false);
 
 while (state.coins < backdrops[backdrop].price) state = step(state,nextHint(state,r).action);
 const before = state;
-const legacy = {saveVersion:6,catalogVersion:'campaign-0.12',contentVersion:'campaign-0.12',state:before};
+const legacy = {saveVersion:6,catalogVersion:'campaign-0.12',contentVersion:'campaign-0.12',state:legacyBoard(before)};
 assert.deepEqual(decode(legacy),before);
 
 state = step(before,buy);

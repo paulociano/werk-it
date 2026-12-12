@@ -1,8 +1,9 @@
+import {lifeCatalog} from '../core/life.mjs';
 function dropAction(s,source,target){
  if(!source||!target||!["board","inventory"].includes(source.zone)||!["board","inventory"].includes(target.zone))return null;
  const get=p=>Number.isInteger(p.i)?s[p.zone][p.i]:undefined;
  const v=get(source),d=get(target);if(v?.kind!=="item"||v.id!==source.id||s.revision!==source.revision||d===undefined)return null;
- if(source.zone==="board"&&target.zone==="board"){if(source.i===target.i)return null;if(d===null||d?.kind==="item"&&v.id!==d.id&&v.family===d.family&&v.level===d.level&&v.level<6)return {type:"move",from:source.i,to:target.i};}
+ if(source.zone==="board"&&target.zone==="board"){if(source.i===target.i)return null;if(d===null||d?.kind==="item"&&v.id!==d.id&&v.family===d.family&&v.level===d.level&&v.level<(lifeCatalog[v.family]?.length??6))return {type:"move",from:source.i,to:target.i};}
  if(source.zone==="board"&&target.zone==="inventory"&&d===null)return {type:"store",from:source.i,slot:target.i};
  if(source.zone==="inventory"&&target.zone==="board"&&d===null)return {type:"retrieve",slot:source.i,to:target.i};
  return null;

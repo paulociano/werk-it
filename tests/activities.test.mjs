@@ -1,3 +1,4 @@
+import {legacyBoard} from './legacy-board.mjs';
 import assert from 'node:assert/strict';
 import {activities, dateReplies, roundsById, searchGoals, searchProps} from '../src/core/activities.mjs';
 import {rules} from '../src/core/campaign.mjs';
@@ -47,11 +48,12 @@ while (true) {
  for (const [family,generator] of Object.entries(seasonGenerators)) {
   if (hint.action.type !== 'scene' || generator.after !== hint.action.id) continue;
   assert(rules.generatorAvailable(state,family));
-  assert.deepEqual(state.board,before.board,'an unlock never takes a save cell');
-  assert(!state.board.some(item=>item?.family===family),'auxiliary generator stays outside the board');
+  assert.equal(before.board[generator.cell].kind,'locked');
+  assert.deepEqual(state.board[generator.cell],{kind:'generator',family});
+  assert.deepEqual(state.board.filter(v=>v?.kind==='item'),before.board.filter(v=>v?.kind==='item'));
  }
 }
 assert.equal(reached.size,activities.length);
 assert.equal(state.completed.length,27);
-assert(!decode({saveVersion:4,catalogVersion:'campaign-0.8',contentVersion:'campaign-0.10',state}));
+assert(!decode({saveVersion:4,catalogVersion:'campaign-0.8',contentVersion:'campaign-0.10',state:legacyBoard(state)}));
 console.log('PASS optional activity gates/results, replay, save and generator slots');

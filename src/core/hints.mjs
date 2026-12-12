@@ -33,7 +33,7 @@ export function nextHint(s,r,{includeEncore=false}={}){
   if(!s.energy&&!s.free)return hint('rest','Energia zerada? Cochilo de diva: descanse para recuperar 20.',[button('rest')],{type:'rest'});
   const g=r.generators[q.family];
   if(r.generatorAvailable(s,q.family)){
-   const target=g.after?button('generate-'+q.family):b(g.cell);
+   const target=b(g.cell);
    const base = r.catalog[q.family][0].name;
    const again = all.some(p=>useful(p) && p.v.level===1);
    const prompt = again ? 'Toque de novo no gerador para formar um par.' : 'Toque no gerador destacado para criar '+base+'.';

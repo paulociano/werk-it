@@ -100,9 +100,9 @@ Davi casual v04 normalizado e integrado como preview; três looks com seis expre
 
 ## 0.15 — Primeira temporada jogável
 
-Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising chegam à bancada conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v7 e as atividades podem ser rejogadas.
+Da mudança de Davi à reabertura do Último Salto. A rota principal cobre **10 episódios, 27 pedidos, 22 cenas e oito famílias de merge**. Os geradores de Bar, Perucas, Sex Toys e Cruising aparecem na oitava coluna do tabuleiro conforme a história avança. Atividades opcionais incluem Bateu!, CSI Paetê, o café com Caio, as comandas do bar e as deixas de abertura. A conclusão das atividades entra no save v8 e as atividades podem ser rejogadas.
 
-O save local importa versões 1–6. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
+O save local importa versões 1–7. Na migração do v5, itens de Tecnologia viram itens de Sex Toys e itens de Palco viram itens de Cruising, com os mesmos níveis, posições e IDs de instância. O tabuleiro aceita arraste, toque ou teclado. Use as setas para navegar, Enter ou Espaço para selecionar e Escape para limpar a seleção. Os itens do pedido ficam visíveis juntos, inclusive em telas estreitas.
 
 **Cenas da história** · Todas as 22 cenas exibem o cenário em destaque com as falas e os retratos. Em oito momentos, `Ver cenário` abre uma tomada entre falas ou depois do diálogo. A faxina e a reabertura têm transições entre as duas artes e permitem comparar antes e depois. As cenas podem ser revistas em Bastidores → História. Use **Pausar** para voltar ao tabuleiro e **Retomar cena** para voltar à última fala ou tomada, inclusive se recarregar a mesma aba. Durante a leitura, o jogo prepara a próxima imagem em segundo plano.
 
@@ -173,3 +173,11 @@ Abra **Fila de pedidos** para ver os itens dos próximos pedidos. Quando dois ou
 Na campanha, a fila respeita o episódio e os geradores liberados. As cenas continuam em ordem e cada uma mantém seu custo. No Festival da Orla, as entregas preservam a direção escolhida e exibem os desfechos do lote na sequência. Os pedidos do Bis formam uma fila separada.
 
 Em 70 falas da primeira temporada, um segundo personagem reage à conversa. Quem fala fica em destaque. Voltar ou retomar uma fala restaura a posição de cada personagem. A preferência do sistema por movimento reduzido desativa as transições.
+
+## 0.29 — Vida do Davi
+
+O tabuleiro passou de 7 × 9 para 8 × 11. Os 12 geradores têm posições próprias na grade, incluindo os quatro que antes ficavam na bancada. Saves antigos preservam linha, coluna, nível e identificador de cada item. A bolsa mantém oito espaços.
+
+Abra **Vida do Davi** para ver os objetivos e localizar cada gerador. As quatro histórias são opcionais e podem avançar ao mesmo tempo. A adoção está disponível no início, o skincare depois da visita de Dália, a história de intimidade depois de conhecer Caio e o almoço de família ao fim do episódio 3.
+
+Cada história usa uma família de quatro níveis. Entregue os níveis 2, 3 e 4 nessa ordem, pelo painel. A entrega final rende 25 moedas uma vez e libera as casas ocupadas pelo gerador e pelas sobras da família, inclusive na bolsa. Os diálogos continuam no painel, os itens descobertos ficam na coleção e Paçoca aparece em Casa depois da adoção. Os pedidos principais e suas recompensas continuam independentes.
