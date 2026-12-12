@@ -2,6 +2,11 @@ function order(number, title, requirements, {coins, xp, stars}) {
  return {id: 'o' + number, title, requirements: requirements.map(([family, level]) => ({family, level})), coins, xp, stars};
 }
 
+// Keys are stored in scene bookmarks. Keep them stable when editing the script.
+function say(key, speaker, expression, text) {
+ return {key, speaker, expression, text};
+}
+
 function scene(id, after, cost, title, lines) {
  return {id: 's01e' + id, after: 'o' + after, cost, title, lines};
 }
@@ -94,89 +99,109 @@ export const seasonOrders = [
 
 export const seasonScenes = [
  scene('04.cafe', 14, 1, 'Duas mesas, um horário', [
-  'Bruno: Trouxe o recibo. Quer conversar depois?',
-  'Davi: Do recibo, agora. Da gente, não hoje.',
-  'Bruno: Justo. Assina aqui e tá resolvido.',
-  'Caio: E o meu convite pro café? Vale sem segunda intenção. Eu tenho até mesa do lado de fora.',
-  'Davi: Vou terminar meu turno primeiro. Esse horário eu não negocio nem com doce.'
+  say('line1', 'Bruno', 'smile', 'Trouxe o recibo. Quer conversar depois?'),
+  say('line2', 'Davi', 'determination', 'Do recibo, agora. Da gente, não hoje.'),
+  say('line3', 'Bruno', 'relief', 'Justo. Assina aqui e tá resolvido.'),
+  say('line4', 'Caio', 'concern', 'E o meu convite pro café? Vale sem segunda intenção. Eu tenho até mesa do lado de fora.'),
+  say('line5', 'Davi', 'shade', 'Vou terminar meu turno primeiro. Esse horário eu não negocio nem com doce.'),
  ]),
  scene('04.final', 15, 2, 'O date do boleto', [
-  'Bia: Sobrou um horário pra você?',
-  'Davi: Domingo de manhã é meu. Vou tomar café de pijama e ignorar o relógio.',
-  'Caio: Vou precisar adiar a conversa. O fornecedor do bar trouxe dez caixas de limão e esqueceu o resto.',
-  'Davi: Se o clube fechar, abre uma limonada. Tô indo.'
+  say('line1', 'Bia', 'concern', 'Sobrou um horário pra você?'),
+  say('line2', 'Davi', 'laugh', 'Domingo de manhã é meu. Vou tomar café de pijama e ignorar o relógio.'),
+  say('audio', 'Lúcia', 'surprise', 'Filho, aqui é a mãe. Prometo que domingo eu não ligo. Só uma dúvida. Até que horas é de manhã?'),
+  say('meio-dia', 'Davi', 'shade', 'Mãe, pra quem trabalha de madrugada, até umas três.'),
+  say('line3', 'Caio', 'concern', 'Vou precisar adiar a conversa. O fornecedor do bar trouxe dez caixas de limão e esqueceu o resto.'),
+  say('line4', 'Davi', 'shade', 'Se o clube fechar, abre uma limonada. Tô indo.'),
  ]),
  scene('05.leak', 16, 2, 'Tem gelo no teto?', [
-  'Caio: A fila tá andando! Pedi ajuda e ninguém morreu.',
-  'Davi: Nem avisa. Se a Dália descobre, vai inventar reunião.',
-  'Bia: Parem de comemorar. Tá pingando no cabo do palco.',
-  'Dália: Desliga o palco. Caio, leva o bar pro lado seco. Vou abrir o balcão de pulseiras do after na entrada.'
+  say('line1', 'Caio', 'laugh', 'A fila tá andando! Pedi ajuda e ninguém morreu.'),
+  say('line2', 'Davi', 'shade', 'Nem avisa. Se a Dália descobre, vai inventar reunião.'),
+  say('line3', 'Bia', 'surprise', 'Parem de comemorar. Tá pingando no cabo do palco.'),
+  say('line4', 'Dália', 'determination', 'Desliga o palco. Caio, leva o bar pro lado seco. Vou abrir o balcão de pulseiras do after na entrada.'),
  ]),
  scene('05.final', 17, 2, 'Fecha a cortina, abre a agenda', [
-  'Bia: A manutenção isolou o trecho. As pulseiras ajudaram a organizar a entrada, mas a gente perdeu dois dias de palco.',
-  'Dália: Ensaio no camarim. A equipe merece saber a verdade antes da plateia.',
-  'Davi: E merece caber lá. Alguém tira as quatro perucas que estão ocupando a pia?',
-  'Dália: Tira com cuidado. Uma delas tem assessoria jurídica.'
+  say('line1', 'Bia', 'concern', 'A manutenção isolou o trecho. As pulseiras ajudaram a organizar a entrada, mas a gente perdeu dois dias de palco.'),
+  say('line2', 'Dália', 'determination', 'Ensaio no camarim. A equipe merece saber a verdade antes da plateia.'),
+  say('line3', 'Davi', 'surprise', 'E merece caber lá. Alguém tira as quatro perucas que estão ocupando a pia?'),
+  say('line4', 'Dália', 'shade', 'Tira com cuidado. Uma delas tem assessoria jurídica.'),
+  say('pia', 'Jade', 'shade', 'A de franja é minha. Pode tirar. Se molhar a outra, vocês vão ter que explicar pra Vênus por que a lace encolheu.'),
  ]),
  scene('06.credit', 18, 1, 'Crédito na primeira linha', [
-  'Dália: A Vênus emprestou essa lace. A legenda do show deu o crédito pra mim.',
-  'Davi: A internet já depôs ou ainda dá pra corrigir sem advogado?',
-  'Bia: Já combinei com a Vênus. Ela quer o nome dela no programa e revisar o post.',
-  'Dália: Ela tem razão. E o nome vai antes do meu.'
+  say('line1', 'Dália', 'indignation', 'A Vênus emprestou essa lace. A legenda do show deu o crédito pra mim.'),
+  say('line2', 'Davi', 'shade', 'A internet já depôs ou ainda dá pra corrigir sem advogado?'),
+  say('line3', 'Bia', 'determination', 'Já combinei com a Vênus. Ela quer o nome dela no programa e revisar o post.'),
+  say('autoria', 'Vênus', 'determination', 'Eu costurei cada fio dessa frente. Na foto dá pra ver até o nó. Só não dá pra ver quem fez.'),
+  say('assinatura', 'Jade', 'determination', 'Abri a arte aqui. Vênus, dita pra mim como você quer assinar.'),
+  say('credito', 'Vênus', 'shade', '“Criação e montagem da lace por Vênus Venenosa.” E aumenta a letra, que eu tô lendo pelo reflexo do espelho.'),
+  say('line4', 'Dália', 'emotion', 'Ela tem razão. E o nome vai antes do meu.'),
  ]),
  scene('06.final', 19, 2, 'Todo mundo no cartaz', [
-  'Bia: Programa revisado e aprovado pela Vênus. Ela topou voltar pro ensaio.',
-  'Davi: E a Voltagem Baixa mandou uma maleta de sex toys. A loja vai bancar os brindes da rifa.',
-  'Dália: O Toni anunciou a festa dele pro mesmo sábado.',
-  'Bia: E alguém postou metade de uma conversa dizendo que a gente vai cancelar.'
+  say('line1', 'Bia', 'smile', 'Programa revisado e aprovado pela Vênus. Ela topou voltar pro ensaio.'),
+  say('line2', 'Davi', 'surprise', 'E a Voltagem Baixa mandou uma maleta de sex toys. A loja vai bancar os brindes da rifa.'),
+  say('line3', 'Dália', 'indignation', 'O Toni anunciou a festa dele pro mesmo sábado.'),
+  say('line4', 'Bia', 'surprise', 'E alguém postou metade de uma conversa dizendo que a gente vai cancelar.'),
  ]),
  scene('07.print', 20, 1, 'Lê até o fim', [
-  'Davi: No print inteiro, eu falei que a gente tinha uma semana pra decidir sobre a abertura.',
-  'Caio: Cortaram logo depois de “não vai dar”.',
-  'Bia: Responde com a data da próxima atualização. E avisa que a varinha é brinde da rifa. A internet já inventou um número com ela.'
+  say('line1', 'Davi', 'determination', 'No print inteiro, eu falei que a gente tinha uma semana pra decidir sobre a abertura.'),
+  say('line2', 'Caio', 'concern', 'Cortaram logo depois de “não vai dar”.'),
+  say('proposta', 'Toni', 'shade', 'Se o sábado de vocês caiu, posso contratar metade do elenco. Minha bilheteria já abriu.'),
+  say('resposta', 'Davi', 'shade', 'Toni, você leu meia frase e já cortou o elenco pela metade. Lê o resto antes de fechar a escala.'),
+  say('line3', 'Bia', 'determination', 'Responde com a data da próxima atualização. E avisa que a varinha é brinde da rifa. A internet já inventou um número com ela.'),
  ]),
  scene('07.final', 21, 2, 'O rombo tem CPF?', [
-  'Dália: Eu tirei do meu cachê pra cobrir a última parcela. Achei que ia ganhar tempo.',
-  'Bia: A planilha do mês tem aluguel e luz. Não tem manutenção nem cachês.',
-  'Davi: A rifa ajuda com uma parcela. Pra continuar aberto, a gente precisa mudar a conta.',
-  'Dália: Então me ajuda a pensar um jeito diferente. Começando pelo ensaio de amanhã.'
+  say('line1', 'Dália', 'emotion', 'Eu tirei do meu cachê pra cobrir a última parcela. Achei que ia ganhar tempo.'),
+  say('line2', 'Bia', 'concern', 'A planilha do mês tem aluguel e luz. Não tem manutenção nem cachês.'),
+  say('line3', 'Davi', 'determination', 'A rifa ajuda com uma parcela. Pra continuar aberto, a gente precisa mudar a conta.'),
+  say('line4', 'Dália', 'determination', 'Então me ajuda a pensar um jeito diferente. Começando pelo ensaio de amanhã.'),
+  say('conta', 'Miguel', 'concern', 'César, quando você paga a conta do clube do próprio bolso, a planilha fecha. A sua geladeira é que fica vazia.'),
+  say('desabafo', 'César', 'emotion', 'Eu ensaiei esse papo até no banho. Aí botei a peruca e achei mais fácil fazer uma piada.'),
  ]),
  scene('08.ensaio', 22, 2, 'Todo mundo pra frente', [
-  'Dália: Esse refletor emprestado dá conta da frente. O resto do palco fica apagado.',
-  'Davi: Então eu preparo um mapa pro after. Vai ter gente que só quer conversar longe da caixa de som.',
-  'Caio: Acabei de receber a notícia: o equipamento alugado não chega antes de domingo.',
-  'Bia: A gente pode mudar o show. Quem vai conversar com a equipe?'
+  say('line1', 'Dália', 'determination', 'Esse refletor emprestado dá conta da frente. O resto do palco fica apagado.'),
+  say('line2', 'Davi', 'determination', 'Então eu preparo um mapa pro after. Vai ter gente que só quer conversar longe da caixa de som.'),
+  say('line3', 'Caio', 'concern', 'Acabei de receber a notícia: o equipamento alugado não chega antes de domingo.'),
+  say('som', 'Igor', 'determination', 'Me dá oito tempos no escuro. Eu abro com o barulho do portão do clube. Quando entrar a batida, acende o refletor.'),
+  say('entrada', 'Vênus', 'laugh', 'Adorei. Pela primeira vez esse portão vai abrir na hora certa.'),
+  say('line4', 'Bia', 'skeptic', 'A gente pode mudar o show. Quem vai conversar com a equipe?'),
  ]),
  scene('08.final', 23, 2, 'Alguém me ajuda?', [
-  'Davi: Eu ia dizer que tinha um plano. Tenho uma lista de pessoas pra quem ainda não pedi ajuda.',
-  'Caio: Começa comigo. Cuido do bar. Posso montar com a Bia a mesa da rifa e das pulseiras.',
-  'Bia: Eu monto um turno de manutenção com gente qualificada. Você fica com o show.',
-  'Davi: Com a minha parte do show. A lista já começou a encolher.'
+  say('line1', 'Davi', 'embarrassment', 'Eu ia dizer que tinha um plano. Tenho uma lista de pessoas pra quem ainda não pedi ajuda.'),
+  say('line2', 'Caio', 'determination', 'Começa comigo. Cuido do bar. Posso montar com a Bia a mesa da rifa e das pulseiras.'),
+  say('espelho', 'Alex', 'concern', 'Davi, acabei de tirar a maquiagem da Vênus e fiquei pensando em quem vai ficar lá atrás. Com uma luz só, metade do elenco some.'),
+  say('revezamento', 'Davi', 'determination', 'E se a gente fizer duas sessões e trocar quem abre o show?'),
+  say('ensaio', 'Alex', 'determination', 'Eu marco as duas entradas no chão. Amanhã a gente testa com o Igor.'),
+  say('line3', 'Bia', 'smile', 'Eu monto um turno de manutenção com gente qualificada. Você fica com o show.'),
+  say('line4', 'Davi', 'laugh', 'Com a minha parte do show. A lista já começou a encolher.'),
  ]),
  scene('09.mutirao', 24, 2, 'Domingo de mutirão', [
-  'Bia: O palco foi liberado. Quem tá de pulseira é do mutirão. A vizinha do bolo ganhou duas.',
-  'Dália: Credita a vizinha. O bolo fez mais pela produção que o Toni.',
-  'Davi: Achamos um formato: duas sessões pequenas, cachê definido e o bar operando junto.'
+  say('line1', 'Bia', 'determination', 'O palco foi liberado. Quem tá de pulseira é do mutirão. A vizinha do bolo ganhou duas.'),
+  say('turnos', 'Nando', 'laugh', 'Organizei a turma da academia em dois turnos. Quem carregou cadeira agora senta. Inclusive você, Davi.'),
+  say('line2', 'Dália', 'shade', 'Credita a vizinha. O bolo fez mais pela produção que o Toni.'),
+  say('line3', 'Davi', 'determination', 'Achamos um formato: duas sessões pequenas, cachê definido e o bar operando junto.'),
+  say('orcamento', 'Miguel', 'determination', 'Fiz a conta das duas sessões com manutenção e cachê. Cabe. E o bolo entrou como doação, antes que alguém pergunte.'),
  ]),
  scene('09.final', 25, 2, 'Todo mundo assina', [
-  'Bia: A manutenção entrou no orçamento, os artistas fecharam o acordo e a primeira sessão tá cheia.',
-  'Caio: O bar fecha depois da segunda sessão. Já separei água pra equipe e a última varinha da rifa.',
-  'Dália: Temos acordo? Então abre a casa. Só tem um detalhe.',
-  'Davi: Já sei. O pedestal do microfone tá baixando sozinho. Vou trazer outro.'
+  say('line1', 'Bia', 'laugh', 'A manutenção entrou no orçamento, os artistas fecharam o acordo e a primeira sessão tá cheia.'),
+  say('line2', 'Caio', 'gentle-irony', 'O bar fecha depois da segunda sessão. Já separei água pra equipe e a última varinha da rifa.'),
+  say('agua', 'Nando', 'shade', 'A água eu distribuo. Pra anunciar esse último prêmio, você vai ter que pegar o microfone.'),
+  say('line3', 'Dália', 'surprise', 'Temos acordo? Então abre a casa. Só tem um detalhe.'),
+  say('line4', 'Davi', 'determination', 'Já sei. O pedestal do microfone tá baixando sozinho. Vou trazer outro.'),
  ]),
  scene('10.abertura', 26, 2, 'Cinco minutos', [
-  'Davi: Pedestal trocado, som passado, todo mundo pago pelo primeiro turno.',
-  'Dália: E se eu travar?',
-  'Caio: A gente espera. O público veio ver você, tem tempo.',
-  'Bia: O mapa do after tá na entrada. Abre a cortina quando estiver pronta.'
+  say('line1', 'Davi', 'determination', 'Pedestal trocado, som passado, todo mundo pago pelo primeiro turno.'),
+  say('line2', 'Dália', 'emotion', 'E se eu travar?'),
+  say('line3', 'Caio', 'shy-smile', 'A gente espera. O público veio ver você, tem tempo.'),
+  say('portao', 'Igor', 'emotion', 'Ouve só. Gravei o portão abrindo e a fila inteira começou a bater palma. Deixei as palmas na faixa.'),
+  say('line4', 'Bia', 'determination', 'O mapa do after tá na entrada. Abre a cortina quando estiver pronta.'),
  ]),
  scene('10.final', 27, 3, 'A noite é nossa', [
-  'Dália: Bem-vindos de volta ao Último Salto. Hoje, confinamos a dívida na planilha e trouxemos as divas pro palco.',
-  'Caio: Duas sessões, dois turnos pagos e gente marcando after pelo mapa. Ainda sobrou limão.',
-  'Bia: O acordo cobre os próximos meses se a gente cumprir o calendário. Segunda-feira eu mando a escala.',
-  'Davi: Bota meu nome em uma coluna só. Sábado que vem eu tenho uma vida.',
-  'Dália: Combinado. E olha o convite que deixaram no bar: querem a gente no Festival da Orla.',
-  'Davi: Guarda na gaveta. Amanhã a gente olha junto. Hoje eu quero ver o número.'
+  say('line1', 'Dália', 'emotion', 'Bem-vindos de volta ao Último Salto. Hoje, confinamos a dívida na planilha e trouxemos as divas pro palco.'),
+  say('line2', 'Caio', 'laugh', 'Duas sessões, dois turnos pagos e gente marcando after pelo mapa. Ainda sobrou limão.'),
+  say('recado', 'Lúcia', 'emotion', 'Filho, hoje o áudio é curtinho. Vi seu nome no programa. Tô na primeira fila.'),
+  say('line3', 'Bia', 'smile', 'O acordo cobre os próximos meses se a gente cumprir o calendário. Segunda-feira eu mando a escala.'),
+  say('line4', 'Davi', 'shade', 'Bota meu nome em uma coluna só. Sábado que vem eu tenho uma vida.'),
+  say('line5', 'Dália', 'laugh', 'Combinado. E olha o convite que deixaram no bar: querem a gente no Festival da Orla.'),
+  say('line6', 'Davi', 'determination', 'Guarda na gaveta. Amanhã a gente olha junto. Hoje eu quero ver o número.'),
  ])
 ];
 
